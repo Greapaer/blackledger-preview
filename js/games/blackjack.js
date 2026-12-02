@@ -662,28 +662,18 @@ async function doubleDown() { if (!RC.inPlay()) { return; }
   updateSplitScores();
 
   const total = handTotal(hand.cards);
-  if (total > 21) {
-    if (isSplit) markSplitHandDone(currentHandIndex, 'Перебор');
-    else setResult('<span class="result-text result-loss">Перебор!</span>');
-    hand.done = true;
-    await advanceHand();
-    return;
+  if (total > 21 && !isSplit) {
+    setResult('<span class="result-text result-loss">Перебор!</span>');
   }
 
-  if (total === 21) {
-    if (isSplit) markSplitHandDone(currentHandIndex, '21');
-    hand.done = true;
-    await advanceHand();
-    return;
-  }
-
-  // The player keeps control after doubling: they may hit again, stand,
-  // or (when the two cards form a pair) split once more.
+  // Doubling draws exactly one card and always ends this hand's turn.
+  hand.done = true;
   if (isSplit) {
-    const handEl = document.getElementById('bj-split-hand-' + currentHandIndex);
-    if (handEl) { handEl.classList.remove('done-hand'); handEl.classList.add('active-hand'); }
+    const label = total > 21 ? 'Перебор' : (total === 21 ? '21' : 'Удвоено');
+    markSplitHandDone(currentHandIndex, label);
   }
-  showPlayerActions();
+  await advanceHand();
+  return;
 }
 
 // ==================== SPLIT ====================

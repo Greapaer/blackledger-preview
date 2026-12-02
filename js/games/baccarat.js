@@ -8,6 +8,7 @@ const RED_SUITS = new Set(['♥','♦']);
 const BAL_KEY   = 'casinoBalance';
 const STATS_KEY = 'baccarat_stats_v1';
 const TX_KEY    = 'baccaratTxHistory';
+const DECK_COUNT = 8;
 
 // ==================== STATE ====================
 let balance = RC.getBalance();
@@ -34,7 +35,9 @@ function handTotal(hand){ return hand.reduce((s,c)=>s+cardValue(c.rank),0)%10; }
 
 function newDeck(){
   const deck=[];
-  for(const s of SUITS) for(const r of RANKS) deck.push({rank:r,suit:s});
+  // Baccarat uses an eight-deck shoe so same-rank, same-suit pairs are possible.
+  for(let shoe=0;shoe<DECK_COUNT;shoe++)
+    for(const s of SUITS) for(const r of RANKS) deck.push({rank:r,suit:s,deckId:shoe});
   for(let i=deck.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [deck[i],deck[j]]=[deck[j],deck[i]]; }
   return deck;
 }

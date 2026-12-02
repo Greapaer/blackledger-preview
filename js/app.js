@@ -163,15 +163,35 @@ var ADS_ENABLED = !/[?&]noads=1/.test(location.search);
     if (loaded[key]) return loaded[key];
     loaded[key] = new Promise(function (resolve, reject) {
       var s = document.createElement('script');
-      s.src = GAME_JS[key] + '?v=6';
-      s.onload = function () { resolve(); };
+      s.src = GAME_JS[key] + '?v=7';
+      s.onload = function () {
+        if (!window.RCG || !window.RCG[key]) {
+          reject(new Error('module did not register: ' + key));
+          return;
+        }
+        resolve(true);
+      };
       s.onerror = function () { reject(new Error('failed: ' + key)); };
       document.head.appendChild(s);
     }).catch(function (err) {
       console.error(err);
       delete loaded[key];
+      toast('Не удалось загрузить игру. <button type="button" onclick="RC.retryGame()">Повторить</button>');
+      return false;
     });
     return loaded[key];
+  }
+
+  function retryCurrentGame() {
+    var key = current;
+    if (!key || !GAME_JS[key] || loaded[key]) return;
+    toast('Повторная загрузка игры…');
+    loadGame(key).then(function (ok) {
+      if (!ok || current !== key) return;
+      refreshModule(key);
+      renderBalance();
+      toast('Игра успешно загружена');
+    });
   }
 
   function mod(key) {
@@ -224,7 +244,8 @@ var ADS_ENABLED = !/[?&]noads=1/.test(location.search);
       var ui = mod(key);
       if (ui && typeof ui.render === 'function') ui.render();
     } else {
-      loadGame(key).then(function () {
+      loadGame(key).then(function (ok) {
+        if (!ok || current !== key) return;
         refreshModule(key);
         renderBalance();
       });
@@ -563,6 +584,7 @@ var ADS_ENABLED = !/[?&]noads=1/.test(location.search);
   // --------------------------------------------------------------- public
   window.RC = {
     go: go,
+    retryGame: retryCurrentGame,
     toast: toast,
     paintAudioBtn: paintAudioBtn,
     renderAvatars: renderAvatars,

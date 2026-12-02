@@ -56,6 +56,8 @@
   var lastWin = 0;
   var spinning = false;
   var inBonus = false;
+  var roundCredit = 0;
+  var roundRecorded = false;
   var wheelAngle = 0;
   var stats = loadStats();
   var txHistory = (function () { try { return JSON.parse(localStorage.getItem(TX_KEY) || '[]'); } catch (e) { return []; } })();
@@ -109,6 +111,7 @@
     if (amount <= 0) return;
     setBalance(RCWallet.getBalance() + amount);
     recordTx(desc || 'Crazy Time — выплата', amount);
+    if (spinning) roundCredit += amount;
   }
   function syncPending(amount, opened, baseline, info) {
     try { if (window.RCWallet) RCWallet.setPending('crazytime', amount, opened, baseline, info); } catch (e) {}
@@ -870,6 +873,8 @@
     lastBets = copy(bets);
     lastBetStacks = copyBetStacks(betStacks);
     lastWin = 0;
+    roundCredit = 0;
+    roundRecorded = false;
 
     // Deduct total stake.
     setBalance(RCWallet.getBalance() - stake);
@@ -893,7 +898,34 @@
       await processResult(segment, stake, topSlot);
     } catch (err) {
       console.error('Crazy Time round failed', err);
-      setResult('Не удалось завершить раунд. Обновите игру и проверьте историю баланса.', '');
+      if (!roundRecorded) {
+        var refund = Math.max(0, stake - roundCredit);
+        if (refund > 0) credit(refund, 'Crazy Time — возврат ставки после ошибки');
+        var recoveredPayout = roundCredit;
+        lastWin = recoveredPayout;
+        recordRound({
+          segment: segment ? segment.id : 'Ошибка',
+          staked: stake,
+          ownStake: 0,
+          multiplier: 1,
+          win: recoveredPayout,
+          pnl: recoveredPayout - stake,
+          bonus: false
+        });
+        roundRecorded = true;
+        bets = {};
+        betStacks = {};
+        selectedZone = null;
+        renderBets();
+        setResult(
+          refund > 0
+            ? 'Раунд прерван из-за технической ошибки. Возвращено: <b>+' + fmt(refund) + '</b>'
+            : 'Раунд прерван. Ранее зачисленная выплата сохранена.',
+          'result-loss'
+        );
+      } else {
+        setResult('Не удалось обновить отображение результата. Выплата уже учтена.', 'result-loss');
+      }
       try { await closeBonus(); } catch (closeErr) {}
     } finally {
       var bonusOverlay = $('ct-multiplierWheelOverlay');
@@ -963,6 +995,7 @@
       pnl: pnl,
       bonus: ['Coin Flip', 'Cash Hunt', 'Pachinko', 'Crazy Time'].indexOf(id) !== -1
     });
+    roundRecorded = true;
 
     setResult(resultText + ' Выигрыш: <b>' + fmt(won) + '</b>', won > 0 ? 'win' : '');
     if (won > 0 && window.RCShowWin) window.RCShowWin('CRAZY TIME', won, segment.label);
