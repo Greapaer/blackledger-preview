@@ -503,7 +503,14 @@ function paintSpinMode() {
   const bar = document.getElementById('rl-spinSpeed');
   if (!bar) return;
   const btn = document.getElementById('rl-spinSpeedBtn');
-  if (btn) { btn.classList.toggle('active', spinMode === 'fast'); btn.dataset.mode = spinMode; }
+  if (btn) {
+    const fast = spinMode === 'fast';
+    btn.classList.toggle('active', fast);
+    btn.dataset.mode = spinMode;
+    btn.setAttribute('aria-pressed', fast ? 'true' : 'false');
+    btn.title = fast ? 'Быстрая прокрутка включена · нажмите для медленной' : 'Быстрая прокрутка выключена · нажмите для быстрой';
+    btn.setAttribute('aria-label', fast ? 'Быстрая прокрутка включена' : 'Быстрая прокрутка выключена');
+  }
   bar.querySelectorAll('.speed-opt').forEach(b => b.classList.toggle('active', b.dataset.mode === spinMode));
 }
 
