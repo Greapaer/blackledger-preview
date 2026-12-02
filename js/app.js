@@ -275,7 +275,7 @@ var ADS_ENABLED = !/[?&]noads=1/.test(location.search);
       var l = document.createElement('link');
       l.rel = 'preload';
       l.as = 'style';
-      l.href = 'css/' + key + '.css?v=5';
+      l.href = 'css/' + key + '.css?v=6';
       document.head.appendChild(l);
     });
   }
