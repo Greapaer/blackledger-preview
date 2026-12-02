@@ -602,9 +602,11 @@ function canDouble() {
 function showPlayerActions() {
   const dbl = canDouble();
   const sp = canSplit();
+  const activeHand = playerHands[currentHandIndex];
+  const canStand = !!activeHand && activeHand.cards.length >= 2;
   const actions = [
     `<button class="btn-primary" onclick="RCG['blackjack'].hit()">Взять</button>`,
-    `<button class="btn-secondary" onclick="RCG['blackjack'].stand()">Стоп</button>`,
+    `<button class="btn-secondary" ${canStand ? '' : 'disabled title="Сначала возьмите карту"'} onclick="RCG['blackjack'].stand()">Стоп</button>`,
     dbl ? `<button class="btn-secondary" onclick="RCG['blackjack'].doubleDown()">Удвоить</button>` : '',
     sp ? `<button class="btn-split" onclick="RCG['blackjack'].doSplit()">Сплит</button>` : '',
   ].filter(Boolean).join('');
@@ -646,7 +648,9 @@ async function hit() { if (!RC.inPlay()) { return; }
 
 async function stand() { if (!RC.inPlay()) { return; }
   if (!gameInProgress) return;
-  playerHands[currentHandIndex].done = true;
+  const activeHand = playerHands[currentHandIndex];
+  if (!activeHand || activeHand.cards.length < 2) return;
+  activeHand.done = true;
   setActions('');
   await advanceHand();
 }
@@ -742,6 +746,16 @@ async function doSplit() { if (!RC.inPlay()) { return; }
   updateUI();
 
   if (splitAces) {
+    // Split aces are a special case: one mandatory card is dealt to each
+    // ace, after which both hands stand (standard split-aces rule).
+    const aceCardA = drawCard();
+    const aceCardB = drawCard();
+    hand.cards.push(aceCardA);
+    newHand.cards.push(aceCardB);
+    const aceElA = await renderCardAnimated(aceCardA, document.getElementById('bj-hand-cards-' + currentHandIndex));
+    const aceElB = await renderCardAnimated(aceCardB, document.getElementById('bj-hand-cards-' + (currentHandIndex + 1)), false, t(120));
+    await Promise.all([waitForCardFlip(aceElA), waitForCardFlip(aceElB)]);
+    updateSplitScores();
     hand.done = true;
     newHand.done = true;
     markSplitHandDone(currentHandIndex, 'Тузы разделены');
