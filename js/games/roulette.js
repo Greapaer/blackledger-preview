@@ -1457,9 +1457,9 @@ function paintConfigChips() {
 function renderSavedBetLine() {
   const el = document.getElementById('rl-savedBetLine');
   if(!el) return;
-  if(!savedConfigs.length) { el.textContent = 'Конфигурации: 0 / 3'; return; }
+  if(!savedConfigs.length) { el.textContent = ''; return; }
   const latest = savedConfigs[0];
-  el.textContent = 'Конфигурации: ' + savedConfigs.length + ' / 3 · последняя: ' +
+  el.textContent = 'Конфигурации: ' + savedConfigs.length + ' / ' + MAX_CONFIGS + ' · последняя: ' +
                    numbersLabel(coveredNumbers(latest.bets).length);
 }
 function setConfigPreview(i) {
