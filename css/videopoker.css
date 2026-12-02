@@ -1017,3 +1017,27 @@ html:has(#screen-videopoker:not([hidden])) #rc-stage { height: auto; min-height:
   #screen-videopoker #vp-handsGrid[data-count="19"] .vp-attached,
   #screen-videopoker #vp-handsGrid[data-count="21"] .vp-attached { grid-template-columns:repeat(3,minmax(0,1fr)); }
 }
+
+/* Rank and suit in the corner indexes use the same legible size. */
+#screen-videopoker #vp-handsGrid .vp-hand .card-corner-top .rank,
+#screen-videopoker #vp-handsGrid .vp-hand .card-corner-top .suit,
+#screen-videopoker #vp-handsGrid .vp-hand .card-corner-bottom .rank,
+#screen-videopoker #vp-handsGrid .vp-hand .card-corner-bottom .suit {
+  font-size: 1em !important;
+  line-height: 1 !important;
+}
+#screen-videopoker #vp-handsGrid .vp-hand .card-corner-top,
+#screen-videopoker #vp-handsGrid .vp-hand .card-corner-bottom {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  gap: 0 !important;
+  line-height: 1 !important;
+}
+#screen-videopoker #vp-handsGrid .vp-hand.attached-hand .card-corner-top .rank,
+#screen-videopoker #vp-handsGrid .vp-hand.attached-hand .card-corner-top .suit,
+#screen-videopoker #vp-handsGrid .vp-hand.attached-hand .card-corner-bottom .rank,
+#screen-videopoker #vp-handsGrid .vp-hand.attached-hand .card-corner-bottom .suit {
+  font-size: inherit !important;
+  line-height: 1 !important;
+}
