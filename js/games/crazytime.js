@@ -57,16 +57,13 @@
   var spinning = false;
   var inBonus = false;
   var wheelAngle = 0;
-  var history = [];
   var stats = loadStats();
   var txHistory = (function () { try { return JSON.parse(localStorage.getItem(TX_KEY) || '[]'); } catch (e) { return []; } })();
 
-  var statsDefaults = { games: 0, wins: 0, losses: 0, pushes: 0, pnl: 0, totalWon: 0, totalLost: 0, maxWin: 0, bonusPlays: 0, history: [] };
+  var statsDefaults = { games: 0, wins: 0, losses: 0, pushes: 0, pnl: 0, totalWon: 0, totalLost: 0, maxWin: 0, bonusPlays: 0 };
   stats = Object.assign({}, statsDefaults, stats || {});
-  if (!Array.isArray(stats.history)) stats.history = [];
-  history = stats.history.slice(0, 30).map(function (h) {
-    return { id: h.segment, color: (WHEEL_SEGMENTS.find(function (seg) { return seg.id === h.segment; }) || {}).color || '#c9a84c' };
-  });
+  // Detailed round history is intentionally disabled in Crazy Time.
+  if (Object.prototype.hasOwnProperty.call(stats, 'history')) delete stats.history;
 
   function $(id) { return document.getElementById(id); }
   function fmt(n) { return window.RC_FMT(n); }
@@ -986,16 +983,7 @@
     stats.totalWon = (stats.totalWon || 0) + (r.win || 0);
     stats.totalLost = (stats.totalLost || 0) + (r.staked || 0);
     if ((r.win || 0) > (stats.maxWin || 0)) stats.maxWin = r.win;
-    stats.history.unshift({ n: stats.games, segment: r.segment, staked: r.staked, multiplier: r.multiplier, win: r.win, pnl: pnl, ts: Date.now() });
-    if (stats.history.length > 100) stats.history = stats.history.slice(0, 100);
-    history.unshift({ id: r.segment, color: (WHEEL_SEGMENTS.find(function (s) { return s.id === r.segment; }) || {}).color || '#c9a84c' });
-    if (history.length > 30) history = history.slice(0, 30);
-    renderHistory(); saveStats();
-  }
-
-  function renderHistory() {
-    var el = $('ct-history'); if (!el) return;
-    el.innerHTML = history.map(function (h) { return '<span class="ct-hist" style="--c:' + h.color + '">' + esc(h.id) + '</span>'; }).join('');
+    saveStats();
   }
 
   function renderStats() {
@@ -1008,11 +996,7 @@
       ];
       grid.innerHTML = items.map(function (it) { return '<div class="stat-card"><span class="stat-value">' + it[1] + '</span><span class="stat-label">' + it[0] + '</span></div>'; }).join('');
     }
-    var body = $('ct-historyBody'); var wrap = $('ct-historyWrap'); var empty = $('ct-emptyHistory');
-    var hist = stats.history || [];
-    if (body) body.innerHTML = hist.map(function (h, i) { return '<tr><td>' + (h.n || i + 1) + '</td><td>' + esc(h.segment) + '</td><td>' + fmt(h.staked || 0) + '</td><td>' + (h.multiplier || 1) + 'x</td><td>' + fmt(h.win || 0) + '</td><td>' + fmt(h.pnl || 0) + '</td></tr>'; }).join('');
-    if (wrap) wrap.style.display = hist.length ? '' : 'none';
-    if (empty) empty.style.display = hist.length ? 'none' : '';
+
   }
 
   // ------------------------------------------------------------ rules / tabs
@@ -1082,7 +1066,6 @@
   renderBets();
   renderRules();
   renderStats();
-  renderHistory();
   updateUI();
 
   window.RCG = window.RCG || {};
