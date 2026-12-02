@@ -744,7 +744,8 @@ function onRepeatClick() {
 function rebet() {
   if(!lastBets || spinning) return;
   const total = Object.values(lastBets).reduce((a,b)=>a+b,0);
-  if(total > balance) { showToast('Недостаточно средств для повтора'); return; }
+  const currentTotal = Object.values(activeBets).reduce((a,b)=>a+b,0);
+  if(total > balance + currentTotal) { showToast('Недостаточно средств для повтора'); return; }
   clearBets();
   activeBets = {...lastBets};
   balance -= total;

@@ -173,7 +173,8 @@ function rebet(){
   if(!lastBets||gameInProgress) return;
   const totalMain=Object.values(lastBets).reduce((a,b)=>a+b,0);
   const totalBonus=lastBonusBets?Object.values(lastBonusBets).reduce((a,b)=>a+b,0):0;
-  if(totalMain+totalBonus>balance){ showToast('Недостаточно средств'); return; }
+  const currentStake=Object.values(bets).reduce((a,b)=>a+b,0)+Object.values(bonusBets).reduce((a,b)=>a+b,0);
+  if(totalMain+totalBonus>balance+currentStake){ showToast('Недостаточно средств'); return; }
   clearBet();
   bets={...lastBets};
   if(lastBonusBets) bonusBets={...lastBonusBets};
