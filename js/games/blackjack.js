@@ -271,16 +271,31 @@ async function renderCardAnimated(card, container, hidden = false, delay = 0) {
   const el = makeCardEl(card, hidden || flipOnDeal);
   el.classList.add('bj-deal-fly');
   container.appendChild(el);
+  let resolveFlip;
+  el._bjFlipPromise = new Promise(resolve => { resolveFlip = resolve; });
   const duration = gameSpeed === 'slow' ? 720 : 480;
   setTimeout(function () {
-    if (!el.isConnected) return;
+    if (!el.isConnected) { resolveFlip(); return; }
     el.classList.remove('bj-deal-fly');
     el.classList.add('bj-dealt');
     el.style.animation = 'none';
     el.style.transform = 'none';
-    if (flipOnDeal) { sfx('flip'); flipCardToFace(el); }
+    if (flipOnDeal) {
+      sfx('flip');
+      flipCardToFace(el).then(resolveFlip, resolveFlip);
+    } else { resolveFlip(); }
   }, duration + 40);
   return el;
+}
+
+function waitForCardFlip(cardEl) {
+  return cardEl && cardEl._bjFlipPromise ? cardEl._bjFlipPromise : Promise.resolve();
+}
+
+async function waitForPlayerCardFlips(container) {
+  if (!container) return;
+  const cards = Array.from(container.querySelectorAll('.bj-playing-card'));
+  await Promise.all(cards.map(waitForCardFlip));
 }
 
 function flipCardToFace(cardEl) {
@@ -478,6 +493,7 @@ async function startGame() { if (!RC.inPlay()) { return; }
   const hiddenCard = drawCard(); dealerHand.push(hiddenCard);
   await renderCardAnimated(hiddenCard, dCards, true);
   await sleep(t(280));
+  await waitForPlayerCardFlips(playerContainer);
 
   updateSplitScores();
   // Capture the original hand once per round for the single Ultimate Bonus side bet.
@@ -609,7 +625,8 @@ async function hit() { if (!RC.inPlay()) { return; }
     ? document.getElementById('bj-hand-cards-' + currentHandIndex)
     : document.getElementById('bj-player-cards');
 
-  await renderCardAnimated(card, container);
+  const dealtCard = await renderCardAnimated(card, container);
+  await waitForCardFlip(dealtCard);
   await sleep(t(150));
 
   const total = handTotal(hand.cards);
@@ -659,7 +676,8 @@ async function doubleDown() { if (!RC.inPlay()) { return; }
     ? document.getElementById('bj-hand-cards-' + currentHandIndex)
     : document.getElementById('bj-player-cards');
 
-  await renderCardAnimated(card, container);
+  const dealtCard = await renderCardAnimated(card, container);
+  await waitForCardFlip(dealtCard);
   await sleep(t(200));
   updateSplitScores();
 
@@ -725,9 +743,10 @@ async function doSplit() { if (!RC.inPlay()) { return; }
   const secondExtra = drawCard();
   hand.cards.push(firstExtra);
   newHand.cards.push(secondExtra);
-  await renderCardAnimated(firstExtra, document.getElementById('bj-hand-cards-' + currentHandIndex));
+  const firstExtraEl = await renderCardAnimated(firstExtra, document.getElementById('bj-hand-cards-' + currentHandIndex));
   await sleep(t(120));
-  await renderCardAnimated(secondExtra, document.getElementById('bj-hand-cards-' + (currentHandIndex + 1)));
+  const secondExtraEl = await renderCardAnimated(secondExtra, document.getElementById('bj-hand-cards-' + (currentHandIndex + 1)));
+  await Promise.all([waitForCardFlip(firstExtraEl), waitForCardFlip(secondExtraEl)]);
   await sleep(t(160));
   updateSplitScores();
   updateUI();
