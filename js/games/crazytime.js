@@ -67,6 +67,13 @@
   // Detailed round history is intentionally disabled in Crazy Time.
   if (Object.prototype.hasOwnProperty.call(stats, 'history')) delete stats.history;
 
+  // Keep the in-memory snapshot in sync with the profile-wide reset.
+  window.addEventListener('rc:reset', function () {
+    stats = Object.assign({}, statsDefaults);
+    txHistory = [];
+    try { renderStats(); } catch (e) {}
+  });
+
   function $(id) { return document.getElementById(id); }
   function fmt(n) { return window.RC_FMT(n); }
   function fmtText(n) { return Number(n || 0).toLocaleString('de-DE', { maximumFractionDigits: 0 }); }
