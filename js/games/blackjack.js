@@ -609,8 +609,8 @@ function showPlayerActions() {
     sp ? `<button class="btn-split" onclick="RCG['blackjack'].doSplit()">Сплит</button>` : '',
   ].filter(Boolean).join('');
   setActions(actions);
-  // the "Dealing..." caption used to stay on screen during the player's turn
-  setResult('<span class="result-text bj-turn-label">ВАШ ХОД</span>');
+  // Action buttons already indicate whose turn it is; keep the felt clear.
+  setResult('');
 }
 
 async function hit() { if (!RC.inPlay()) { return; }
@@ -736,18 +736,8 @@ async function doSplit() { if (!RC.inPlay()) { return; }
   playerHands.splice(currentHandIndex + 1, 0, newHand);
   syncPending();
   rebuildSplitUI();
-  await sleep(t(120));
-
-  // Casino split rules: deal one fresh card to each new hand automatically.
-  const firstExtra = drawCard();
-  const secondExtra = drawCard();
-  hand.cards.push(firstExtra);
-  newHand.cards.push(secondExtra);
-  const firstExtraEl = await renderCardAnimated(firstExtra, document.getElementById('bj-hand-cards-' + currentHandIndex));
-  await sleep(t(120));
-  const secondExtraEl = await renderCardAnimated(secondExtra, document.getElementById('bj-hand-cards-' + (currentHandIndex + 1)));
-  await Promise.all([waitForCardFlip(firstExtraEl), waitForCardFlip(secondExtraEl)]);
-  await sleep(t(160));
+  // A split creates two one-card hands. The player chooses how to continue
+  // each hand; do not auto-draw a replacement card here.
   updateSplitScores();
   updateUI();
 
@@ -767,7 +757,7 @@ async function doSplit() { if (!RC.inPlay()) { return; }
     await advanceSplitHand();
     return;
   }
-  setResult(`<span class="result-text" style="color:var(--text-2);font-size:0.9rem;">Играет Рука ${currentHandIndex + 1}</span>`);
+  setResult('');
   showPlayerActions();
 }
 
@@ -903,12 +893,15 @@ async function revealDealer(dContainer) {
 
 async function dealerPlay(dContainer) {
   while (handTotal(dealerHand) < 17) {
+    // Deal the next card only after the previous face is visible and its
+    // total has been painted on the table.
     await sleep(t(400));
     const card = drawCard();
     dealerHand.push(card);
-    await renderCardAnimated(card, dContainer);
-    await sleep(t(200));
+    const dealtCard = await renderCardAnimated(card, dContainer);
+    await waitForCardFlip(dealtCard);
     updateScores(true);
+    await sleep(t(420));
   }
 }
 
