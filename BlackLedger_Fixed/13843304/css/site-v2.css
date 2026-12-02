@@ -1,0 +1,463 @@
+/* ==========================================================================
+   Black Ledger — shared v2 table/chrome finish for every screen.
+   Loaded last. Purely presentational: no game mechanics or markup contracts.
+   ========================================================================== */
+:root {
+  --lg-ink: #08090c;
+  --lg-panel: rgba(10, 12, 15, .82);
+  --lg-felt: #0b1f18;
+  --lg-felt-hi: #143728;
+  --lg-rail: #2c1b0f;
+  --lg-card: #f7f1e3;
+  --lg-red: #8f1d22;
+  --lg-black: #161616;
+  --lg-brass: #d8a24a;
+  --lg-brass-hi: #fff4d6;
+  --lg-brass-lo: #8b6914;
+  --lg-text: #f1eadb;
+  --lg-muted: rgba(241, 234, 219, .58);
+  --lg-win: #4c8f74;
+  --lg-win-hi: #8fe3bd;
+}
+
+/* ---------- shared screen chrome ---------- */
+.rc-screen {
+  color: var(--lg-text);
+  font-family: 'Cormorant Garamond', 'Playfair Display', serif;
+}
+:is(#screen-blackjack, #screen-poker, #screen-roulette, #screen-baccarat, #screen-videopoker) {
+  background:
+    radial-gradient(ellipse 80% 55% at 50% -10%, rgba(76, 143, 116, .18), transparent 60%),
+    radial-gradient(circle at 12% 88%, rgba(216, 162, 74, .05), transparent 40%),
+    linear-gradient(180deg, #0a0a0d, var(--lg-ink) 40%, #050506),
+    var(--lg-ink);
+}
+:is(#screen-blackjack, #screen-poker, #screen-roulette, #screen-baccarat, #screen-videopoker) > header h1 {
+  font-family: 'Playfair Display', serif;
+  color: var(--lg-brass);
+  letter-spacing: .07em;
+  text-shadow: 0 0 24px rgba(216, 162, 74, .16), 0 2px 8px rgba(0,0,0,.62);
+}
+:is(#screen-blackjack, #screen-poker, #screen-roulette, #screen-baccarat, #screen-videopoker) > header h1 span {
+  font-family: 'Cormorant Garamond', serif;
+  color: var(--lg-muted);
+  letter-spacing: .22em;
+}
+:is(#screen-blackjack, #screen-poker, #screen-roulette, #screen-baccarat, #screen-videopoker) .header-ornament {
+  color: var(--lg-muted);
+}
+:is(#screen-blackjack, #screen-poker, #screen-roulette, #screen-baccarat, #screen-videopoker) .gold-line {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--lg-brass), transparent);
+  opacity: .55;
+  border: none;
+}
+:is(#screen-blackjack, #screen-poker, #screen-roulette, #screen-baccarat, #screen-videopoker) > nav {
+  border-bottom: 1px solid rgba(216, 162, 74, .14);
+}
+:is(#screen-blackjack, #screen-poker, #screen-roulette, #screen-baccarat, #screen-videopoker) > nav .tab-btn {
+  font-family: 'Cormorant Garamond', serif;
+  color: var(--lg-muted);
+  letter-spacing: .05em;
+}
+:is(#screen-blackjack, #screen-poker, #screen-roulette, #screen-baccarat, #screen-videopoker) > nav .tab-btn.active {
+  color: var(--lg-ink);
+  background: linear-gradient(180deg, var(--lg-brass-hi), var(--lg-brass));
+  border-radius: 6px 6px 0 0;
+  font-weight: 700;
+}
+.rc-screen .section-title {
+  font-family: 'Playfair Display', serif;
+  color: var(--lg-brass);
+  letter-spacing: .05em;
+}
+.rc-screen .hand-label {
+  font-family: 'Cormorant Garamond', serif;
+  color: var(--lg-muted);
+  text-transform: none;
+  letter-spacing: .08em;
+}
+
+/* ---------- shared tables ---------- */
+:is(#screen-blackjack, #screen-poker, #screen-roulette, #screen-baccarat, #screen-videopoker) .felt-table,
+:is(#screen-blackjack, #screen-poker, #screen-roulette, #screen-baccarat, #screen-videopoker) .felt-table.vp-table {
+  background-color: var(--lg-felt);
+  background-image:
+    radial-gradient(ellipse at 50% 32%, var(--lg-felt-hi), transparent 62%),
+    radial-gradient(ellipse at 50% 118%, rgba(0,0,0,.42), transparent 70%),
+    repeating-linear-gradient(45deg, rgba(255,255,255,.012) 0 1px, transparent 1px 8px);
+  border: 3px solid var(--lg-rail);
+  border-radius: 14px;
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 215, 130, .16),
+    inset 0 0 72px rgba(0,0,0,.5),
+    0 0 0 1px rgba(0,0,0,.85),
+    0 16px 46px rgba(0,0,0,.6);
+}
+:is(#screen-blackjack, #screen-poker, #screen-roulette, #screen-baccarat, #screen-videopoker) .felt-table::before {
+  border-color: rgba(216, 162, 74, .15);
+  border-radius: inherit;
+}
+
+/* ---------- shared cards ---------- */
+:is(#screen-blackjack, #screen-poker, #screen-roulette, #screen-baccarat, #screen-videopoker) .playing-card {
+  border-radius: 7px;
+  background: var(--lg-card);
+  box-shadow: 0 4px 12px rgba(0,0,0,.42);
+}
+:is(#screen-blackjack, #screen-poker, #screen-roulette, #screen-baccarat, #screen-videopoker) .playing-card .card-front,
+:is(#screen-blackjack, #screen-poker, #screen-roulette, #screen-baccarat, #screen-videopoker) .card-front {
+  background-color: var(--lg-card);
+  background-image:
+    linear-gradient(155deg, #ffffff 0%, #fbf6ea 46%, #efe6d2 100%),
+    radial-gradient(circle at 18% 12%, rgba(255,255,255,.68), transparent 38%);
+  border: 1px solid rgba(20,18,14,.42);
+  box-shadow:
+    inset 0 0 0 1px rgba(255,255,255,.82),
+    inset 0 0 16px rgba(0,0,0,.05),
+    0 3px 10px rgba(0,0,0,.4);
+  color: var(--lg-black);
+}
+:is(#screen-blackjack, #screen-poker, #screen-roulette, #screen-baccarat, #screen-videopoker) .card-back {
+  background-color: #12283f;
+  background-image:
+    radial-gradient(circle at 50% 50%, rgba(216,162,74,.22) 0 2px, transparent 3px),
+    repeating-linear-gradient(45deg, rgba(216,162,74,.08) 0 1px, transparent 1px 7px),
+    repeating-linear-gradient(-45deg, rgba(216,162,74,.08) 0 1px, transparent 1px 7px),
+    linear-gradient(135deg, #0d1b2a, #1a2f45, #0d1b2a);
+  border: 2px solid rgba(216, 162, 74, .48);
+}
+:is(#screen-blackjack, #screen-poker, #screen-roulette, #screen-baccarat, #screen-videopoker) .card-red { color: var(--lg-red); }
+:is(#screen-blackjack, #screen-poker, #screen-roulette, #screen-baccarat, #screen-videopoker) .card-black { color: var(--lg-black); }
+:is(#screen-blackjack, #screen-poker, #screen-roulette, #screen-baccarat, #screen-videopoker) .card-corner-top,
+:is(#screen-blackjack, #screen-poker, #screen-roulette, #screen-baccarat, #screen-videopoker) .card-corner-bottom {
+  font-family: 'Playfair Display', serif;
+  font-weight: 800;
+  line-height: 1.02;
+  text-shadow: 0 1px 0 rgba(255,255,255,.5);
+}
+:is(#screen-blackjack, #screen-poker, #screen-roulette, #screen-baccarat, #screen-videopoker) .card-suit-center {
+  font-family: 'Playfair Display', serif;
+  font-weight: 700;
+  text-shadow: 0 1px 0 rgba(255,255,255,.45);
+}
+
+/* ---------- shared controls / panels ---------- */
+:is(#screen-blackjack, #screen-poker, #screen-roulette, #screen-baccarat, #screen-videopoker) .btn-primary {
+  background: linear-gradient(180deg, var(--lg-brass-hi), var(--lg-brass) 48%, var(--lg-brass-lo));
+  border: 1px solid rgba(255,241,196,.55);
+  border-radius: 8px;
+  color: var(--lg-ink);
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 700;
+  letter-spacing: .12em;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.5), 0 5px 18px rgba(216,162,74,.22);
+}
+:is(#screen-blackjack, #screen-poker, #screen-roulette, #screen-baccarat, #screen-videopoker) .btn-primary:hover { filter: brightness(1.05); }
+:is(#screen-blackjack, #screen-poker, #screen-roulette, #screen-baccarat, #screen-videopoker) .btn-primary:active { transform: translateY(1px); }
+:is(#screen-blackjack, #screen-poker, #screen-roulette, #screen-baccarat, #screen-videopoker) .btn-secondary {
+  background: linear-gradient(180deg, #333333, #1b1b1b);
+  border: 1px solid rgba(255,255,255,.14);
+  border-radius: 8px;
+  color: #f2ece0;
+  font-family: 'Cormorant Garamond', serif;
+  letter-spacing: .1em;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.1), 0 3px 10px rgba(0,0,0,.42);
+}
+:is(#screen-blackjack, #screen-poker, #screen-roulette, #screen-baccarat, #screen-videopoker) .btn-secondary:hover {
+  background: linear-gradient(180deg, #444444, #262626);
+  border-color: var(--lg-brass);
+  color: var(--lg-brass-hi);
+}
+:is(#screen-blackjack, #screen-poker, #screen-roulette, #screen-baccarat, #screen-videopoker) .btn-primary:focus-visible,
+:is(#screen-blackjack, #screen-poker, #screen-roulette, #screen-baccarat, #screen-videopoker) .btn-secondary:focus-visible { outline: 2px solid var(--lg-brass-hi); outline-offset: 2px; }
+
+:is(#screen-blackjack, #screen-poker, #screen-roulette, #screen-baccarat, #screen-videopoker) .pay-table,
+:is(#screen-blackjack, #screen-poker, #screen-roulette, #screen-baccarat, #screen-videopoker) .bet-area,
+:is(#screen-blackjack, #screen-poker, #screen-roulette, #screen-baccarat, #screen-videopoker) .stat-card,
+:is(#screen-blackjack, #screen-poker, #screen-roulette, #screen-baccarat, #screen-videopoker) .result-box {
+  border-radius: 10px;
+  border-color: rgba(216, 162, 74, .16);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.04), 0 8px 24px rgba(0,0,0,.38);
+}
+:is(#screen-blackjack, #screen-poker, #screen-roulette, #screen-baccarat, #screen-videopoker) .pay-table-head {
+  font-family: 'Playfair Display', serif;
+  color: var(--lg-brass);
+  border-color: rgba(216,162,74,.16);
+}
+:is(#screen-blackjack, #screen-poker, #screen-roulette, #screen-baccarat, #screen-videopoker) .stat-card {
+  background: var(--lg-panel);
+  border: 1px solid rgba(216,162,74,.14);
+}
+:is(#screen-blackjack, #screen-poker, #screen-roulette, #screen-baccarat, #screen-videopoker) .result-box {
+  background: rgba(8,10,12,.9);
+  border: 1px solid rgba(216,162,74,.26);
+}
+:is(#screen-blackjack, #screen-poker, #screen-roulette, #screen-baccarat, #screen-videopoker) .result-text.result-win { color: var(--lg-brass-hi); }
+
+/* ---------- main menu / home ---------- */
+#screen-home {
+  background:
+    radial-gradient(ellipse 90% 55% at 50% 0%, rgba(76, 143, 116, .22), transparent 58%),
+    radial-gradient(circle at 10% 90%, rgba(216, 162, 74, .055), transparent 42%),
+    radial-gradient(circle at 90% 18%, rgba(216, 162, 74, .045), transparent 38%),
+    linear-gradient(180deg, #0a0a0d, var(--lg-ink) 40%, #050506);
+}
+#screen-home .top-bar {
+  background: rgba(8, 9, 12, .78);
+  border-bottom: 1px solid rgba(216, 162, 74, .14);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 8px 24px rgba(0,0,0,.28);
+}
+#screen-home .top-bar-logo { opacity: 1; color: var(--lg-brass); }
+#screen-home .balance-chip {
+  border-radius: 999px;
+  background: rgba(216,162,74,.06);
+  border: 1px solid rgba(216,162,74,.22);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.035);
+}
+#screen-home .balance-chip:hover,
+#screen-home .balance-chip:focus-visible { background: rgba(216,162,74,.12); border-color: rgba(216,162,74,.45); }
+#screen-home .profile-btn { border-radius: 999px; background: rgba(255,255,255,.025); }
+#screen-home header {
+  background:
+    radial-gradient(60% 120% at 50% 0%, rgba(216,162,74,.13), transparent 70%),
+    radial-gradient(80% 100% at 50% 100%, rgba(76,143,116,.12), transparent 70%),
+    repeating-linear-gradient(45deg, rgba(216,162,74,.035) 0 1px, transparent 1px 22px),
+    repeating-linear-gradient(-45deg, rgba(216,162,74,.035) 0 1px, transparent 1px 22px),
+    linear-gradient(180deg, #0b1a14, var(--lg-ink));
+  border-bottom: 1px solid rgba(216,162,74,.18);
+}
+#screen-home header h1 { filter: drop-shadow(0 8px 28px rgba(216,162,74,.18)); }
+#screen-home .section-label {
+  font-family: 'Cormorant Garamond', serif;
+  color: var(--lg-muted);
+  letter-spacing: .12em;
+  text-transform: none;
+}
+#screen-home .games-section { max-width: 1180px; }
+#screen-home .games-grid { gap: 20px; }
+#screen-home .game-card {
+  border-radius: 16px;
+  border: 1px solid rgba(216,162,74,.16);
+  border-left: 4px solid var(--accent);
+  background:
+    radial-gradient(90% 110% at 100% 100%, var(--felt), transparent 64%),
+    linear-gradient(160deg, rgba(18,18,22,.96), rgba(7,7,9,.98)),
+    var(--lg-ink);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.04), 0 14px 36px rgba(0,0,0,.42);
+}
+#screen-home .game-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  background: linear-gradient(135deg, rgba(255,255,255,.055), transparent 34%, transparent 66%, rgba(216,162,74,.04));
+}
+#screen-home .game-card:hover,
+#screen-home .game-card:focus-visible {
+  border-color: var(--accent);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.05), 0 24px 58px rgba(0,0,0,.55), 0 0 0 1px rgba(216,162,74,.12);
+}
+#screen-home .game-card .card-inner { z-index: 1; }
+#screen-home .game-card .card-title { color: var(--lg-brass-hi); }
+#screen-home .game-card .card-desc { color: var(--lg-muted); }
+#screen-home .game-card .card-art { z-index: 0; }
+#screen-home .game-card .card-cta {
+  background: linear-gradient(180deg, color-mix(in srgb, var(--accent) 72%, #fff 28%), var(--accent));
+  color: var(--lg-ink);
+  border-radius: 999px;
+  border: 1px solid rgba(255,241,196,.35);
+  box-shadow: 0 6px 18px rgba(0,0,0,.32);
+}
+#screen-home .card-badge {
+  border-radius: 999px;
+  background: linear-gradient(180deg, var(--lg-brass-hi), var(--lg-brass));
+  color: var(--lg-ink);
+  border: 1px solid #fff1c4;
+  box-shadow: 0 4px 12px rgba(0,0,0,.35);
+}
+#screen-home .page-footer { color: var(--lg-muted); border-top: 1px solid rgba(216,162,74,.12); }
+
+@media (prefers-reduced-motion: reduce) {
+  :is(#screen-blackjack, #screen-poker, #screen-roulette, #screen-baccarat, #screen-videopoker) .btn-primary:active,
+  #screen-home .game-card:hover { transform: none; }
+}
+
+
+/* ==========================================================================
+   v2 fixes: no "other games" in rules/stats, uniform centered header,
+   no clipped labels/cards, poker player cards visible, Baccarat zones amount.
+   Purely presentational; mechanics unchanged. Mobile-safe.
+   ========================================================================== */
+.rc-screen > footer.games-footer { display: none !important; }
+.rc-screen:has(> .section.active:not([id$="-tab-game"])) > footer.games-footer { display: none !important; }
+:is(#screen-blackjack,#screen-poker,#screen-roulette,#screen-baccarat) > footer.games-footer { display: none !important; }
+:is(#screen-blackjack,#screen-poker,#screen-roulette,#screen-baccarat):has(> .section.active:not([id$="-tab-game"])) > footer.games-footer { display: none !important; }
+
+/* uniform header like Video Poker, Black Ledger centered */
+.rc-screen > .top-bar,
+#screen-home > .top-bar {
+  position: sticky;
+  top: 0;
+  z-index: 500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 10px 14px;
+  min-height: 52px;
+  background: rgba(8, 9, 12, .78);
+  border-bottom: 1px solid rgba(216, 162, 74, .14);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 8px 24px rgba(0,0,0,.28);
+}
+.rc-screen > .top-bar .top-bar-right,
+#screen-home > .top-bar .top-bar-right {
+  position: absolute;
+  right: 12px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+}
+.rc-screen > .top-bar .top-bar-logo,
+.rc-screen > .top-bar .top-bar-title,
+.rc-screen > .top-bar .rc-home-link,
+#screen-home > .top-bar .top-bar-logo {
+  position: static;
+  margin: 0;
+  text-align: center;
+  font-family: "Playfair Display", serif;
+  font-size: 1.05rem;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--lg-brass);
+  opacity: 1;
+  text-decoration: none;
+}
+#screen-videopoker > .top-bar .top-bar-title { position: static; }
+#screen-videopoker > .top-bar .top-bar-right { position: absolute; right: 12px; }
+#screen-home > .top-bar .top-bar-right { position: absolute; right: 12px; }
+
+.rc-screen > header,
+#screen-home > header {
+  text-align: center;
+  padding: clamp(12px, 2.4vw, 22px) 14px clamp(10px, 2vw, 18px);
+  background:
+    radial-gradient(60% 120% at 50% 0%, rgba(216,162,74,.12), transparent 70%),
+    radial-gradient(80% 100% at 50% 100%, rgba(76,143,116,.10), transparent 70%),
+    linear-gradient(180deg, #0b1a14, var(--lg-ink));
+  border-bottom: 1px solid rgba(216,162,74,.16);
+}
+.rc-screen > header h1,
+#screen-home > header h1 { text-align: center; margin-left: auto; margin-right: auto; }
+.rc-screen > header .gold-line,
+#screen-home > header .gold-line { margin-left: auto; margin-right: auto; }
+#screen-blackjack > header .header-suits { display: none; }
+#screen-home > header h1 em { font-style: italic; }
+#screen-home > header .subtitle-line { text-align: center; }
+
+/* no clipped text / cards; readable wrapping on all phones */
+.rc-screen .result-msg,
+.rc-screen .result-box,
+.rc-screen .result-text,
+.rc-screen .score-display,
+.rc-screen .combo-display,
+.rc-screen .bet-caption,
+.rc-screen .hand-label {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+.rc-screen .felt-table,
+.rc-screen .cards-row,
+.rc-screen .hand-area,
+.rc-screen .hand-section { min-width: 0; }
+.rc-screen .felt-table { max-width: 100%; }
+.rc-screen .playing-card { max-width: 100%; flex-shrink: 0; }
+
+/* Blackjack: slightly smaller cards; sums/results stay inside */
+#screen-blackjack .felt-table {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+}
+#screen-blackjack .felt-table .cards-row {
+  flex-wrap: wrap;
+  min-width: 0;
+  max-width: 100%;
+  justify-content: center;
+}
+#screen-blackjack .felt-table .cards-row { --ch: clamp(34px, min(calc((100cqh - 122px) / 2), calc(100cqw / 4.9)), 150px); --cw: calc(var(--ch) * .68); }
+#screen-blackjack .score-display { width: 100%; margin-top: 5px; text-align: center; font-size: clamp(.82rem, 2.3dvh, 1.15rem); overflow-wrap: anywhere; }
+#screen-blackjack .result-msg { flex: none; margin: 6px 0 0; padding: 8px 10px; min-height: 0; width: 100%; box-sizing: border-box; }
+#screen-blackjack .result-msg .result-text { font-size: clamp(1rem, 2.8dvh, 1.35rem); line-height: 1.25; }
+#screen-blackjack .result-msg .result-text::before { content: ""; }
+#screen-blackjack .felt-table > .result-msg { order: 99; }
+
+/* pre-game note: inside field, readable, not pushed below */
+#screen-blackjack .felt-table #bj-result-msg { display: flex; align-items: center; justify-content: center; }
+#screen-blackjack .felt-table #bj-result-msg .result-text { font-size: clamp(1.02rem, 3vw, 1.42rem); color: rgba(232,224,208,.82) !important; font-style: normal !important; }
+
+/* Poker: player cards visible immediately and stable; readable labels */
+#screen-poker .playing-card { opacity: 1 !important; transform: none; }
+#screen-poker .playing-card.card-back { background: #12283f; }
+#screen-poker #pk-playerCards .playing-card { opacity: 1 !important; transform: none !important; animation: none !important; }
+#screen-poker #pk-playerCards .playing-card.card-back { background: #12283f; }
+#screen-poker #pk-playerCards .playing-card.card-back::before { display: none; }
+#screen-poker .felt-table { min-height: 0; }
+#screen-poker .felt-table .cards-row { min-height: 0; flex-wrap: wrap; }
+#screen-poker .result-box { min-height: 0; padding: 10px; box-sizing: border-box; }
+#screen-poker .result-box .result-text { font-size: clamp(1rem, 2.8vw, 1.28rem); line-height: 1.35; overflow-wrap: anywhere; }
+#screen-poker .hand-label { font-size: clamp(.62rem, 1.7vw, .78rem); }
+#screen-poker .result-box .result-text { font-size: clamp(1.02rem, 2.9vw, 1.38rem); }
+
+/* Baccarat: selected zones show amount, readable label/cards */
+#screen-baccarat .result-msg { min-height: 0; padding: 8px 10px; width: 100%; box-sizing: border-box; }
+#screen-baccarat .result-msg .result-text { font-size: clamp(1.02rem, 2.9vw, 1.42rem); line-height: 1.25; color: rgba(201,168,76,.55) !important; font-style: italic; }
+#screen-baccarat .bet-caption { font-size: clamp(.78rem, 2.2vw, 1.05rem); color: rgba(201,168,76,.72); }
+#screen-baccarat .bet-zones { grid-template-columns: 1fr .8fr 1fr; gap: 8px; }
+#screen-baccarat .bet-zone, #screen-baccarat .tie-zone { min-width: 0; }
+#screen-baccarat .bet-zone-amount { font-family: "Playfair Display", serif; color: var(--lg-brass-hi); font-size: clamp(1rem, 2.8vw, 1.25rem); overflow-wrap: anywhere; }
+#screen-baccarat .bet-zone.selected .bet-zone-amount, #screen-baccarat .tie-zone.selected .bet-zone-amount { color: var(--lg-brass-hi); }
+#screen-baccarat .felt-table .cards-row { min-width: 0; flex-wrap: wrap; }
+#screen-baccarat .playing-card { opacity: 1 !important; transform: none; }
+#screen-baccarat .playing-card.card-back { display: none; }
+
+/* phones */
+@media (max-width: 520px) {
+  .rc-screen > .top-bar .top-bar-logo,
+  .rc-screen > .top-bar .top-bar-title,
+  .rc-screen > .top-bar .rc-home-link,
+  #screen-home > .top-bar .top-bar-logo { font-size: .82rem; letter-spacing: 2px; }
+  .rc-screen > .top-bar .top-bar-right,
+  #screen-home > .top-bar .top-bar-right { right: 8px; gap: 6px; }
+  .rc-screen > .top-bar .top-bar-right .tbl-label,
+  .rc-screen > .top-bar .top-bar-right .bal-label,
+  #screen-home > .top-bar .top-bar-right .bal-label { display: none; }
+  .rc-screen > header h1, #screen-home > header h1 { font-size: clamp(1.35rem, 6vw, 1.9rem); }
+  #screen-blackjack .felt-table .cards-row { --ch: clamp(30px, min(calc((100cqh - 118px) / 2), calc(100cqw / 4.9)), 118px); --cw: calc(var(--ch) * .66); }
+  #screen-blackjack .result-msg .result-text { font-size: clamp(.98rem, 4vw, 1.25rem); }
+  #screen-poker .felt-table .cards-row { flex-wrap: wrap; }
+  #screen-poker .result-box .result-text { font-size: clamp(.98rem, 4vw, 1.24rem); }
+  #screen-baccarat .bet-zones { grid-template-columns: 1fr; }
+  #screen-baccarat .result-msg .result-text { font-size: clamp(.98rem, 4vw, 1.24rem); }
+  #screen-baccarat .bet-caption { font-size: clamp(.82rem, 4vw, 1.04rem); }
+  #screen-home .games-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 380px) {
+  .rc-screen > .top-bar { padding-left: 8px; padding-right: 8px; }
+  .rc-screen > .top-bar .top-bar-logo,
+  .rc-screen > .top-bar .top-bar-title,
+  .rc-screen > .top-bar .rc-home-link,
+  #screen-home > .top-bar .top-bar-logo { font-size: .72rem; letter-spacing: 1px; }
+  #screen-blackjack .felt-table .cards-row { --ch: clamp(28px, calc(100cqw / 5.2), 96px); --cw: calc(var(--ch) * .64); }
+  #screen-baccarat .felt-table .cards-row { flex-wrap: wrap; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rc-screen *, #screen-home * { scroll-behavior: auto; }
+}
+

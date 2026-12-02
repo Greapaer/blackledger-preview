@@ -1,0 +1,710 @@
+/* Black Ledger — final reliability, motion and responsive pass */
+
+/* Shared floating balance: parked at the lower-left and safe-area aware. */
+#screen-blackjack .top-bar-balance,
+#screen-poker .top-bar-balance,
+#screen-videopoker .top-bar-balance,
+#screen-roulette .top-bar-balance,
+#screen-baccarat .top-bar-balance {
+  position: fixed !important;
+  inset: auto auto max(12px, env(safe-area-inset-bottom, 0px)) max(12px, env(safe-area-inset-left, 0px)) !important;
+  z-index: 700 !important;
+  display: inline-flex !important;
+  align-items: center;
+  gap: 9px;
+  min-height: 46px;
+  padding: 8px 15px !important;
+  border: 1px solid rgba(234, 205, 132, .48) !important;
+  border-radius: 999px !important;
+  background: linear-gradient(115deg, rgba(9, 18, 22, .94), rgba(31, 25, 30, .92)) !important;
+  box-shadow: 0 9px 26px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.2), 0 0 18px rgba(218,177,92,.13) !important;
+  color: #f7e7bd !important;
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
+  cursor: pointer;
+}
+#screen-blackjack .top-bar-balance::before,
+#screen-poker .top-bar-balance::before,
+#screen-videopoker .top-bar-balance::before,
+#screen-roulette .top-bar-balance::before,
+#screen-baccarat .top-bar-balance::before {
+  content: '◈';
+  color: #f0cd77;
+  font-size: 17px;
+  text-shadow: 0 0 12px rgba(255,213,122,.5);
+}
+#screen-blackjack .top-bar-balance .tbl-label,
+#screen-poker .top-bar-balance .tbl-label,
+#screen-videopoker .top-bar-balance .tbl-label,
+#screen-roulette .top-bar-balance .tbl-label,
+#screen-baccarat .top-bar-balance .tbl-label {
+  color: rgba(245,231,201,.68) !important;
+  font-size: .56rem !important;
+  letter-spacing: .12em !important;
+}
+#screen-blackjack .top-bar-balance .tbl-amount,
+#screen-poker .top-bar-balance .tbl-amount,
+#screen-videopoker .top-bar-balance .tbl-amount,
+#screen-roulette .top-bar-balance .tbl-amount,
+#screen-baccarat .top-bar-balance .tbl-amount {
+  color: #ffe7a0 !important;
+  font-size: .9rem !important;
+  font-weight: 800;
+  text-shadow: 0 0 12px rgba(255,213,122,.22);
+}
+
+/* Profile heading no longer leaves a gap for the removed menu button. */
+#screen-profile > .top-bar .top-bar-title { margin-left: 18px !important; margin-right: auto !important; }
+
+/* Blackjack: selectable hands, split controls and stable card reveal. */
+#screen-blackjack .hand-stage { min-width: 0; }
+#screen-blackjack #bj-player-hands-container { min-width: 0; width: 100%; }
+#screen-blackjack .split-container {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr));
+  gap: clamp(8px, 1.4vw, 14px);
+  width: 100%;
+  min-width: 0;
+  align-items: stretch;
+}
+#screen-blackjack .split-hand {
+  position: relative;
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
+  border-radius: 11px;
+  padding: 13px 9px 10px;
+}
+#screen-blackjack .split-hand .cards-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+  max-width: 100%;
+}
+#screen-blackjack .split-hand .playing-card {
+  width: clamp(40px, 6vw, 65px);
+  height: auto;
+  aspect-ratio: .69;
+  flex: 0 1 auto;
+  min-width: 0;
+}
+#screen-blackjack .split-hand.active-hand {
+  opacity: 1 !important;
+  border-color: rgba(255, 222, 130, .98) !important;
+  box-shadow: 0 0 0 1px rgba(255,222,130,.62), 0 0 18px rgba(255,204,82,.48), 0 0 42px rgba(239,176,49,.24), inset 0 0 24px rgba(255,209,94,.12) !important;
+  animation: bjActiveHandGlow 1.35s ease-in-out infinite alternate;
+}
+@keyframes bjActiveHandGlow {
+  from { box-shadow: 0 0 0 1px rgba(255,222,130,.48), 0 0 14px rgba(255,204,82,.34), inset 0 0 16px rgba(255,209,94,.08); }
+  to { box-shadow: 0 0 0 2px rgba(255,235,174,.85), 0 0 29px rgba(255,204,82,.7), 0 0 52px rgba(239,176,49,.3), inset 0 0 28px rgba(255,209,94,.16); }
+}
+#screen-blackjack .split-hand-remove {
+  position: absolute;
+  top: 5px;
+  right: 6px;
+  z-index: 5;
+  width: 27px;
+  height: 27px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(255,173,153,.48);
+  border-radius: 50%;
+  color: #ffe1d8;
+  background: linear-gradient(145deg, rgba(137,39,42,.92), rgba(55,17,25,.96));
+  box-shadow: 0 3px 10px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.2);
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+}
+#screen-blackjack .split-hand-remove:hover { filter: brightness(1.25); box-shadow: 0 0 14px rgba(255,90,90,.5); }
+#screen-blackjack .playing-card.flipping {
+  animation: bjStationaryFlip .75s cubic-bezier(.35,.05,.22,1) both !important;
+  transform-origin: center center !important;
+  transform-style: preserve-3d;
+  backface-visibility: visible;
+}
+@keyframes bjStationaryFlip {
+  0% { transform: perspective(800px) rotateY(0deg); }
+  49% { transform: perspective(800px) rotateY(88deg); }
+  50% { transform: perspective(800px) rotateY(90deg); }
+  100% { transform: perspective(800px) rotateY(0deg); }
+}
+#screen-blackjack .quick-bets { gap: 8px !important; }
+#screen-blackjack .quick-bet-btn {
+  min-width: 58px !important;
+  min-height: 43px !important;
+  padding: 8px 13px !important;
+  border-radius: 8px !important;
+  border: 1px solid rgba(224,190,115,.48) !important;
+  background: linear-gradient(155deg, rgba(92,75,38,.78), rgba(30,27,22,.95)) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.24), inset 0 -3px 0 rgba(0,0,0,.24), 0 4px 11px rgba(0,0,0,.25) !important;
+  color: #ffe7a5 !important;
+  font-weight: 800;
+}
+#screen-blackjack .quick-bet-btn:active { transform: translateY(1px); box-shadow: inset 0 2px 6px rgba(0,0,0,.3) !important; }
+
+/* Poker: deal one-by-one; the reveal rotates in place without scale or bounce. */
+#screen-poker .playing-card.show { animation-delay: var(--deal-delay, 0ms) !important; }
+#screen-poker .playing-card.poker-reveal-flip {
+  animation: pokerStationaryFlip .78s cubic-bezier(.35,.05,.22,1) both !important;
+  transform-origin: center center !important;
+  backface-visibility: visible;
+}
+@keyframes pokerStationaryFlip {
+  0% { transform: perspective(800px) rotateY(0deg); }
+  49% { transform: perspective(800px) rotateY(88deg); }
+  50% { transform: perspective(800px) rotateY(90deg); }
+  100% { transform: perspective(800px) rotateY(0deg); }
+}
+
+/* Baccarat: cards fly in smoothly and scores stay centred/visible during the deal. */
+#screen-baccarat .playing-card.baccarat-deal-card {
+  animation: baccaratCardDeal .46s cubic-bezier(.2,.76,.24,1) both;
+  animation-delay: var(--baccarat-delay, 0ms);
+}
+@keyframes baccaratCardDeal {
+  from { opacity: 0; transform: translateY(-58px) rotate(-3deg) scale(.9); }
+  to { opacity: 1; transform: translateY(0) rotate(0) scale(1); }
+}
+#screen-baccarat #bk-result-msg {
+  display: flex !important;
+  justify-content: center !important;
+  align-items: center !important;
+  width: 100%;
+  text-align: center !important;
+}
+#screen-baccarat #bk-result-msg > div,
+#screen-baccarat #bk-result-msg > span { width: 100%; text-align: center !important; }
+#screen-baccarat .quick-bets { gap: 8px !important; }
+#screen-baccarat .quick-bet-btn {
+  min-width: 58px !important;
+  min-height: 43px !important;
+  padding: 8px 13px !important;
+  border-radius: 8px !important;
+  border: 1px solid rgba(224,190,115,.48) !important;
+  background: linear-gradient(155deg, rgba(92,75,38,.78), rgba(30,27,22,.95)) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.24), inset 0 -3px 0 rgba(0,0,0,.24), 0 4px 11px rgba(0,0,0,.25) !important;
+  color: #ffe7a5 !important;
+  font-weight: 800;
+}
+
+/* Roulette: all chip markers remain perfectly round; clearing also removes the junction trace. */
+#screen-roulette .cell-chips {
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  min-height: 0;
+  overflow: visible;
+}
+#screen-roulette .cell-chip-token,
+#screen-roulette .cell-chip-token.single-chip {
+  width: clamp(17px, 2.1vw, 25px) !important;
+  height: clamp(17px, 2.1vw, 25px) !important;
+  min-width: clamp(17px, 2.1vw, 25px) !important;
+  min-height: clamp(17px, 2.1vw, 25px) !important;
+  aspect-ratio: 1 / 1 !important;
+  flex: 0 0 auto !important;
+  border-radius: 50% !important;
+  padding: 0 !important;
+  box-sizing: border-box !important;
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  line-height: 1 !important;
+  white-space: nowrap;
+  transform: none !important;
+}
+#screen-roulette .junction.has-bet::after { opacity: 1; }
+#screen-roulette #rl-clearBtn:disabled { opacity: .38; filter: grayscale(.5); }
+
+/* Video Poker face now matches the warm ivory Blackjack deck. */
+#screen-videopoker .vp-flip .card-face.card-front {
+  background: linear-gradient(145deg, #fffef8 0%, #f8f2e5 56%, #eee6d4 100%) !important;
+  border: 1px solid rgba(74,58,37,.28) !important;
+  border-radius: 8px !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.95), inset 0 -2px 4px rgba(99,76,45,.08), 0 5px 14px rgba(0,0,0,.3) !important;
+  color: #171717 !important;
+  overflow: hidden;
+}
+#screen-videopoker .vp-flip .card-front .card-corner-top,
+#screen-videopoker .vp-flip .card-front .card-corner-bottom { font-weight: 800 !important; line-height: 1.02 !important; }
+#screen-videopoker .vp-flip .card-front .card-suit-center { font-weight: 500; text-shadow: 0 1px 0 rgba(255,255,255,.55); }
+#screen-videopoker .vp-flip .card-face.card-back {
+  background: repeating-linear-gradient(45deg, rgba(230,197,122,.08) 0 2px, transparent 2px 7px), linear-gradient(145deg,#0d3229,#174a3b 52%,#0a261f) !important;
+  border: 2px solid rgba(213,178,101,.72) !important;
+  box-shadow: inset 0 0 0 3px rgba(238,211,149,.14), inset 0 1px 0 rgba(255,255,255,.2), 0 5px 14px rgba(0,0,0,.3) !important;
+}
+
+/* Crazy Time — lock the viewport to the screen, not the document. */
+html.rc-crazytime-active,
+html.rc-crazytime-active body {
+  height: 100% !important;
+  min-height: 100% !important;
+  overflow: hidden !important;
+  overscroll-behavior: none !important;
+}
+html.rc-crazytime-active #rc-stage {
+  height: 100vh !important;
+  height: 100dvh !important;
+  min-height: 0 !important;
+  overflow: hidden !important;
+}
+#screen-crazytime:not([hidden]) {
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 30 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  height: 100dvh !important;
+  min-height: 0 !important;
+  max-height: 100vh !important;
+  max-height: 100dvh !important;
+  margin: 0 !important;
+  padding: env(safe-area-inset-top, 0px) 0 env(safe-area-inset-bottom, 0px) !important;
+  overflow: hidden !important;
+  overscroll-behavior: none !important;
+  isolation: isolate;
+}
+#screen-crazytime > .top-bar { flex: 0 0 42px; min-height: 42px !important; }
+#screen-crazytime > header {
+  flex: 0 0 auto;
+  margin: 3px auto 0 !important;
+  padding: 3px 8px 0 !important;
+}
+#screen-crazytime > header .header-ornament { margin: 0 0 2px !important; font-size: .48rem !important; }
+#screen-crazytime > header h1 { margin: 0 !important; font-size: clamp(1.05rem, 2.7vh, 1.65rem) !important; line-height: 1.05; }
+#screen-crazytime > header h1 span { display: block; margin-top: 2px; font-size: .46rem !important; }
+#screen-crazytime > header .gold-line { margin: 3px auto 0 !important; }
+#screen-crazytime > nav { flex: 0 0 auto; min-height: 32px; margin: 2px auto 4px !important; padding: 0 8px !important; }
+#screen-crazytime > nav .tab-btn { min-height: 30px !important; padding: 4px 13px !important; font-size: .63rem !important; }
+#screen-crazytime #ct-tab-game.section.active {
+  display: flex !important;
+  flex: 1 1 auto !important;
+  flex-direction: column;
+  min-height: 0 !important;
+  overflow: hidden !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+#screen-crazytime #ct-tab-game .ct-layout {
+  display: grid !important;
+  grid-template-columns: minmax(0, .96fr) minmax(0, 1.04fr) !important;
+  grid-template-rows: minmax(0, 1fr) !important;
+  align-items: stretch !important;
+  gap: 10px !important;
+  width: 100% !important;
+  max-width: 1540px !important;
+  min-height: 0 !important;
+  height: 100% !important;
+  margin: 0 auto !important;
+  padding: 5px 12px 62px !important;
+  overflow: hidden !important;
+}
+#screen-crazytime .ct-wheel-panel,
+#screen-crazytime .ct-bet-panel {
+  min-width: 0 !important;
+  min-height: 0 !important;
+  max-height: 100% !important;
+  overflow: hidden !important;
+  padding: clamp(7px, 1.1vh, 13px) !important;
+}
+#screen-crazytime .ct-wheel-panel { display: flex; flex-direction: column; justify-content: flex-start; }
+#screen-crazytime #ct-topSlotPanel { display: none !important; }
+#screen-crazytime .ct-wheel-title { margin: 2px 0 4px !important; }
+#screen-crazytime .ct-wheel-title strong { font-size: clamp(.85rem, 1.5vw, 1.3rem) !important; }
+#screen-crazytime .ct-wheel-title span { font-size: .48rem !important; }
+#screen-crazytime .ct-wheel-stage { flex: 1 1 auto; display: flex; align-items: center; justify-content: center; min-height: 0; }
+#screen-crazytime .ct-wheel-wrap {
+  width: min(57vh, 36vw, 560px) !important;
+  max-width: 100% !important;
+  max-height: 100% !important;
+  margin: auto !important;
+}
+#screen-crazytime .ct-bet-panel { display: flex; flex-direction: column; gap: 7px !important; }
+#screen-crazytime .ct-bet-grid { flex: 1 1 auto; min-height: 0; grid-template-columns: minmax(0,1fr) minmax(0,1.3fr) !important; gap: 8px !important; }
+#screen-crazytime .ct-bet-group { min-width: 0; min-height: 0; padding: 7px !important; }
+#screen-crazytime .ct-group-heading { min-height: 23px; margin-bottom: 4px !important; }
+#screen-crazytime .ct-group-heading h3 { font-size: .68rem !important; }
+#screen-crazytime .ct-zone-grid { grid-template-columns: repeat(4,minmax(0,1fr)) !important; gap: 6px !important; }
+#screen-crazytime .ct-zone {
+  position: relative;
+  isolation: isolate;
+  min-width: 0;
+  min-height: clamp(53px, 8.3vh, 80px) !important;
+  padding: 6px 3px !important;
+  border-radius: 10px !important;
+  overflow: hidden;
+  border: 1px solid rgba(255,255,255,.38) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.38), inset 0 -5px 12px rgba(0,0,0,.23), 0 5px 13px rgba(0,0,0,.35) !important;
+  transform: translateZ(0);
+}
+#screen-crazytime .ct-zone::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 4px;
+  border: 1px solid rgba(255,255,255,.16);
+  border-radius: 7px;
+  box-shadow: inset 0 1px 5px rgba(255,255,255,.08), 0 0 12px rgba(255,255,255,.04);
+  pointer-events: none;
+}
+#screen-crazytime .ct-zone::before { height: 4px !important; opacity: 1 !important; box-shadow: 0 1px 8px rgba(255,255,255,.3); }
+#screen-crazytime .ct-zone-head { min-height: 18px; }
+#screen-crazytime .ct-zone-label { font-weight: 1000 !important; text-shadow: 0 2px 6px rgba(0,0,0,.8), 0 0 11px rgba(255,255,255,.14); }
+#screen-crazytime .ct-zone-amount { position: relative; z-index: 1; color: #fff3cc !important; font-size: .58rem !important; text-shadow: 0 1px 4px #000; }
+#screen-crazytime .ct-zone.selected { outline: 2px solid #fff0b2 !important; outline-offset: -2px; box-shadow: 0 0 0 3px rgba(255,230,151,.2), 0 0 24px var(--zone-color), inset 0 1px 0 rgba(255,255,255,.5) !important; }
+#screen-crazytime .ct-chip-selector { flex: 0 0 auto; padding: 7px 8px !important; }
+#screen-crazytime .ct-chip-selector-head { margin-bottom: 5px !important; }
+#screen-crazytime .ct-chip { min-width: 38px !important; min-height: 38px !important; width: 38px !important; height: 38px !important; box-shadow: inset 0 1px 0 rgba(255,255,255,.6), inset 0 -4px 0 rgba(0,0,0,.28), 0 4px 10px rgba(0,0,0,.35) !important; }
+#screen-crazytime .ct-actions { flex: 0 0 auto; gap: 7px !important; margin-top: 1px !important; }
+#screen-crazytime .ct-actions button { min-height: 40px !important; border-radius: 9px !important; }
+#screen-crazytime .ct-result { flex: 0 0 auto; min-height: 18px !important; margin: 0 !important; font-size: .65rem !important; }
+#screen-crazytime #ct-tab-rules.section.active,
+#screen-crazytime #ct-tab-stats.section.active { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 8px 12px 72px; }
+#screen-crazytime .ct-bottom-wallet {
+  left: max(10px, env(safe-area-inset-left, 0px)) !important;
+  bottom: max(9px, env(safe-area-inset-bottom, 0px)) !important;
+  min-width: 188px !important;
+  padding: 7px 13px !important;
+  border: 1px solid rgba(255,224,153,.56) !important;
+  background: linear-gradient(115deg,rgba(8,21,24,.96),rgba(25,16,30,.94)) !important;
+  box-shadow: 0 8px 26px rgba(0,0,0,.5),0 0 19px rgba(235,185,83,.18),inset 0 1px 0 rgba(255,255,255,.24) !important;
+  backdrop-filter: blur(18px);
+}
+
+/* Mid-screen bonus wheel, visibly independent from the main wheel. */
+#screen-crazytime .ct-multiplier-wheel-overlay[hidden] { display: none !important; }
+#screen-crazytime .ct-multiplier-wheel-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  display: grid;
+  place-items: center;
+  padding: max(14px, env(safe-area-inset-top)) 14px max(14px, env(safe-area-inset-bottom));
+  background: radial-gradient(ellipse at center, rgba(20,18,33,.52), rgba(2,4,12,.82));
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  opacity: 0;
+  transition: opacity .32s ease;
+}
+#screen-crazytime .ct-multiplier-wheel-overlay.is-open { opacity: 1; }
+#screen-crazytime .ct-multiplier-wheel-overlay.is-leaving { opacity: 0; pointer-events: none; }
+#screen-crazytime .ct-multiplier-wheel-card {
+  position: relative;
+  width: min(500px, calc(100vw - 28px));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 9px;
+  padding: clamp(14px, 3vw, 25px);
+  border: 1px solid rgba(255,224,148,.66);
+  border-radius: 23px;
+  background: radial-gradient(ellipse at 50% 0%, rgba(108,80,40,.35), transparent 55%), linear-gradient(155deg,rgba(25,25,40,.98),rgba(6,9,19,.98));
+  box-shadow: 0 24px 80px rgba(0,0,0,.72), 0 0 0 4px rgba(242,204,124,.08), 0 0 48px rgba(222,170,75,.22), inset 0 1px 0 rgba(255,255,255,.2);
+  transform: translateY(14px) scale(.97);
+  transition: transform .42s cubic-bezier(.2,.8,.2,1);
+}
+#screen-crazytime .ct-multiplier-wheel-overlay.is-open .ct-multiplier-wheel-card { transform: translateY(0) scale(1); }
+#screen-crazytime .ct-multiplier-wheel-topline { display: flex; flex-direction: column; align-items: center; gap: 3px; color: #ffe4a0; text-align: center; }
+#screen-crazytime .ct-multiplier-wheel-topline span { font-family: Cinzel,serif; font-weight: 900; letter-spacing: .2em; font-size: .8rem; text-shadow: 0 0 15px rgba(255,206,105,.45); }
+#screen-crazytime .ct-multiplier-wheel-topline small { color: rgba(247,229,193,.58); font-size: .52rem; letter-spacing: .18em; }
+#screen-crazytime .ct-multiplier-wheel-target { color: #fff3d4; font-weight: 900; letter-spacing: .09em; font-size: clamp(.78rem, 2.5vw, 1.1rem); text-align: center; text-shadow: 0 0 16px rgba(255,212,117,.34); }
+#screen-crazytime .ct-multiplier-wheel-stage { position: relative; width: min(68vw, 340px); aspect-ratio: 1; display: grid; place-items: center; }
+#screen-crazytime .ct-multiplier-wheel-disc {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 7px solid #d5ad5d;
+  background: conic-gradient(from -22.5deg,#87cfe2 0deg 45deg,#e7bd3c 45deg 90deg,#d783a5 90deg 135deg,#a18bc6 135deg 180deg,#3153a8 180deg 225deg,#1d8e58 225deg 270deg,#aa3f99 270deg 315deg,#c74442 315deg 360deg);
+  box-shadow: 0 0 0 4px rgba(48,35,23,.9), 0 0 0 7px rgba(255,224,145,.35), 0 12px 34px rgba(0,0,0,.58), inset 0 0 0 2px rgba(255,255,255,.26);
+  will-change: transform;
+}
+#screen-crazytime .ct-multiplier-wheel-disc::before { content:''; position:absolute; inset:8px; border:1px solid rgba(255,255,255,.38); border-radius:50%; box-shadow: inset 0 0 20px rgba(0,0,0,.14); }
+#screen-crazytime .ct-bonus-wheel-label {
+  position: absolute;
+  left: 50%; top: 50%;
+  display: flex; align-items: center; justify-content: center;
+  width: 58px; min-height: 24px;
+  padding: 3px 4px;
+  border-radius: 999px;
+  background: rgba(6,9,18,.72);
+  border: 1px solid rgba(255,255,255,.5);
+  color: white;
+  font: 900 clamp(.52rem, 1.5vw, .7rem)/1 Arial,sans-serif;
+  text-shadow: 0 1px 4px #000;
+  box-shadow: 0 3px 8px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.25);
+}
+#screen-crazytime .ct-bonus-wheel-label.l0 { transform: translate(-50%,-50%) rotate(0deg) translateY(-125px) rotate(0deg); }
+#screen-crazytime .ct-bonus-wheel-label.l1 { transform: translate(-50%,-50%) rotate(45deg) translateY(-125px) rotate(-45deg); }
+#screen-crazytime .ct-bonus-wheel-label.l2 { transform: translate(-50%,-50%) rotate(90deg) translateY(-125px) rotate(-90deg); }
+#screen-crazytime .ct-bonus-wheel-label.l3 { transform: translate(-50%,-50%) rotate(135deg) translateY(-125px) rotate(-135deg); }
+#screen-crazytime .ct-bonus-wheel-label.l4 { transform: translate(-50%,-50%) rotate(180deg) translateY(-125px) rotate(-180deg); }
+#screen-crazytime .ct-bonus-wheel-label.l5 { transform: translate(-50%,-50%) rotate(225deg) translateY(-125px) rotate(-225deg); }
+#screen-crazytime .ct-bonus-wheel-label.l6 { transform: translate(-50%,-50%) rotate(270deg) translateY(-125px) rotate(-270deg); }
+#screen-crazytime .ct-bonus-wheel-label.l7 { transform: translate(-50%,-50%) rotate(315deg) translateY(-125px) rotate(-315deg); }
+#screen-crazytime .ct-multiplier-wheel-pointer { position:absolute; z-index:5; top:-11px; left:50%; transform:translateX(-50%); color:#fff0a8; font-size:29px; line-height:1; filter:drop-shadow(0 3px 4px rgba(0,0,0,.72)) drop-shadow(0 0 8px rgba(255,213,103,.55)); }
+#screen-crazytime .ct-multiplier-wheel-hub {
+  position: relative; z-index: 4;
+  width: 34%; aspect-ratio: 1;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+  border: 4px solid #d7b76b; border-radius: 50%;
+  background: radial-gradient(circle at 35% 25%,#3b3d4d,#111625 60%,#080b13);
+  color: #e9d39a;
+  box-shadow: 0 0 0 3px rgba(0,0,0,.55), 0 0 22px rgba(255,215,112,.25), inset 0 2px 9px rgba(255,255,255,.16);
+}
+#screen-crazytime .ct-multiplier-wheel-hub span { font-size: .42rem; letter-spacing: .11em; color: rgba(255,239,196,.68); }
+#screen-crazytime .ct-multiplier-wheel-hub strong { font: 900 clamp(1.1rem, 4vw, 1.75rem)/1 Cinzel,serif; color: #fff0ad; text-shadow: 0 0 15px rgba(255,211,102,.6); }
+#screen-crazytime .ct-multiplier-wheel-status { min-height: 1.2em; color: rgba(244,230,197,.72); font-size: .68rem; text-align: center; }
+#screen-crazytime .ct-multiplier-wheel-overlay.is-locked .ct-multiplier-wheel-card { border-color: rgba(255,236,163,.9); box-shadow: 0 24px 80px rgba(0,0,0,.72), 0 0 44px rgba(255,213,93,.4), inset 0 1px 0 rgba(255,255,255,.28); }
+
+/* Touch targets and safe-area spacing for narrow phones. */
+@media (max-width: 760px) {
+  #screen-blackjack .split-container { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  #screen-blackjack .split-hand { padding: 12px 6px 8px; }
+  #screen-blackjack .split-hand .playing-card { width: clamp(36px, 11vw, 53px); }
+  #screen-blackjack .hand-add-btn { width: 33px !important; height: 33px !important; min-width: 33px !important; }
+  #screen-blackjack .top-bar-balance,
+  #screen-poker .top-bar-balance,
+  #screen-videopoker .top-bar-balance,
+  #screen-roulette .top-bar-balance,
+  #screen-baccarat .top-bar-balance { min-height: 40px; padding: 6px 11px !important; }
+  #screen-blackjack .quick-bet-btn,
+  #screen-baccarat .quick-bet-btn { min-width: 51px !important; min-height: 42px !important; padding: 7px 9px !important; }
+  #screen-crazytime #ct-tab-game .ct-layout {
+    grid-template-columns: minmax(0,1fr) !important;
+    grid-template-rows: minmax(0,.78fr) minmax(0,1.22fr) !important;
+    gap: 6px !important;
+    padding: 4px 7px 56px !important;
+  }
+  #screen-crazytime .ct-wheel-panel { padding: 5px 7px !important; }
+  #screen-crazytime .ct-wheel-title { margin: 0 0 2px !important; }
+  #screen-crazytime .ct-wheel-wrap { width: min(30vh, 59vw, 265px) !important; }
+  #screen-crazytime .ct-bet-panel { padding: 6px !important; gap: 5px !important; overflow-y: auto !important; overscroll-behavior: contain; }
+  #screen-crazytime .ct-bet-grid { grid-template-columns: minmax(0,1fr) minmax(0,1.15fr) !important; gap: 5px !important; }
+  #screen-crazytime .ct-bet-group { padding: 5px !important; }
+  #screen-crazytime .ct-zone-grid { gap: 4px !important; }
+  #screen-crazytime .ct-zone { min-height: clamp(42px, 6.1vh, 58px) !important; padding: 4px 2px !important; border-radius: 7px !important; }
+  #screen-crazytime .ct-zone-mark { width: 17px !important; height: 17px !important; font-size: .62rem !important; }
+  #screen-crazytime .ct-zone-label { font-size: clamp(.62rem, 2.5vw, .76rem) !important; }
+  #screen-crazytime .ct-zone-coin-flip .ct-zone-label,
+  #screen-crazytime .ct-zone-cash-hunt .ct-zone-label,
+  #screen-crazytime .ct-zone-pachinko .ct-zone-label,
+  #screen-crazytime .ct-zone-crazy-time .ct-zone-label { font-size: clamp(.5rem, 2vw, .62rem) !important; }
+  #screen-crazytime .ct-zone-amount { font-size: .48rem !important; min-height: 8px !important; }
+  #screen-crazytime .ct-chip-selector { padding: 4px 6px !important; }
+  #screen-crazytime .ct-chip { width: 32px !important; height: 32px !important; min-width: 32px !important; min-height: 32px !important; }
+  #screen-crazytime .ct-actions button { min-height: 35px !important; padding: 5px 8px !important; font-size: .65rem !important; }
+  #screen-crazytime .ct-bottom-wallet { min-width: 0 !important; padding: 5px 9px !important; }
+  #screen-crazytime .ct-wallet-stat { min-width: 76px !important; }
+  #screen-crazytime .ct-multiplier-wheel-stage { width: min(72vw, 310px); }
+  #screen-crazytime .ct-bonus-wheel-label { width: 49px; min-height: 21px; font-size: .52rem; }
+  #screen-crazytime .ct-bonus-wheel-label.l0 { transform: translate(-50%,-50%) rotate(0deg) translateY(-110px) rotate(0deg); }
+  #screen-crazytime .ct-bonus-wheel-label.l1 { transform: translate(-50%,-50%) rotate(45deg) translateY(-110px) rotate(-45deg); }
+  #screen-crazytime .ct-bonus-wheel-label.l2 { transform: translate(-50%,-50%) rotate(90deg) translateY(-110px) rotate(-90deg); }
+  #screen-crazytime .ct-bonus-wheel-label.l3 { transform: translate(-50%,-50%) rotate(135deg) translateY(-110px) rotate(-135deg); }
+  #screen-crazytime .ct-bonus-wheel-label.l4 { transform: translate(-50%,-50%) rotate(180deg) translateY(-110px) rotate(-180deg); }
+  #screen-crazytime .ct-bonus-wheel-label.l5 { transform: translate(-50%,-50%) rotate(225deg) translateY(-110px) rotate(-225deg); }
+  #screen-crazytime .ct-bonus-wheel-label.l6 { transform: translate(-50%,-50%) rotate(270deg) translateY(-110px) rotate(-270deg); }
+  #screen-crazytime .ct-bonus-wheel-label.l7 { transform: translate(-50%,-50%) rotate(315deg) translateY(-110px) rotate(-315deg); }
+}
+@media (max-width: 380px) {
+  #screen-crazytime #ct-tab-game .ct-layout { padding-left: 4px !important; padding-right: 4px !important; }
+  #screen-crazytime .ct-bet-grid { grid-template-columns: 1fr !important; }
+  #screen-crazytime .ct-zone { min-height: 43px !important; }
+  #screen-crazytime .ct-group-heading { min-height: 18px; }
+}
+@media (max-height: 560px) and (min-width: 600px) {
+  #screen-crazytime > .top-bar { flex-basis: 34px; min-height: 34px !important; }
+  #screen-crazytime > header { margin-top: 0 !important; }
+  #screen-crazytime > header .header-ornament { display: none; }
+  #screen-crazytime > header h1 { font-size: 1rem !important; }
+  #screen-crazytime > header h1 span { display: none; }
+  #screen-crazytime > nav { margin: 1px auto !important; min-height: 26px; }
+  #screen-crazytime > nav .tab-btn { min-height: 25px !important; }
+  #screen-crazytime #ct-tab-game .ct-layout {
+    grid-template-columns: minmax(0,.85fr) minmax(0,1.15fr) !important;
+    grid-template-rows: minmax(0,1fr) !important;
+    padding: 4px 8px 50px !important;
+  }
+  #screen-crazytime .ct-wheel-wrap { width: min(66vh, 37vw, 300px) !important; }
+  #screen-crazytime .ct-wheel-title { display: none; }
+  #screen-crazytime .ct-zone { min-height: 44px !important; }
+  #screen-crazytime .ct-zone-label { font-size: .7rem !important; }
+  #screen-crazytime .ct-chip { width: 30px !important; height: 30px !important; min-width: 30px !important; min-height: 30px !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #screen-blackjack .split-hand.active-hand { animation: none !important; }
+  #screen-crazytime .ct-zone-sheen { animation: none !important; }
+}
+
+/* Keep the Blackjack dealer caption clearly above the card row. */
+#screen-blackjack .felt-table > .hand-area:first-child .hand-label {
+  position: relative !important;
+  z-index: 4 !important;
+  display: block !important;
+  flex: 0 0 auto !important;
+  min-height: 18px;
+  margin: 0 0 14px !important;
+  padding: 2px 0 !important;
+  line-height: 1.35 !important;
+  text-shadow: 0 1px 5px rgba(0,0,0,.7);
+}
+#screen-blackjack .felt-table > .hand-area:first-child .cards-row,
+#screen-blackjack .felt-table > .hand-area:first-child .score-display {
+  position: relative;
+  z-index: 1;
+}
+
+/* Rich, consistent motion and ornamental finish for all Crazy Time bonus games. */
+#screen-crazytime .ct-bonus-overlay {
+  padding: max(12px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) max(12px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
+}
+#screen-crazytime .ct-bonus-modal {
+  position: relative;
+  isolation: isolate;
+  overflow-x: hidden;
+  border: 1px solid rgba(255,224,145,.58) !important;
+  background:
+    radial-gradient(ellipse at 50% -8%, rgba(245,190,75,.22), transparent 46%),
+    radial-gradient(ellipse at 4% 100%, rgba(35,169,177,.12), transparent 38%),
+    linear-gradient(155deg, #171a2a 0%, #0c1020 52%, #080b14 100%) !important;
+  box-shadow: 0 30px 100px rgba(0,0,0,.84), 0 0 0 1px rgba(255,255,255,.07), 0 0 48px rgba(223,177,76,.2), inset 0 1px 0 rgba(255,255,255,.19) !important;
+}
+#screen-crazytime .ct-bonus-modal::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 7px;
+  border: 1px solid rgba(255,226,164,.16);
+  border-radius: 15px;
+  pointer-events: none;
+}
+#screen-crazytime .ct-bonus-head {
+  padding: 5px 5px 13px;
+  border-bottom: 1px solid rgba(242,211,137,.16);
+}
+#screen-crazytime .ct-bonus-title {
+  font-size: clamp(1.25rem, 3.2vw, 2rem) !important;
+  letter-spacing: .035em;
+  text-shadow: 0 0 19px rgba(255,214,119,.32), 0 2px 4px rgba(0,0,0,.6);
+}
+#screen-crazytime .ct-bonus-multiplier {
+  min-width: 64px;
+  text-align: center;
+  font-weight: 900;
+  background: linear-gradient(145deg, rgba(255,220,117,.19), rgba(107,73,28,.2)) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.18), 0 0 18px rgba(255,211,100,.12);
+}
+#screen-crazytime .ct-bonus-explain {
+  padding: 11px 13px;
+  border: 1px solid rgba(255,255,255,.09);
+  border-radius: 12px;
+  background: linear-gradient(120deg, rgba(255,255,255,.055), rgba(255,255,255,.018));
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.07);
+}
+#screen-crazytime .ct-bonus-result {
+  border-color: rgba(255,218,122,.3) !important;
+  background: linear-gradient(115deg, rgba(226,177,72,.13), rgba(5,11,24,.75)) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.08), 0 7px 22px rgba(0,0,0,.18);
+  text-align: center;
+  animation: ctBonusResultIn .35s ease both;
+}
+@keyframes ctBonusResultIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+#screen-crazytime .ct-pac-board,
+#screen-crazytime .ct-cash-grid,
+#screen-crazytime .ct-coin-values,
+#screen-crazytime .ct-coins {
+  filter: drop-shadow(0 10px 24px rgba(0,0,0,.38));
+}
+#screen-crazytime .ct-cash-cell {
+  border: 1px solid rgba(255,229,159,.28) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.22), 0 3px 8px rgba(0,0,0,.28) !important;
+  transition: transform .18s ease, filter .18s ease, box-shadow .18s ease !important;
+}
+#screen-crazytime .ct-cash-cell:not(:disabled):active { transform: scale(.93); filter: brightness(1.25); }
+#screen-crazytime .ct-cash-cell.hit { animation: ctCashHit .55s cubic-bezier(.2,.8,.2,1) both; }
+@keyframes ctCashHit {
+  0% { transform: scale(.8); box-shadow: 0 0 0 rgba(255,214,91,0); }
+  55% { transform: scale(1.12); box-shadow: 0 0 28px rgba(255,214,91,.65); }
+  100% { transform: scale(1); }
+}
+#screen-crazytime .ct-pac-slot { transition: transform .2s ease, filter .2s ease, box-shadow .2s ease; }
+#screen-crazytime .ct-pac-slot.hit { transform: translateY(-5px) scale(1.05); filter: brightness(1.35); box-shadow: 0 0 22px rgba(255,220,116,.58); }
+#screen-crazytime .ct-coin { box-shadow: 0 0 0 5px rgba(255,220,126,.08), 0 14px 32px rgba(0,0,0,.48), inset 0 2px 0 rgba(255,255,255,.48) !important; }
+#screen-crazytime .ct-bonus-modal .btn-primary,
+#screen-crazytime .ct-bonus-modal .btn-secondary {
+  min-height: 46px !important;
+  border-radius: 12px !important;
+  border: 1px solid rgba(255,225,151,.42) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.24), 0 7px 20px rgba(0,0,0,.28) !important;
+}
+
+/* Additional touch sizing and safe-area fit for iPhone and compact Android screens. */
+@media (max-width: 760px) {
+  :is(#screen-blackjack,#screen-poker,#screen-baccarat,#screen-roulette,#screen-videopoker) .action-row button,
+  :is(#screen-blackjack,#screen-poker,#screen-baccarat,#screen-roulette,#screen-videopoker) .btn-primary,
+  :is(#screen-blackjack,#screen-poker,#screen-baccarat,#screen-roulette,#screen-videopoker) .btn-secondary {
+    min-height: 42px;
+    touch-action: manipulation;
+  }
+  #screen-poker .felt-table .cards-row { gap: clamp(4px, 1.5vw, 8px) !important; }
+  #screen-poker .felt-table .playing-card {
+    width: clamp(36px, 12vw, 64px) !important;
+    height: auto !important;
+    aspect-ratio: .69;
+    flex: 0 1 auto !important;
+    min-width: 0 !important;
+  }
+  #screen-blackjack .felt-table > .hand-area:first-child .hand-label { margin-bottom: 11px !important; }
+  #screen-videopoker .vp-layout { min-width: 0; width: 100%; }
+  #screen-videopoker .vp-hand-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 145px), 1fr)); }
+  #screen-videopoker .vp-field,
+  #screen-videopoker .vp-hands-wrap { min-width: 0; max-width: 100%; }
+  #screen-roulette .casino-table-wrap { max-width: 100%; overflow-x: auto; overscroll-behavior-x: contain; }
+  #screen-roulette .casino-table { min-width: 540px; }
+  #screen-roulette .chip-tray { flex-wrap: wrap; gap: 7px !important; }
+  #screen-baccarat .quick-bet-btn { flex: 1 1 52px; }
+  #screen-blackjack .quick-bets,
+  #screen-baccarat .quick-bets { flex-wrap: wrap; justify-content: center; }
+}
+@media (max-width: 420px) {
+  #screen-blackjack .split-container { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 6px; }
+  #screen-blackjack .split-hand .playing-card { width: clamp(32px, 10.5vw, 42px) !important; }
+  #screen-poker .felt-table .playing-card { width: clamp(32px, 11vw, 44px) !important; }
+  #screen-videopoker .vp-hand-grid { grid-template-columns: 1fr; }
+  #screen-crazytime .ct-multiplier-wheel-stage { width: min(76vw, 290px); }
+}
+
+/* The left hand selector was removed: reclaim its old grid column and keep the plus on the right. */
+#screen-blackjack .hand-stage {
+  grid-template-columns: minmax(0, 1fr) 42px !important;
+}
+#screen-blackjack #bj-player-hands-container { grid-column: 1 !important; }
+#screen-blackjack #bj-hand-add-right { grid-column: 2 !important; }
+@media (max-width: 760px) {
+  #screen-blackjack .hand-stage { grid-template-columns: minmax(0, 1fr) 34px !important; gap: 5px !important; }
+  #screen-blackjack .split-container { grid-template-columns: repeat(auto-fit, minmax(min(100%, 92px), 1fr)) !important; }
+  #screen-blackjack .split-hand { padding: 37px 4px 7px !important; }
+  #screen-blackjack .split-hand .cards-row { gap: 2px !important; }
+  #screen-blackjack .split-hand .playing-card { width: clamp(26px, 8vw, 35px) !important; }
+  #screen-blackjack .split-hand-label { padding: 0 25px; margin-bottom: 4px !important; }
+}
+@media (max-width: 760px) {
+  #screen-blackjack #bj-player-hands-container {
+    max-height: 100%;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+  }
+}

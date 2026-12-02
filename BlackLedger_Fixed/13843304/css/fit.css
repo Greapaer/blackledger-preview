@@ -1,0 +1,311 @@
+/* ==========================================================================
+   fit.css — game screens fit the window: no page scroll on PC or phone.
+   The play tab fills exactly the viewport; cards, tables and controls scale
+   with the available height. Rules / Statistics tabs scroll inside themselves.
+   Loaded after the per-game theme, scoped by screen id so it wins on specificity.
+   ========================================================================== */
+:is(#screen-blackjack,#screen-poker,#screen-roulette,#screen-baccarat):not([hidden]) {
+  display: flex; flex-direction: column;
+  height: 100vh; height: 100dvh; overflow: hidden;
+  padding-bottom: env(safe-area-inset-bottom, 0);
+}
+:is(#screen-blackjack,#screen-poker,#screen-roulette,#screen-baccarat) > * { min-width: 0; }
+
+/* ---------- compact chrome: top bar, one-line title, tabs ---------- */
+:is(#screen-blackjack,#screen-poker,#screen-roulette,#screen-baccarat) > .top-bar {
+  flex: none; position: static; padding: 5px 12px; min-height: 0;
+}
+:is(#screen-blackjack,#screen-poker,#screen-roulette,#screen-baccarat) > header {
+  flex: none; display: flex; align-items: baseline; justify-content: center; gap: 12px;
+  padding: 3px 12px; margin: 0; min-height: 0;
+}
+:is(#screen-blackjack,#screen-poker,#screen-roulette,#screen-baccarat) > header::before,
+:is(#screen-blackjack,#screen-poker,#screen-roulette,#screen-baccarat) > header::after { display: none; }
+:is(#screen-blackjack,#screen-poker,#screen-roulette,#screen-baccarat) > header :is(.header-ornament,.header-suits,.gold-line) { display: none; }
+:is(#screen-blackjack,#screen-poker,#screen-roulette,#screen-baccarat) > header h1 {
+  margin: 0; line-height: 1.1; font-size: clamp(1rem, 3.4dvh, 1.45rem); letter-spacing: 0.16em;
+  text-shadow: none; display: flex; align-items: baseline; gap: 0.8em; flex-wrap: nowrap; white-space: nowrap;
+}
+:is(#screen-blackjack,#screen-poker,#screen-roulette,#screen-baccarat) > header h1 :is(em,span) {
+  display: inline; margin: 0; font-size: 0.5em; letter-spacing: 0.1em; line-height: 1;
+}
+:is(#screen-blackjack,#screen-poker,#screen-roulette,#screen-baccarat) > nav {
+  flex: none; display: flex; justify-content: center; padding: 0; margin: 0;
+}
+:is(#screen-blackjack,#screen-poker,#screen-roulette,#screen-baccarat) > nav .tab-btn {
+  padding: 8px 16px; font-size: 0.7rem; letter-spacing: 0.14em;
+}
+
+/* ---------- tabs: play tab never scrolls, others scroll inside ---------- */
+:is(#screen-blackjack,#screen-poker,#screen-roulette,#screen-baccarat) > .section.active {
+  flex: 1 1 0; min-height: 0; width: 100%; max-width: 980px; margin: 0 auto;
+  overflow-y: auto; padding: 14px 14px 18px; animation: none;
+}
+:is(#bj-tab-game,#pk-tab-game,#rl-tab-game,#bk-tab-game).active {
+  display: flex; flex-direction: column; overflow: hidden; padding: 6px 10px 8px;
+}
+:is(#bj-tab-game,#pk-tab-game,#rl-tab-game,#bk-tab-game) > :is(.game-wrapper,.game-col,div:first-child) {
+  flex: 1 1 0; min-height: 0; display: flex; flex-direction: column; gap: 6px; position: relative; margin: 0;
+}
+
+/* "Other games": hidden while playing, a slim row on Rules / Statistics */
+:is(#screen-blackjack,#screen-poker,#screen-roulette,#screen-baccarat) > footer.games-footer { display: none; }
+:is(#screen-blackjack,#screen-poker,#screen-roulette,#screen-baccarat):has(> .section.active:not([id$="-tab-game"])) > footer.games-footer {
+  display: block; flex: none; padding: 6px 12px 8px; margin: 0;
+}
+:is(#screen-blackjack,#screen-poker,#screen-roulette,#screen-baccarat) > footer .games-footer-title { display: none; }
+:is(#screen-blackjack,#screen-poker,#screen-roulette,#screen-baccarat) > footer .games-grid { max-width: 520px; gap: 6px; grid-template-columns: repeat(3, 1fr); }
+:is(#screen-blackjack,#screen-poker,#screen-roulette,#screen-baccarat) > footer .game-card-link { padding: 6px 4px; }
+:is(#screen-blackjack,#screen-poker,#screen-roulette,#screen-baccarat) > footer .game-card-icon svg { width: 1.7rem; height: 1.7rem; }
+:is(#screen-blackjack,#screen-poker,#screen-roulette,#screen-baccarat) > footer .game-card-icon { margin: 0 0 2px; }
+:is(#screen-blackjack,#screen-poker,#screen-roulette,#screen-baccarat) > footer .game-card-sub { display: none; }
+
+/* ---------- felt table: grows to fill, cards scale to what is left ---------- */
+:is(#screen-blackjack,#screen-poker,#screen-baccarat) .felt-table {
+  flex: 1 1 0; min-height: 0;
+  display: flex; flex-direction: column; justify-content: space-evenly;
+  padding: 6px 8px; margin: 0;
+}
+/* the query container must be a definite-height box (the game wrapper),
+   not the content-sized felt, so 100cqh/100cqw measure the real table area */
+:is(#screen-blackjack,#screen-poker,#screen-baccarat) .game-wrapper,
+:is(#screen-blackjack,#screen-poker,#screen-baccarat) .game-col { container-type: size; }
+:is(#screen-blackjack,#screen-poker,#screen-baccarat) .felt-table > * { margin-top: 0; margin-bottom: 0; }
+:is(#screen-blackjack,#screen-poker,#screen-baccarat) .hand-area,
+:is(#screen-blackjack,#screen-poker,#screen-baccarat) .hand-section { margin: 0; min-width: 0; }
+:is(#screen-blackjack,#screen-poker,#screen-baccarat) .hand-label { margin: 0 0 3px; font-size: 0.55rem; }
+:is(#screen-blackjack,#screen-poker,#screen-baccarat) .cards-row {
+  gap: calc(var(--cw, 40px) * 0.1); min-height: var(--ch, 60px); justify-content: center; flex-wrap: nowrap;
+}
+:is(#screen-blackjack,#screen-poker,#screen-baccarat) .playing-card {
+  width: var(--cw, 40px); height: var(--ch, 58px); min-width: 0; flex: none;
+  margin-left: 0; border-radius: calc(var(--ch, 58px) * 0.07);
+  cursor: pointer;
+}
+:is(#screen-blackjack,#screen-poker,#screen-baccarat) .card-corner-top,
+:is(#screen-blackjack,#screen-poker,#screen-baccarat) .card-corner-bottom { font-size: calc(var(--ch, 58px) * 0.17); top: 2px; left: 3px; }
+:is(#screen-blackjack,#screen-poker,#screen-baccarat) .card-corner-bottom { top: auto; left: auto; bottom: 2px; right: 3px; }
+:is(#screen-blackjack,#screen-poker,#screen-baccarat) .card-suit-center { font-size: calc(var(--ch, 58px) * 0.34); }
+:is(#screen-blackjack,#screen-poker,#screen-baccarat) .score-display,
+:is(#screen-blackjack,#screen-poker,#screen-baccarat) .combo-display { min-height: 0; margin-top: 3px; font-size: clamp(0.8rem, 2.4dvh, 1.1rem); line-height: 1.1; }
+:is(#screen-blackjack,#screen-baccarat) .result-msg { margin: 0; padding: 4px 8px; min-height: 0; font-size: clamp(0.78rem, 2.4dvh, 1.05rem); }
+:is(#screen-blackjack,#screen-baccarat) .result-msg .result-text { font-size: 1em; }
+/* round results must never spill out of their box */
+:is(#screen-blackjack,#screen-poker,#screen-baccarat,#screen-roulette) .result-msg,
+:is(#screen-blackjack,#screen-poker,#screen-baccarat,#screen-roulette) .result-box { max-width: 100%; overflow-wrap: anywhere; }
+:is(#screen-blackjack,#screen-poker,#screen-baccarat,#screen-roulette) .result-text { max-width: 100%; }
+
+/* card size per game: rows * ch + overhead must fit the table; width must fit too */
+#screen-blackjack .felt-table .cards-row {
+  --ch: clamp(38px, min(calc((100cqh - 112px) / 2), calc(100cqw / 4.6)), 178px);
+  --cw: calc(var(--ch) * 0.72);
+}
+#screen-poker .felt-table .cards-row {
+  --ch: clamp(34px, min(calc((100cqh - 82px) / 3), calc(100cqw / 4.5)), 126px);
+  --cw: calc(var(--ch) * 0.74);
+}
+/* short screens: keep the bigger (wrapper-based) cards from overflowing the one-screen fit */
+@media (max-height: 700px) {
+  #screen-poker .felt-table .cards-row { --ch: clamp(30px, min(calc((100cqh - 82px) / 3), calc(100cqw / 3.5)), 62px); }
+}
+#screen-baccarat .felt-table .cards-row {
+  --ch: clamp(38px, min(calc(100cqh - 96px), calc(100cqw / 5)), 178px);
+  --cw: calc(var(--ch) * 0.72);
+}
+
+/* ---------- shared compact controls ---------- */
+:is(#screen-blackjack,#screen-poker,#screen-roulette,#screen-baccarat) .btn-primary {
+  padding: 10px 22px; font-size: 0.72rem; min-height: 40px; margin: 0;
+}
+:is(#screen-blackjack,#screen-baccarat) .action-row {
+  display: flex; flex-wrap: nowrap; gap: 6px; justify-content: center; align-items: stretch; margin: 0; padding: 0;
+}
+:is(#screen-blackjack,#screen-baccarat) .action-row > * { flex: 1 1 0; min-width: 0; padding: 9px 6px; font-size: 0.7rem; letter-spacing: 0.08em; min-height: 40px; }
+:is(#screen-blackjack,#screen-baccarat) .action-row > .btn-primary { flex: 1.6 1 0; }
+:is(#screen-blackjack,#screen-baccarat) .speed-toggle {
+  position: absolute; top: 4px; right: 4px; z-index: 6; margin: 0; transform: scale(0.78); transform-origin: top right;
+}
+#screen-blackjack .deck-indicator { margin: 0; font-size: 0.55rem; line-height: 1; text-align: center; }
+@media (max-height: 700px) { #screen-blackjack .deck-indicator { display: none; } }
+
+/* bet panels: one tight row */
+:is(#screen-blackjack,#screen-baccarat) .bet-area {
+  display: flex; align-items: center; gap: 8px; padding: 6px 8px; margin: 0; flex-wrap: nowrap;
+}
+:is(#screen-blackjack,#screen-baccarat) .bet-area > .balance-display,
+:is(#screen-blackjack,#screen-baccarat) .bet-input-label { display: none; }
+:is(#screen-blackjack,#screen-baccarat) .bet-input-wrap { flex: 1; min-width: 0; display: flex; align-items: center; gap: 6px; padding: 0; }
+:is(#screen-blackjack,#screen-baccarat) .bet-inputs-row { flex: none; margin: 0; }
+:is(#screen-blackjack,#screen-baccarat) .bet-input-group { gap: 0; }
+:is(#screen-blackjack,#screen-baccarat) .bet-input-sublabel { display: none; }
+:is(#screen-blackjack,#screen-baccarat) .bet-input { width: clamp(72px, 22vw, 120px); padding: 7px 6px; font-size: 0.95rem; min-height: 36px; }
+:is(#screen-blackjack,#screen-baccarat) .quick-bets { flex: 1; display: flex; gap: 4px; margin: 0; flex-wrap: nowrap; justify-content: flex-end; min-width: 0; }
+:is(#screen-blackjack,#screen-baccarat) .quick-bet-btn { flex: 1 1 0; min-width: 0; padding: 7px 0; font-size: 0.62rem; letter-spacing: 0; min-height: 36px; }
+
+#screen-blackjack .ultimate-area {
+  display: flex; align-items: center; gap: 8px; padding: 5px 8px; margin: 0; flex-wrap: nowrap;
+}
+#screen-blackjack .ultimate-info { flex: 1; min-width: 0; }
+#screen-blackjack .ultimate-title { font-size: 0.85rem; white-space: nowrap; }
+#screen-blackjack .ultimate-desc { display: none; }
+#screen-blackjack .ultimate-input-wrap { flex: none; display: flex; align-items: center; gap: 4px; margin: 0; }
+#screen-blackjack .ultimate-input-wrap .bet-input-sublabel { display: none; }
+#screen-blackjack .ultimate-input { width: clamp(64px, 20vw, 100px); padding: 6px; min-height: 34px; }
+#screen-blackjack .ultimate-info-btn { flex: none; padding: 6px 8px; font-size: 0.6rem; white-space: nowrap; }
+
+/* ================= BACCARAT ================= */
+#screen-baccarat .hand-row { display: flex; gap: 6px; margin: 0; padding: 0; min-height: 0; align-items: center; justify-content: space-around; }
+#screen-baccarat .hand-row > .hand-area { flex: 1; }
+#screen-baccarat .road-under { margin: 0; padding: 4px 6px; }
+#screen-baccarat .road-under-label { display: none; }
+#screen-baccarat .road-map { max-height: 34px; overflow: hidden; margin: 0; padding: 0; }
+#screen-baccarat .bet-zones { display: grid; grid-template-columns: 1fr 0.8fr 1fr; gap: 6px; margin: 0; }
+#screen-baccarat .bet-zone, #screen-baccarat .tie-zone { padding: 6px 4px; min-height: 0; margin: 0; }
+#screen-baccarat .bet-zone-name { font-size: clamp(0.85rem, 2.6dvh, 1.1rem); }
+#screen-baccarat .bet-zone-odds { font-size: 0.55rem; }
+#screen-baccarat .bet-zone-amount { font-size: clamp(0.85rem, 2.4dvh, 1.1rem); margin-top: 2px; }
+#screen-baccarat .bonus-section { margin: 0; padding: 0; }
+#screen-baccarat .bonus-title, #screen-baccarat .bonus-info-row { display: none; }
+#screen-baccarat .bonus-bets { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; margin: 0; }
+#screen-baccarat .bonus-bets > * { padding: 4px 2px; min-width: 0; min-height: 0; overflow: hidden; }
+#screen-baccarat .bonus-bets > * * { font-size: 0.55rem; line-height: 1.15; }
+
+/* ================= POKER ================= */
+#screen-poker .bet-row { display: grid; grid-template-columns: repeat(3, 1fr) auto; gap: 6px; align-items: end; margin: 0; padding: 6px 8px; }
+#screen-poker .bet-field label { font-size: 0.55rem; margin-bottom: 2px; }
+#screen-poker .bet-field input { padding: 6px; font-size: 0.9rem; min-height: 34px; width: 100%; }
+#screen-poker .stake-bar { display: grid; grid-template-columns: repeat(5, 1fr); gap: 2px; padding: 4px 6px; margin: 0; }
+#screen-poker .stake-item { min-width: 0; padding: 0; text-align: center; }
+#screen-poker .stake-label { font-size: 0.5rem; letter-spacing: 0; }
+#screen-poker .stake-value { font-size: clamp(0.72rem, 2.2dvh, 0.95rem); }
+#screen-poker .result-box { margin: 0; padding: 5px 8px; min-height: 0; font-size: clamp(0.78rem, 2.3dvh, 1rem); }
+#screen-poker .action-btns { flex-wrap: nowrap; gap: 6px; margin: 0; }
+#screen-poker .action-btns > * { flex: 1 1 0; min-width: 0; padding: 8px 4px; font-size: 0.68rem; letter-spacing: 0.04em; min-height: 40px; }
+#screen-poker .game-col > :is(.paytable,.pay-tables,.bonus-tables,.pt-grid) { display: none; }
+
+/* ================= ROULETTE ================= */
+#rl-tab-game > div:first-child {
+  --wheel: clamp(96px, calc(100dvh - 540px), 300px);
+  --rh: clamp(20px, 4.2dvh, 42px);
+}
+#screen-roulette .wheel-section { gap: 2px; margin: 0; flex: none; }
+#screen-roulette .wheel-container { width: min(var(--wheel), 56vw); height: min(var(--wheel), 56vw); }
+#screen-roulette .wheel-container > * { max-width: 100%; max-height: 100%; }
+#screen-roulette .ball-display { font-size: clamp(1.1rem, 3.4dvh, 1.6rem); min-height: 1.1em; line-height: 1.1; }
+#screen-roulette .balance-bar { gap: 14px; padding: 4px 10px; flex: none; }
+#screen-roulette .balance-bar .bal-item * { font-size: clamp(0.7rem, 2.1dvh, 0.9rem); }
+#screen-roulette .balance-bar .bal-item > :first-child { font-size: 0.5rem; letter-spacing: 0.1em; }
+#screen-roulette .chip-selector { flex: none; }
+#screen-roulette .chip-selector-label { display: none; }
+#screen-roulette .chips-row { gap: 6px; flex-wrap: nowrap; }
+#screen-roulette .chip { width: clamp(38px, 10vw, 54px); height: clamp(38px, 10vw, 54px); font-size: clamp(0.65rem, 2vw, 0.9rem); }
+#screen-roulette .casino-table-wrap { overflow: visible; padding: 0; flex: none; }
+#screen-roulette .casino-table {
+  min-width: 0; width: 100%; padding: 4px; gap: 2px;
+  grid-template-columns: clamp(26px, 8vw, 52px) repeat(12, minmax(0, 1fr)) clamp(26px, 8vw, 52px);
+  grid-template-rows: repeat(3, var(--rh)) var(--rh) var(--rh);
+}
+#screen-roulette .zero-cell { font-size: clamp(0.9rem, 3vw, 1.4rem); }
+#screen-roulette .table-cell { font-size: clamp(0.58rem, 1.9vw, 0.95rem); }
+#screen-roulette .outside-cell, #screen-roulette .dozen-cell { font-size: clamp(0.5rem, 1.7vw, 0.8rem); letter-spacing: 0; }
+#screen-roulette .spin-speed { flex: none; }
+#screen-roulette .spin-speed button { padding: 4px 12px; font-size: 0.62rem; min-height: 26px; }
+#screen-roulette .spin-area { flex: none; flex-wrap: nowrap; gap: 6px; }
+#screen-roulette .spin-area > * { flex: 1 1 0; min-width: 0; padding: 8px 6px; font-size: 0.72rem; letter-spacing: 0.12em; min-height: 40px; }
+#screen-roulette .spin-area > .btn-primary { flex: 1.5 1 0; }
+#screen-roulette .result-msg { padding: 4px 8px; min-height: 0; flex: none; font-size: clamp(0.78rem, 2.3dvh, 1rem); }
+#screen-roulette .history-label { display: none; }
+#screen-roulette .history-strip { flex-wrap: nowrap; overflow: hidden; padding: 4px 6px; min-height: 0; gap: 4px; }
+#rl-tab-game > div:first-child > div:last-child { flex: none; }
+
+/* very short screens: squeeze a bit more */
+@media (max-height: 600px) {
+  :is(#screen-blackjack,#screen-poker,#screen-roulette,#screen-baccarat) > .top-bar { padding: 3px 10px; }
+  :is(#screen-blackjack,#screen-poker,#screen-roulette,#screen-baccarat) > nav .tab-btn { padding: 5px 12px; }
+  :is(#screen-blackjack,#screen-baccarat) .btn-primary, :is(#screen-blackjack,#screen-baccarat) .action-row > * { min-height: 34px; padding-top: 6px; padding-bottom: 6px; }
+}
+
+/* ===================== round 2 fixes ===================== */
+/* theme sets flex-direction on some of these; make it explicit */
+:is(#screen-blackjack,#screen-baccarat) .bet-area { flex-direction: row; }
+:is(#screen-blackjack,#screen-baccarat) .bet-input-wrap { flex-direction: row; }
+#screen-blackjack .ultimate-area { flex-direction: row; }
+
+/* smaller top bar so the table gets the room */
+:is(#screen-blackjack,#screen-poker,#screen-roulette,#screen-baccarat) > .top-bar .rc-ava-btn { width: 30px; height: 30px; padding: 0; }
+:is(#screen-blackjack,#screen-poker,#screen-roulette,#screen-baccarat) > .top-bar .top-bar-balance { padding: 3px 10px; }
+:is(#screen-blackjack,#screen-poker,#screen-roulette,#screen-baccarat) > .top-bar .top-bar-title { font-size: 0.85rem; }
+
+/* ---------- poker layout: table in the middle, pay tables beside it on wide screens ---------- */
+#screen-poker .side-left { display: none; }
+#screen-poker .game-col { flex: 1 1 0; min-width: 0; min-height: 0; display: flex; flex-direction: column; gap: 6px; }
+#screen-poker .side-tables { display: none; }
+@media (min-width: 1060px) {
+  #screen-poker .side-tables { display: flex; flex: none; width: 240px; flex-direction: column; gap: 8px; overflow: hidden; }
+  #screen-poker .pay-table td, #screen-poker .pay-table-head { padding-top: 3px; padding-bottom: 3px; font-size: 0.8rem; }
+  #pk-tab-game.active { max-width: 1060px; }
+}
+#pk-tab-game > .game-layout { margin: 0; }
+
+/* ---------- baccarat compaction ---------- */
+#screen-baccarat .bet-zones > * { grid-column: auto; grid-row: auto; }
+#screen-baccarat .bet-zone-sub, #screen-baccarat .bonus-zone-desc { display: none; }
+#screen-baccarat .bonus-zone-name { font-size: 0.58rem; line-height: 1.1; white-space: normal; }
+#screen-baccarat .bonus-zone-amount { font-size: 0.7rem; margin: 0; }
+#screen-baccarat .road-map { max-height: 30px; }
+@media (max-height: 700px) { #screen-baccarat .road-under { display: none; } }
+
+/* ---------- roulette compaction ---------- */
+#screen-roulette .ball-display { font-size: clamp(0.85rem, 2.4dvh, 1.25rem); letter-spacing: 1px; }
+#screen-roulette .balance-bar { padding: 2px 8px; gap: 12px; }
+#screen-roulette .balance-bar .bal-item { display: flex; flex-direction: column; align-items: center; line-height: 1.15; }
+@media (max-height: 700px) {
+  #screen-roulette .history-strip, #screen-roulette .history-strip + *, #rl-tab-game > div:first-child > div:last-child { display: none; }
+}
+
+/* ===================== round 3 ===================== */
+/* more than 4 cards in a row: overlap them instead of overflowing */
+:is(#screen-blackjack,#screen-poker,#screen-baccarat) .cards-row:has(> :nth-child(5)) .playing-card + .playing-card { margin-left: calc(var(--cw) * -0.3); }
+:is(#screen-blackjack,#screen-baccarat) .cards-row:has(> :nth-child(4)) .playing-card + .playing-card { margin-left: calc(var(--cw) * -0.15); }
+
+/* ids in the selector: must beat the generic ":is(... div:first-child)" rule above */
+#screen-poker #pk-tab-game > .game-layout { display: flex; flex-direction: row; gap: 14px; align-items: stretch; flex: 1 1 0; min-height: 0; }
+#screen-blackjack .ultimate-title { font-size: 0.72rem; overflow: hidden; text-overflow: ellipsis; }
+#screen-blackjack .ultimate-input { width: clamp(56px, 18vw, 100px); }
+#screen-blackjack .ultimate-info-btn { padding: 4px 6px; font-size: 0.52rem; letter-spacing: 0; }
+
+/* roulette: balance strip, speed toggle and wheel/ball share rows on phones */
+#screen-roulette .balance-bar { padding: 2px 6px; }
+#screen-roulette .balance-bar .bal-item * { line-height: 1.1; }
+#screen-roulette #rl-tab-game > div:first-child > .spin-speed { position: absolute; top: 2px; right: 2px; z-index: 5; }
+@media (max-height: 900px) and (max-width: 899px) {
+  #screen-roulette #rl-tab-game > div:first-child { --wheel: clamp(80px, calc(100dvh - 545px), 280px); }
+  #screen-roulette .wheel-section { flex-direction: row; align-items: center; justify-content: center; gap: 14px; }
+  #screen-roulette .ball-display { max-width: 40%; text-align: left; }
+}
+@media (min-width: 900px) and (orientation: landscape) {
+  #screen-roulette #rl-tab-game > div:first-child {
+    display: grid; grid-template-columns: minmax(240px, 34%) minmax(0, 1fr); column-gap: 16px; row-gap: 6px;
+    align-content: start; --wheel: clamp(150px, calc(100dvh - 340px), 340px);
+  }
+  #screen-roulette #rl-tab-game > div:first-child > * { grid-column: 2; }
+  #screen-roulette #rl-tab-game > div:first-child > .wheel-section { grid-column: 1; grid-row: 1 / span 9; align-self: center; flex-direction: column; }
+  #screen-roulette #rl-tab-game > div:first-child > .spin-speed { position: static; }
+  #screen-roulette .wheel-container { width: var(--wheel); height: var(--wheel); }
+  #screen-roulette .ball-display { max-width: none; text-align: center; }
+}
+
+#screen-roulette .rl-wrap { width: 100%; max-width: none; align-items: stretch; margin: 0; }
+#screen-roulette .rl-wrap > .wheel-section { align-self: center; }
+@media (min-width: 900px) and (orientation: landscape) {
+  #screen-roulette #rl-tab-game > .rl-wrap { max-width: 1000px; margin: 0 auto; align-items: start; }
+}
+
+/* result line: one line, scaled */
+#screen-roulette .result-msg, #screen-roulette .result-msg * { font-size: clamp(0.78rem, 2.2dvh, 1rem); line-height: 1.15; letter-spacing: 0.04em; }
+#screen-roulette .chip-selector { padding: 4px 0; }
+
+/* felt watermark stays behind the cards */
+:is(#screen-blackjack,#screen-poker,#screen-baccarat) .felt-table::before,
+:is(#screen-blackjack,#screen-poker,#screen-baccarat) .felt-table::after { z-index: 0; pointer-events: none; }
+:is(#screen-blackjack,#screen-poker,#screen-baccarat) .felt-table > * { position: relative; z-index: 1; }
