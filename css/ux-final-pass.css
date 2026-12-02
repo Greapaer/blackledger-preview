@@ -527,3 +527,49 @@
   #screen-crazytime .ct-wheel-wrap { width: min(100%, min(58vw, 27vh, 245px)) !important; }
   #screen-crazytime .ct-zone-label { font-size: .61rem !important; }
 }
+
+/* Mobile Blackjack action deck: all player choices stay visible and tappable. */
+#screen-blackjack #bj-action-row {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  justify-content: center !important;
+  align-items: stretch !important;
+  gap: 8px !important;
+  width: 100% !important;
+  min-height: 0 !important;
+  padding: 8px 0 !important;
+}
+#screen-blackjack #bj-action-row > button {
+  flex: 1 1 120px !important;
+  min-width: 0 !important;
+  min-height: 44px !important;
+  padding: 9px 10px !important;
+  white-space: normal !important;
+  line-height: 1.2 !important;
+}
+#screen-blackjack #bj-action-row > button:disabled {
+  opacity: .38 !important;
+  cursor: not-allowed !important;
+}
+#screen-blackjack .split-container {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fit,minmax(min(100%,190px),1fr)) !important;
+  align-items: stretch !important;
+  gap: 9px !important;
+  width: 100% !important;
+}
+#screen-blackjack .split-hand {
+  min-width: 0 !important;
+  max-width: none !important;
+  padding: clamp(6px,1vw,10px) !important;
+}
+@media (max-width: 560px) {
+  #screen-blackjack #bj-action-row { display: grid !important; grid-template-columns: repeat(2,minmax(0,1fr)) !important; gap: 7px !important; }
+  #screen-blackjack #bj-action-row > button { width: 100% !important; min-width: 0 !important; font-size: clamp(.66rem,2.7vw,.82rem) !important; padding: 9px 5px !important; }
+  #screen-blackjack .split-container { grid-template-columns: repeat(2,minmax(0,1fr)) !important; }
+  #screen-blackjack .split-hand { padding: 6px 4px !important; }
+}
+@media (max-width: 360px) {
+  #screen-blackjack .split-container { grid-template-columns: minmax(0,1fr) !important; }
+  #screen-blackjack #bj-action-row > button { font-size: .64rem !important; }
+}
