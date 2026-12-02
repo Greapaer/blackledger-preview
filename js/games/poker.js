@@ -151,12 +151,13 @@ function revealBotCards(cards) {
         <div class="card-suit-center ${isRed?'card-red':'card-black'}">${suit}</div>
         <div class="card-corner-bottom ${isRed?'card-red':'card-black'}">${rank}<br>${suit}</div>`;
     };
-    setTimeout(reveal,390);
+    setTimeout(reveal,420);
     setTimeout(()=>{
       div.classList.remove('poker-reveal-flip');
+      // Do not restore the generic card-deal animation after the reveal.
       div.style.animation='none';
       div.style.transform='none';
-    },790);
+    },900);
     setTimeout(playCardSound, i*180);
   });
 }
