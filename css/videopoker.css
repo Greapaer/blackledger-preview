@@ -1041,3 +1041,41 @@ html:has(#screen-videopoker:not([hidden])) #rc-stage { height: auto; min-height:
   font-size: inherit !important;
   line-height: 1 !important;
 }
+
+/* Phone layout: keep the five mini-cards inside each hand card without scaling them. */
+@media (max-width: 520px) {
+  #screen-videopoker #vp-handsGrid[data-count="10"] .vp-attached,
+  #screen-videopoker #vp-handsGrid[data-count="19"] .vp-attached,
+  #screen-videopoker #vp-handsGrid[data-count="21"] .vp-attached {
+    grid-template-columns: repeat(2,minmax(0,1fr)) !important;
+  }
+  #screen-videopoker #vp-handsGrid .vp-hand.attached-hand .vp-hand-cards {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    gap: 1px !important;
+    min-width: 0 !important;
+    width: 100% !important;
+  }
+  #screen-videopoker #vp-handsGrid .vp-hand.attached-hand .vp-hand-cards .playing-card {
+    flex: 0 0 20px !important;
+    width: 20px !important;
+    height: 30px !important;
+  }
+  #screen-videopoker #vp-handsGrid[data-count="10"] .vp-hand.attached-hand .card-corner-top,
+  #screen-videopoker #vp-handsGrid[data-count="10"] .vp-hand.attached-hand .card-corner-bottom,
+  #screen-videopoker #vp-handsGrid[data-count="19"] .vp-hand.attached-hand .card-corner-top,
+  #screen-videopoker #vp-handsGrid[data-count="19"] .vp-hand.attached-hand .card-corner-bottom,
+  #screen-videopoker #vp-handsGrid[data-count="21"] .vp-hand.attached-hand .card-corner-top,
+  #screen-videopoker #vp-handsGrid[data-count="21"] .vp-hand.attached-hand .card-corner-bottom {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: flex-start !important;
+    gap: 0 !important;
+    font-size: .46rem !important;
+  }
+  #screen-videopoker #vp-handsGrid[data-count="10"] .vp-hand.attached-hand .card-suit-center,
+  #screen-videopoker #vp-handsGrid[data-count="19"] .vp-hand.attached-hand .card-suit-center,
+  #screen-videopoker #vp-handsGrid[data-count="21"] .vp-hand.attached-hand .card-suit-center {
+    font-size: .52rem !important;
+  }
+}
