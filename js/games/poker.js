@@ -90,79 +90,79 @@ function createDeck() {
 function draw(n) { return deck.splice(0,n); }
 
 // ==================== RENDER CARDS (animated) ====================
-function renderCards(containerId, cards, animationType='deal') {
-  const el=document.getElementById('pk-' + containerId);
-  el.innerHTML='';
-  // Video-poker style: poker player cards are always face-up immediately and stable.
-  const flipOn = false;
-  cards.forEach((card,i)=>{
-    const div=document.createElement('div');
-    div.className='playing-card';
-    const isCommunity = (animationType==='community');
-    const isLive = (card!=='BACK');
-    if(card==='BACK') {
-      div.classList.add('card-back');
-    } else {
-      const rank=card.slice(0,-1), suit=card.slice(-1);
-      const isRed=RED.has(suit);
-      div.innerHTML=`
-        <div class="card-corner-top ${isRed?'card-red':'card-black'}">${rank}<br>${suit}</div>
-        <div class="card-suit-center ${isRed?'card-red':'card-black'}">${suit}</div>
-        <div class="card-corner-bottom ${isRed?'card-red':'card-black'}">${rank}<br>${suit}</div>`;
-    }
-    el.appendChild(div);
-    // Poker player cards are not RC_CARDFLIP face-down; show face-up immediately.
-    // (Dealer/community rendering is unaffected.)
+const POKER_CARD_FLY_MS = 520;
+const POKER_CARD_FLIP_MS = 620;
+const POKER_CARD_STAGGER_MS = 165;
 
-    const delay = i * 110;
-    if(animationType==='community') {
-      // community cards (flop / turn / river) appear immediately
-      div.style.animation='none';
-      div.style.opacity='1';
-      div.style.transform='none';
-      playCardSound();
-    } else {
-      // Card is visible immediately; keep only the sound delay.
-      div.style.setProperty('--deal-delay', (i * 145) + 'ms');
-      div.classList.add('show');
-      setTimeout(()=>{
-        // dealing always makes a soft card sound
-        playCardSound();
-      }, 80 + delay);
-    }
-  });
+function pokerSleep(ms) { return new Promise(resolve => setTimeout(resolve, ms)); }
+
+function pokerFaceHTML(card) {
+  if (!card || card === 'BACK') return '';
+  const rank = card.slice(0, -1), suit = card.slice(-1), isRed = RED.has(suit);
+  const color = isRed ? 'card-red' : 'card-black';
+  return '<div class="card-corner-top ' + color + '">' + rank + '<br>' + suit + '</div>' +
+    '<div class="card-suit-center ' + color + '">' + suit + '</div>' +
+    '<div class="card-corner-bottom ' + color + '">' + rank + '<br>' + suit + '</div>';
 }
 
-// Reveal bot cards with 3D flip animation + sound
-function revealBotCards(cards) {
-  const el=document.getElementById('pk-botCards');
-  const backs=[...el.querySelectorAll('.playing-card.card-back')];
-  cards.forEach((card,i)=>{
-    const rank=card.slice(0,-1), suit=card.slice(-1), isRed=RED.has(suit);
-    let div=backs[i];
-    if(!div){ div=document.createElement('div'); div.className='playing-card card-back'; el.appendChild(div); }
-    // Freeze the deal transform and rotate the same node around its centre.
-    div.classList.remove('show');
-    div.style.animation='none';
-    div.style.transform='none';
-    void div.offsetWidth;
-    div.classList.add('poker-reveal-flip');
-    const reveal=()=>{
-      div.classList.remove('card-back');
-      div.innerHTML=`
-        <div class="card-corner-top ${isRed?'card-red':'card-black'}">${rank}<br>${suit}</div>
-        <div class="card-suit-center ${isRed?'card-red':'card-black'}">${suit}</div>
-        <div class="card-corner-bottom ${isRed?'card-red':'card-black'}">${rank}<br>${suit}</div>`;
-    };
-    setTimeout(reveal,420);
-    setTimeout(()=>{
-      div.classList.remove('poker-reveal-flip');
-      // Do not restore the generic card-deal animation after the reveal.
-      div.style.animation='none';
-      div.style.transform='none';
-    },900);
-    setTimeout(playCardSound, i*180);
+function makePokerCard(card) {
+  const div = document.createElement('div');
+  div.className = 'playing-card poker-card is-face-down';
+  div.innerHTML = '<div class="poker-card-inner">' +
+    '<div class="poker-card-face poker-card-front">' + pokerFaceHTML(card) + '</div>' +
+    '<div class="poker-card-face poker-card-back"><span>✦</span></div>' +
+    '</div>';
+  return div;
+}
+
+async function flipPokerCard(cardEl) {
+  if (!cardEl || !cardEl.classList.contains('is-face-down')) return;
+  const inner = cardEl.querySelector('.poker-card-inner');
+  if (!inner) { cardEl.classList.remove('is-face-down'); return; }
+  cardEl.classList.add('is-flipping');
+  void inner.offsetWidth;
+  cardEl.classList.remove('is-face-down');
+  await pokerSleep(POKER_CARD_FLIP_MS + 40);
+  cardEl.classList.remove('is-flipping');
+}
+
+async function renderCards(containerId, cards, animationType = 'deal', options = {}) {
+  const host = document.getElementById('pk-' + containerId);
+  if (!host) return;
+  host.innerHTML = '';
+  const keepBack = !!options.keepBack;
+  const jobs = [];
+
+  cards.forEach((card, index) => {
+    const node = makePokerCard(card);
+    node.style.setProperty('--poker-deal-delay', (index * POKER_CARD_STAGGER_MS) + 'ms');
+    node.classList.add('poker-deal-fly');
+    host.appendChild(node);
+    jobs.push((async function () {
+      await pokerSleep(index * POKER_CARD_STAGGER_MS + POKER_CARD_FLY_MS + 35);
+      if (!node.isConnected) return;
+      node.classList.remove('poker-deal-fly');
+      node.classList.add('poker-dealt');
+      node.style.animation = 'none';
+      if (!keepBack && card !== 'BACK') {
+        playCardSound();
+        await flipPokerCard(node);
+      }
+    })());
   });
+  await Promise.all(jobs);
+}
+
+// Reveal the dealer's two already-dealt cards, one at a time.
+async function revealBotCards(cards) {
+  const host = document.getElementById('pk-botCards');
+  if (!host) return;
+  const nodes = Array.from(host.querySelectorAll('.poker-card'));
+  for (let i = 0; i < cards.length && i < nodes.length; i++) {
+    await pokerSleep(i ? 170 : 0);
+    playCardSound();
+    await flipPokerCard(nodes[i]);
+  }
 }
 
 // ==================== HAND EVALUATION ====================
@@ -289,25 +289,25 @@ function showActions(hint,buttons){
   });
 }
 
-// Append only new cards to the table without re-animating existing ones
-function appendCards(containerId, newCards) {
-  const el = document.getElementById('pk-' + containerId);
-  const existingCount = el.children.length;
-  newCards.forEach((card, i) => {
-    const div = document.createElement('div');
-    div.className = 'playing-card';
-    const rank = card.slice(0,-1), suit = card.slice(-1);
-    const isRed = RED.has(suit);
-    div.innerHTML = `
-      <div class="card-corner-top ${isRed?'card-red':'card-black'}">${rank}<br>${suit}</div>
-      <div class="card-suit-center ${isRed?'card-red':'card-black'}">${suit}</div>
-      <div class="card-corner-bottom ${isRed?'card-red':'card-black'}">${rank}<br>${suit}</div>`;
-    div.classList.add('community-deal-card');
-    div.style.setProperty('--community-delay', (i * COMMUNITY_CARD_STAGGER_MS) + 'ms');
-    el.appendChild(div);
-    // Community cards fly in one-by-one from above the felt.
-    setTimeout(playCardSound, i * COMMUNITY_CARD_STAGGER_MS);
+// Append new board cards: fly in from the upper-right, land, then flip face-up.
+async function appendCards(containerId, newCards) {
+  const host = document.getElementById('pk-' + containerId);
+  if (!host || !newCards.length) return;
+  const jobs = newCards.map(async function (card, index) {
+    await pokerSleep(index * POKER_CARD_STAGGER_MS);
+    const node = makePokerCard(card);
+    node.style.setProperty('--poker-deal-delay', '0ms');
+    node.classList.add('poker-deal-fly');
+    host.appendChild(node);
+    await pokerSleep(POKER_CARD_FLY_MS + 35);
+    if (!node.isConnected) return;
+    node.classList.remove('poker-deal-fly');
+    node.classList.add('poker-dealt');
+    node.style.animation = 'none';
+    playCardSound();
+    await flipPokerCard(node);
   });
+  await Promise.all(jobs);
 }
 
 // ==================== GAME FLOW ====================
@@ -323,8 +323,8 @@ function clampBet(id, val, max){
   return val;
 }
 
-function startGame(){ if (!RC.inPlay()) { return; }
-  if(stage&&stage!=='done') return;   // a round is already running
+async function startGame(){ if (!RC.inPlay()) { return; }
+  if(stage&&stage!=='done') return;
   bbBet=Math.max(0,parseInt(document.getElementById('pk-bbBet').value)||0);
   bbBet=clampBet('pk-bbBet',bbBet,MAX_BB);
   anteBet=bbBet;
@@ -344,89 +344,95 @@ function startGame(){ if (!RC.inPlay()) { return; }
   deck=createDeck();
   playerCards=draw(2); botCards=draw(2);
   flop=[]; turn=[]; river=[];
-  renderCards('playerCards',playerCards,'deal');
-  renderCards('botCards',['BACK','BACK'],'deal');
-  renderCards('tableCards',[],'deal');
+  stage='dealing';
   document.getElementById('pk-playerCombo').textContent='';
   document.getElementById('pk-dealerCombo').textContent='';
   document.getElementById('pk-resultBox').innerHTML='';
+  const playerDeal = renderCards('playerCards',playerCards,'deal');
+  const dealerDeal = renderCards('botCards',botCards,'deal',{keepBack:true});
+  renderCards('tableCards',[],'deal');
+  await Promise.all([playerDeal,dealerDeal]);
+  await pokerSleep(140);
   stage='preflop';
-  setTimeout(()=>{
-    showActions('Префлоп',[
-      {label:'Ставка 4×',cls:'btn-primary',onClick:()=>playerMove(4)},
-      {label:'Чек',cls:'btn-secondary',onClick:()=>playerMove(0)},
-    ]);
-  }, 400);
+  showActions('Префлоп',[
+    {label:'Ставка 4×',cls:'btn-primary',onClick:()=>playerMove(4)},
+    {label:'Чек',cls:'btn-secondary',onClick:()=>playerMove(0)},
+  ]);
 }
 
-function playerMove(mult){ if (!RC.inPlay()) { return; }
+async function playerMove(mult){ if (!RC.inPlay()) { return; }
+  if (stage === 'dealing' || stage === 'done' || stage === 'showdown') return;
   if(mult>0){
     const stake=bbBet*mult;
     if(stake>casinoBalance){showToast('Недостаточно средств');return;}
     casinoBalance-=stake;
-    recordTx(`Покер — Play bet ${mult}×`,-stake);
+    recordTx('Покер — Play bet '+mult+'×',-stake);
     currentPlayBet+=stake;
     RCWallet.setPending('poker',bbBet*2+tripsBet+ultimateBet+currentPlayBet,true,casinoBalance);
     updateStakeBar();
     playChipSound();
   }
-  clearActions();   // one click per decision: no double stake while cards are dealt
+  clearActions();
+
   if(stage==='preflop'){
     if(mult===4){
       draw(1); flop=draw(3); draw(1); turn=draw(1); draw(1); river=draw(1);
-      appendCards('tableCards',[...flop,...turn,...river]);
-      setTimeout(()=>{updateCombo(true);stage='showdown';finishGame();},communityDealDuration(flop.length + turn.length + river.length));
+      await appendCards('tableCards',[...flop,...turn,...river]);
+      updateCombo(true);
+      stage='showdown';
+      await finishGame();
       return;
     }
     draw(1); flop=draw(3);
-    appendCards('tableCards',flop);
-    setTimeout(()=>{
-      updateCombo(true);
-      stage='flop';
-      showActions('Флоп',[
-        {label:'Ставка 2×',cls:'btn-primary',onClick:()=>playerMove(2)},
-        {label:'Чек',cls:'btn-secondary',onClick:()=>playerMove(0)},
-      ]);
-    }, communityDealDuration(flop.length));
+    await appendCards('tableCards',flop);
+    updateCombo(true);
+    stage='flop';
+    showActions('Флоп',[
+      {label:'Ставка 2×',cls:'btn-primary',onClick:()=>playerMove(2)},
+      {label:'Чек',cls:'btn-secondary',onClick:()=>playerMove(0)},
+    ]);
   } else if(stage==='flop'){
     if(mult===2){
       draw(1); turn=draw(1); draw(1); river=draw(1);
-      appendCards('tableCards',[...turn,...river]);
-      setTimeout(()=>{updateCombo(true);stage='showdown';finishGame();},communityDealDuration(turn.length + river.length));
+      await appendCards('tableCards',[...turn,...river]);
+      updateCombo(true);
+      stage='showdown';
+      await finishGame();
       return;
     }
     draw(1); turn=draw(1); draw(1); river=draw(1);
-    appendCards('tableCards',[...turn,...river]);
-    setTimeout(()=>{
-      updateCombo(true);
-      stage='turn_river';
-      showActions('Терн / Ривер',[
-        {label:'Ставка 1×',cls:'btn-primary',onClick:()=>playerMove(1)},
-        {label:'Фолд',cls:'btn-danger',onClick:foldGame},
-      ]);
-    }, communityDealDuration(turn.length + river.length));
+    await appendCards('tableCards',[...turn,...river]);
+    updateCombo(true);
+    stage='turn_river';
+    showActions('Терн / Ривер',[
+      {label:'Ставка 1×',cls:'btn-primary',onClick:()=>playerMove(1)},
+      {label:'Фолд',cls:'btn-danger',onClick:foldGame},
+    ]);
   } else if(stage==='turn_river'){
     stage='showdown';
     updateCombo(true);
-    finishGame();
+    await finishGame();
   }
 }
 
-function foldGame(){
-  if(stage==='showdown'||stage==='done') return;
+async function foldGame(){
+  if(stage==='showdown'||stage==='done'||stage==='dealing') return;
   stage='showdown';
   clearActions();
-  revealBotCards(botCards);
 
   if(!flop.length){draw(1);flop=draw(3);}
   if(!turn.length){draw(1);turn=draw(1);draw(1);river=draw(1);}
 
-  // Reveal the remaining board even after a fold so independent side bets can settle.
+  // Reveal the full board and dealer cards before settling the fold.
   const tableEl = document.getElementById('pk-tableCards');
   const existing = tableEl.children.length;
   const communityCards = [...flop,...turn,...river];
   const toAdd = communityCards.slice(existing);
-  if(toAdd.length) appendCards('tableCards', toAdd);
+  await Promise.all([
+    toAdd.length ? appendCards('tableCards', toAdd) : Promise.resolve(),
+    revealBotCards(botCards)
+  ]);
+  await pokerSleep(180);
 
   const dealerEval = evaluateHand([...botCards,...communityCards]);
   const sideEval = evaluateSideBets(communityCards);
@@ -458,84 +464,77 @@ function foldGame(){
   if(pokerStats.rounds.length>80) pokerStats.rounds=pokerStats.rounds.slice(0,80);
   savePokerStats();
 
-  const resultDelay = Math.max(POKER_REVEAL_SETTLE_MS, communityDealDuration(toAdd.length));
-  setTimeout(()=>{
-    document.getElementById('pk-dealerCombo').textContent=dealerEval.name;
-    document.getElementById('pk-dealerCombo').className='combo-display better';
-    updateCombo(true);
-    const sideText = sidePayout > 0 ? ' &nbsp;·&nbsp; Боковые ставки: +' + fmtMoney(sidePayout) : '';
-    setResult('Вы сбросили карты' + sideText, sidePayout > 0 ? 'result-push' : 'result-loss');
-    clearActions();
-    setTimeout(showNewGameBtn,500);
-  },resultDelay);
+  document.getElementById('pk-dealerCombo').textContent=dealerEval.name;
+  document.getElementById('pk-dealerCombo').className='combo-display better';
+  updateCombo(true);
+  const sideText = sidePayout > 0 ? ' · Боковые ставки: +' + fmtMoney(sidePayout) : '';
+  setResult('Вы сбросили карты' + sideText, sidePayout > 0 ? 'result-push' : 'result-loss');
+  setTimeout(showNewGameBtn,500);
 }
 
-function finishGame(){
+async function finishGame(){
   clearActions();
-  setTimeout(()=>{
-    revealBotCards(botCards);
-    setTimeout(()=>{
-      const communityCards=[...flop,...turn,...river];
-      const dAll=[...botCards,...communityCards];
-      const sideEval=evaluateSideBets(communityCards);
-      const pEv=sideEval.playerEval;
-      const dEv=evaluateHand(dAll);
-      const cmp=compareHands(pEv,dEv);
-      const pEl=document.getElementById('pk-playerCombo');
-      const dEl=document.getElementById('pk-dealerCombo');
-      pEl.textContent=pEv.name; dEl.textContent=dEv.name;
-      if(cmp>0){pEl.className='combo-display better';dEl.className='combo-display worse';}
-      else if(cmp<0){pEl.className='combo-display worse';dEl.className='combo-display better';}
-      else{pEl.className='combo-display tie';dEl.className='combo-display tie';}
-      const playerWins=cmp>0; const tie=cmp===0; const dealerQualified=dEv.score>=1;
-      let totalWin=0; const msgs=[];
-      if(playerWins){totalWin+=currentPlayBet*2;msgs.push('Play 1:1');}
-      else if(tie){totalWin+=currentPlayBet;msgs.push('Play push');}
-      if(tie||!dealerQualified){totalWin+=anteBet;msgs.push('Ante push');}
-      else if(playerWins){totalWin+=anteBet*2;msgs.push('Ante 1:1');}
-      const blindMults={'Стрит':1,'Флеш':2,'Фулл-хаус':3,'Каре':10,'Стрит-флеш':50,'Роял-флеш':500};
-      if(tie){totalWin+=bbBet;msgs.push('Blind push');}
-      else if(playerWins){
-        const bm=blindMults[pEv.name]||0;
-        if(bm>0){totalWin+=bbBet*(bm+1);msgs.push(`Blind ${bm}:1`);}
-        else{totalWin+=bbBet;msgs.push('Blind push');}
-      }
-      if(sideEval.tripsPayout>0){totalWin+=sideEval.tripsPayout;msgs.push(`Trips ${sideEval.tripsMultiplier}:1`);}
-      if(sideEval.ultimatePayout>0){totalWin+=sideEval.ultimatePayout;msgs.push(`Ultimate ${sideEval.ultimateMultiplier}×`);}
-      casinoBalance+=totalWin;
-      RCWallet.setPending('poker',0);
-      if(totalWin>0) recordTx('Покер — выплата',totalWin);
-      updateStakeBar();
-      if(playerWins){
-        playWinSound();
-        setResult(`${totalWin>0?`+${fmtMoney(totalWin)}`:'—'} &nbsp;·&nbsp; ${msgs.join(' · ')}`,'result-win');
-      } else if(tie&&totalWin>0){
-        setResult(`Ничья &nbsp;·&nbsp; ${msgs.join(' · ')}`,'result-push');
-      } else if(tie){
-        setResult(`Ничья &nbsp;·&nbsp; ${msgs.join(' · ')}`,'result-push');
-      } else {
-        setResult('Проигрыш','result-loss');
-      }
-      // Stats
-      const totalBet = bbBet*2 + tripsBet + ultimateBet + currentPlayBet;
-      const netPnl = totalWin - totalBet;
-      pokerStats.games=(pokerStats.games||0)+1;
-      if(playerWins) pokerStats.wins=(pokerStats.wins||0)+1;
-      else if(!tie) pokerStats.losses=(pokerStats.losses||0)+1;
-      else pokerStats.pushes=(pokerStats.pushes||0)+1;
-      if(totalWin>(pokerStats.maxWin||0)) pokerStats.maxWin=totalWin;
-      pokerStats.totalWon=(pokerStats.totalWon||0)+totalWin;
-      pokerStats.totalLost=(pokerStats.totalLost||0)+totalBet;
-      pokerStats.pnl=(pokerStats.pnl||0)+netPnl;
-      const comboRank={'Роял-флеш':9,'Стрит-флеш':8,'Каре':7,'Фулл-хаус':6,'Флеш':5,'Стрит':4,'Сет':3,'Две пары':2,'Пара':1};
-      if((comboRank[pEv.name]||0)>(comboRank[pokerStats.bestCombo]||0)) pokerStats.bestCombo=pEv.name;
-      if(!pokerStats.rounds) pokerStats.rounds=[];
-      pokerStats.rounds.unshift({n:(pokerStats.games||1),pHand:pEv.name,dHand:dEv.name,outcome:playerWins?'win':tie?'push':'loss',payout:totalWin});
-      if(pokerStats.rounds.length>80) pokerStats.rounds=pokerStats.rounds.slice(0,80);
-      savePokerStats();
-      setTimeout(showNewGameBtn,700);
-    },POKER_REVEAL_SETTLE_MS);
-  },300);
+  await pokerSleep(220);
+  await revealBotCards(botCards);
+  await pokerSleep(POKER_REVEAL_SETTLE_MS);
+
+  const communityCards=[...flop,...turn,...river];
+  const dAll=[...botCards,...communityCards];
+  const sideEval=evaluateSideBets(communityCards);
+  const pEv=sideEval.playerEval;
+  const dEv=evaluateHand(dAll);
+  const cmp=compareHands(pEv,dEv);
+  const pEl=document.getElementById('pk-playerCombo');
+  const dEl=document.getElementById('pk-dealerCombo');
+  pEl.textContent=pEv.name; dEl.textContent=dEv.name;
+  if(cmp>0){pEl.className='combo-display better';dEl.className='combo-display worse';}
+  else if(cmp<0){pEl.className='combo-display worse';dEl.className='combo-display better';}
+  else{pEl.className='combo-display tie';dEl.className='combo-display tie';}
+  const playerWins=cmp>0; const tie=cmp===0; const dealerQualified=dEv.score>=1;
+  let totalWin=0; const msgs=[];
+  if(playerWins){totalWin+=currentPlayBet*2;msgs.push('Play 1:1');}
+  else if(tie){totalWin+=currentPlayBet;msgs.push('Play push');}
+  if(tie||!dealerQualified){totalWin+=anteBet;msgs.push('Ante push');}
+  else if(playerWins){totalWin+=anteBet*2;msgs.push('Ante 1:1');}
+  const blindMults={'Стрит':1,'Флеш':2,'Фулл-хаус':3,'Каре':10,'Стрит-флеш':50,'Роял-флеш':500};
+  if(tie){totalWin+=bbBet;msgs.push('Blind push');}
+  else if(playerWins){
+    const bm=blindMults[pEv.name]||0;
+    if(bm>0){totalWin+=bbBet*(bm+1);msgs.push('Blind '+bm+':1');}
+    else{totalWin+=bbBet;msgs.push('Blind push');}
+  }
+  if(sideEval.tripsPayout>0){totalWin+=sideEval.tripsPayout;msgs.push('Trips '+sideEval.tripsMultiplier+':1');}
+  if(sideEval.ultimatePayout>0){totalWin+=sideEval.ultimatePayout;msgs.push('Ultimate '+sideEval.ultimateMultiplier+'×');}
+  casinoBalance+=totalWin;
+  RCWallet.setPending('poker',0);
+  if(totalWin>0) recordTx('Покер — выплата',totalWin);
+  updateStakeBar();
+  if(playerWins){
+    playWinSound();
+    setResult('+'+fmtMoney(totalWin)+' · '+msgs.join(' · '),'result-win');
+  } else if(tie){
+    setResult('Ничья · '+msgs.join(' · '),'result-push');
+  } else {
+    setResult('Проигрыш','result-loss');
+  }
+
+  const totalBet = bbBet*2 + tripsBet + ultimateBet + currentPlayBet;
+  const netPnl = totalWin - totalBet;
+  pokerStats.games=(pokerStats.games||0)+1;
+  if(playerWins) pokerStats.wins=(pokerStats.wins||0)+1;
+  else if(!tie) pokerStats.losses=(pokerStats.losses||0)+1;
+  else pokerStats.pushes=(pokerStats.pushes||0)+1;
+  if(totalWin>(pokerStats.maxWin||0)) pokerStats.maxWin=totalWin;
+  pokerStats.totalWon=(pokerStats.totalWon||0)+totalWin;
+  pokerStats.totalLost=(pokerStats.totalLost||0)+totalBet;
+  pokerStats.pnl=(pokerStats.pnl||0)+netPnl;
+  const comboRank={'Роял-флеш':9,'Стрит-флеш':8,'Каре':7,'Фулл-хаус':6,'Флеш':5,'Стрит':4,'Сет':3,'Две пары':2,'Пара':1};
+  if((comboRank[pEv.name]||0)>(comboRank[pokerStats.bestCombo]||0)) pokerStats.bestCombo=pEv.name;
+  if(!pokerStats.rounds) pokerStats.rounds=[];
+  pokerStats.rounds.unshift({n:(pokerStats.games||1),pHand:pEv.name,dHand:dEv.name,outcome:playerWins?'win':tie?'push':'loss',payout:totalWin});
+  if(pokerStats.rounds.length>80) pokerStats.rounds=pokerStats.rounds.slice(0,80);
+  savePokerStats();
+  setTimeout(showNewGameBtn,700);
 }
 
 function showNewGameBtn(){
