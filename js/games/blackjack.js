@@ -238,6 +238,7 @@ function revealHiddenCard(container, card) {
     hiddenEl.style.transform = 'none';
     void hiddenEl.offsetWidth;
     hiddenEl.classList.add('flipping');
+    // Change the face only while the card is edge-on; keep the same DOM node and layout slot.
     setTimeout(() => {
       hiddenEl.classList.remove('card-back');
       hiddenEl.style.background = 'var(--card)';
@@ -249,13 +250,15 @@ function revealHiddenCard(container, card) {
         <div class="card-corner-bottom ${colorClass}">${card.rank}<br>${card.suit}</div>
       `;
       hiddenEl.classList.add('face-revealed');
-    }, 375);
+    }, 562);
     setTimeout(() => {
       hiddenEl.classList.remove('flipping', 'face-revealed');
-      hiddenEl.style.animation = '';
+      // Keep the deal animation disabled permanently on the revealed card.
+      // Clearing this inline value would replay the original fly-in animation.
+      hiddenEl.style.animation = 'none';
       hiddenEl.style.transform = 'none';
       resolve();
-    }, 790);
+    }, 1180);
   });
 }
 
