@@ -238,30 +238,37 @@ function renderIdleHands() {
 
 
 // ==================== CARD RENDERING ====================
-function makeCardEl(card, hidden = false) {
+function makeCardEl(card, faceDown = false) {
   const dur = gameSpeed === 'slow' ? '0.72s' : '0.48s';
   const div = document.createElement('div');
-  div.className = 'playing-card';
+  div.className = 'playing-card bj-playing-card';
   div.style.setProperty('--deal-duration', dur);
-  if (hidden) {
-    div.classList.add('card-back');
-    div.innerHTML = `<div class="card-suit-center">✦</div>`;
-  } else {
-    const colorClass = isRed(card.suit) ? 'card-red' : 'card-black';
-    div.innerHTML = `
-      <div class="card-corner-top ${colorClass}">${card.rank}<br>${card.suit}</div>
-      <div class="card-suit-center ${colorClass}">${card.suit}</div>
-      <div class="card-corner-bottom ${colorClass}">${card.rank}<br>${card.suit}</div>
-    `;
-  }
+  if (faceDown) div.classList.add('is-face-down');
+  const colorClass = isRed(card.suit) ? 'card-red' : 'card-black';
+  const face = '<div class="card-corner-top ' + colorClass + '">' + card.rank + '<br>' + card.suit + '</div>' +
+    '<div class="card-suit-center ' + colorClass + '">' + card.suit + '</div>' +
+    '<div class="card-corner-bottom ' + colorClass + '">' + card.rank + '<br>' + card.suit + '</div>';
+  div.innerHTML = '<div class="bj-card-inner">' +
+    '<div class="bj-card-face bj-card-front">' + face + '</div>' +
+    '<div class="bj-card-face bj-card-back"><span class="bj-card-back-mark">✦</span></div>' +
+    '</div>';
   return div;
+}
+
+function cardFlipIsEnabled() {
+  try {
+    return !window.RC_CARDFLIP || typeof window.RC_CARDFLIP.isOn !== 'function' || !!window.RC_CARDFLIP.isOn();
+  } catch (e) { return true; }
 }
 
 async function renderCardAnimated(card, container, hidden = false, delay = 0) {
   if (delay) await sleep(delay);
   if (!container) return null;
   sfx('card');
-  const el = makeCardEl(card, hidden);
+  // Cards arrive with their back visible, then turn over in place.
+  // The dealer's hole card remains face-down until the reveal phase.
+  const flipOnDeal = !hidden && cardFlipIsEnabled();
+  const el = makeCardEl(card, hidden || flipOnDeal);
   el.classList.add('bj-deal-fly');
   container.appendChild(el);
   const duration = gameSpeed === 'slow' ? 720 : 480;
@@ -271,46 +278,41 @@ async function renderCardAnimated(card, container, hidden = false, delay = 0) {
     el.classList.add('bj-dealt');
     el.style.animation = 'none';
     el.style.transform = 'none';
+    if (flipOnDeal) { sfx('flip'); flipCardToFace(el); }
   }, duration + 40);
   return el;
 }
 
-function revealHiddenCard(container, card) {
+function flipCardToFace(cardEl) {
   return new Promise(resolve => {
-    const hiddenEl = container.querySelector('.card-back');
-    if (!hiddenEl) { resolve(); return; }
-    sfx('flip');
-    const colorClass = isRed(card.suit) ? 'card-red' : 'card-black';
-    // Keep the original node exactly where it was dealt. No wrapper/reparenting:
-    // that was the source of the top-left "fly-in" jump on the hole card.
-    hiddenEl.style.animation = 'none';
-    hiddenEl.style.transform = 'none';
-    void hiddenEl.offsetWidth;
-    hiddenEl.classList.add('flipping');
-    // Change the face only while the card is edge-on; keep the same DOM node and layout slot.
-    setTimeout(() => {
-      hiddenEl.classList.remove('card-back');
-      hiddenEl.style.background = 'var(--card)';
-      hiddenEl.style.border = '1px solid var(--card-border)';
-      hiddenEl.style.boxShadow = '0 4px 12px rgba(0,0,0,0.5), 0 1px 3px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.8)';
-      hiddenEl.innerHTML = `
-        <div class="card-corner-top ${colorClass}">${card.rank}<br>${card.suit}</div>
-        <div class="card-suit-center ${colorClass}">${card.suit}</div>
-        <div class="card-corner-bottom ${colorClass}">${card.rank}<br>${card.suit}</div>
-      `;
-      hiddenEl.classList.add('face-revealed');
-    }, 562);
-    setTimeout(() => {
-      hiddenEl.classList.remove('flipping', 'face-revealed', 'bj-deal-fly');
-      hiddenEl.classList.add('bj-revealed-card', 'bj-dealt');
-      // Keep the revealed card pinned in its original slot; never replay deal motion.
-      hiddenEl.style.animation = 'none';
-      hiddenEl.style.transform = 'none';
+    if (!cardEl || !cardEl.classList.contains('is-face-down')) { resolve(); return; }
+    const inner = cardEl.querySelector('.bj-card-inner');
+    if (!inner) { cardEl.classList.remove('is-face-down'); resolve(); return; }
+    let settled = false;
+    function finish() {
+      if (settled) return;
+      settled = true;
+      inner.removeEventListener('transitionend', onEnd);
+      cardEl.classList.remove('is-flipping');
       resolve();
-    }, 1180);
+    }
+    function onEnd(event) {
+      if (event.target === inner && event.propertyName === 'transform') finish();
+    }
+    cardEl.classList.add('is-flipping');
+    inner.addEventListener('transitionend', onEnd);
+    void inner.offsetWidth;
+    cardEl.classList.remove('is-face-down');
+    setTimeout(finish, 780);
   });
 }
 
+async function revealHiddenCard(container, card) {
+  const hiddenEl = container && container.querySelector('.playing-card.is-face-down');
+  if (!hiddenEl) return;
+  sfx('flip');
+  await flipCardToFace(hiddenEl);
+}
 // ==================== UI UPDATE ====================
 function updateUI() {
   document.getElementById('bj-balance-display').innerHTML = fmtMoney(balance);
