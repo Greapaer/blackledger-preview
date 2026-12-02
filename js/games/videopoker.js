@@ -327,7 +327,7 @@
         cardEls[h][i] = el;
         if (animate && hand.cards[i] && !reduce) {
           el.classList.add('is-back');
-          later(function (node) { return function () { node.classList.remove('is-back'); }; }(el), 120 + flipDelay(h, i));
+          later(function (node) { return function () { node.classList.remove('is-back'); }; }(el), 540 + flipDelay(h, i));
         }
       }
 
