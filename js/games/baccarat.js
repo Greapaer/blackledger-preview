@@ -45,7 +45,7 @@ function newDeck(){
 function renderCard(card, container, delayMs=0){
   const isRed=RED_SUITS.has(card.suit);
   const div=document.createElement('div'); div.className='playing-card baccarat-deal-card';
-  const dur='0.85s';
+  const dur='1s';
   div.style.setProperty('--deal-duration',dur);
   if(delayMs) div.style.animationDelay=(delayMs/1000)+'s';
   div.innerHTML=`<div class="card-corner-top ${isRed?'card-red':'card-black'}">${card.rank}<br>${card.suit}</div><div class="card-suit-center ${isRed?'card-red':'card-black'}">${card.suit}</div><div class="card-corner-bottom ${isRed?'card-red':'card-black'}">${card.rank}<br>${card.suit}</div>`;
@@ -55,7 +55,7 @@ function renderCard(card, container, delayMs=0){
 
 function fmtMoney(n){ return window.RC_FMT(n); }
 function sleep(ms){ return new Promise(r=>setTimeout(r,ms)); }
-function t(ms){ return ms * 4; }
+function t(ms){ return ms * 5; }
 
 // ==================== SPEED ====================
 function setSpeed(){ gameSpeed = 'slow'; }

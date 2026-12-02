@@ -510,6 +510,8 @@ function paintSpinMode() {
     btn.setAttribute('aria-pressed', fast ? 'true' : 'false');
     btn.title = fast ? 'Быстрая прокрутка включена · нажмите для медленной' : 'Быстрая прокрутка выключена · нажмите для быстрой';
     btn.setAttribute('aria-label', fast ? 'Быстрая прокрутка включена' : 'Быстрая прокрутка выключена');
+    const speedLabel = btn.querySelector('.rl-spin-speed-label');
+    if (speedLabel) speedLabel.textContent = fast ? '2×' : '1×';
   }
   bar.querySelectorAll('.speed-opt').forEach(b => b.classList.toggle('active', b.dataset.mode === spinMode));
 }
@@ -1462,12 +1464,12 @@ function paintConfigChips() {
   }
 }
 function renderSavedBetLine() {
+  // The saved-count status is deliberately kept inside the configurations
+  // dialog; no extra line is shown between the roulette controls and wheel.
   const el = document.getElementById('rl-savedBetLine');
-  if(!el) return;
-  if(!savedConfigs.length) { el.textContent = ''; return; }
-  const latest = savedConfigs[0];
-  el.textContent = 'Конфигурации: ' + savedConfigs.length + ' / ' + MAX_CONFIGS + ' · последняя: ' +
-                   numbersLabel(coveredNumbers(latest.bets).length);
+  if (!el) return;
+  el.textContent = '';
+  el.hidden = true;
 }
 function setConfigPreview(i) {
   if(!savedConfigs[i]) return;
@@ -1661,6 +1663,8 @@ buildFullGrid();
 paintConfigChips();
 renderConfigs();
 renderSavedBetLine();
+const idleResultMessage = document.getElementById('rl-result-msg');
+if (idleResultMessage && !spinning) idleResultMessage.textContent = '';
 if(savedConfigs.length) persistConfigs();
 window.addEventListener('resize', positionJunctions);
 if(window.ResizeObserver) { try { new ResizeObserver(positionJunctions).observe(document.getElementById('rl-casinoTable')); } catch(e) {} }

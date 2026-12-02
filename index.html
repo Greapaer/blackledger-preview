@@ -30,7 +30,8 @@
 <link rel="stylesheet" href="css/fix-pack.css?v=2">
 <link rel="stylesheet" href="css/visual-audit.css?v=4">
 <link rel="stylesheet" href="css/blackjack-visual-fix.css?v=1">
-<link rel="stylesheet" href="css/ux-final-pass.css?v=3">
+<link rel="stylesheet" href="css/ux-final-pass.css?v=4">
+<link rel="stylesheet" href="css/interaction-fixes.css?v=1">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="rc-cur-m" viewBox="0 0 24 24"><path d="M4 20V4l8 12 8-12v16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol></svg>
@@ -915,6 +916,7 @@
       <div class="spin-speed" id="rl-spinSpeed">
         <button class="speed-opt rl-spin-speed-btn" id="rl-spinSpeedBtn" data-mode="slow" onclick="RCG['roulette'].toggleSpinMode()" title="Скорость вращения" aria-label="Скорость вращения">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8z"/></svg>
+          <span class="rl-spin-speed-label">1×</span>
         </button>
       </div>
       <button class="btn-secondary rl-icon-btn" id="rl-clearBtn" onclick="RCG['roulette'].undoLastBet()" title="Отменить последнее действие" aria-label="Отменить последнюю ставку">
@@ -1284,11 +1286,6 @@
 
         <div class="result-box" id="vp-resultBox" aria-live="polite"></div>
 
-        <div class="vp-actions">
-          <button class="btn-primary" id="vp-dealBtn" type="button">Раздать</button>
-          <button class="btn-primary" id="vp-drawBtn" type="button" hidden>Замена</button>
-          <button class="btn-secondary" id="vp-newBtn" type="button" hidden>Новая раздача</button>
-        </div>
       </div>
       <div class="vp-bet-row">
         <div class="vp-field vp-hands-field">
@@ -1308,6 +1305,11 @@
           <input type="number" inputmode="numeric" pattern="[0-9]*" id="vp-betInput" min="1" max="1000" value="100">
         </div>
 
+        <div class="vp-actions vp-inline-actions">
+          <button class="btn-primary" id="vp-dealBtn" type="button">Раздать</button>
+          <button class="btn-primary" id="vp-drawBtn" type="button" hidden>Замена</button>
+          <button class="btn-secondary" id="vp-newBtn" type="button" hidden>Новая раздача</button>
+        </div>
       </div>
 
       <div class="vp-stake-bar">
@@ -1747,7 +1749,7 @@
 <script src="js/i18n-tr.js"></script>
 <script src="js/i18n.js"></script>
 <script src="js/bonus.js"></script>
-<script src="js/app.js?v=12"></script>
+<script src="js/app.js?v=13"></script>
 <script src="js/win-overlay.js"></script>
 <script src="js/sfx.js"></script>
 <script src="js/cardflip.js"></script>

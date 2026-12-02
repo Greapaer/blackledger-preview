@@ -1,0 +1,679 @@
+/* Black Ledger interaction and responsive fixes — loaded after every theme layer. */
+:root {
+  --bl-panel: rgba(8, 15, 11, .97);
+  --bl-panel-soft: rgba(13, 23, 17, .96);
+  --bl-line: rgba(216, 184, 112, .28);
+  --bl-gold: #e8cf8c;
+  --bl-copy: #eee8db;
+}
+
+/* Result plaques stay inside normal layout and never cover cards. */
+:is(#screen-blackjack,#screen-poker,#screen-roulette,#screen-baccarat,#screen-videopoker,#screen-crazytime)
+:is(#bj-result-msg,#pk-resultBox,#rl-result-msg,#bk-result-msg,#vp-resultBox,#ct-result) {
+  position: relative !important;
+  inset: auto !important;
+  float: none !important;
+  z-index: 1 !important;
+  box-sizing: border-box !important;
+  display: flex !important;
+  flex: 0 0 auto !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: min(100%, 560px) !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  min-height: 46px !important;
+  height: auto !important;
+  margin: 12px auto !important;
+  padding: 10px 16px !important;
+  border: 1px solid var(--bl-line) !important;
+  border-radius: 14px !important;
+  background: linear-gradient(145deg, rgba(4, 9, 6, .97), rgba(13, 22, 16, .97)) !important;
+  color: var(--bl-copy) !important;
+  box-shadow: 0 8px 24px rgba(0,0,0,.32), inset 0 1px 0 rgba(255,255,255,.04) !important;
+  line-height: 1.35 !important;
+  text-align: center !important;
+  overflow: visible !important;
+  overflow-wrap: anywhere !important;
+  transform: none !important;
+}
+:is(#screen-blackjack,#screen-poker,#screen-roulette,#screen-baccarat,#screen-videopoker,#screen-crazytime)
+:is(#bj-result-msg:empty,#pk-resultBox:empty,#rl-result-msg:empty,#bk-result-msg:empty,#vp-resultBox:empty,#ct-result:empty) {
+  display: none !important;
+}
+#screen-blackjack .felt-table { overflow: visible !important; }
+#screen-blackjack #bj-result-msg { flex-shrink: 0 !important; }
+#screen-blackjack #bj-result-msg .result-text,
+#screen-poker #pk-resultBox .result-text,
+#screen-roulette #rl-result-msg .result-text,
+#screen-baccarat #bk-result-msg .result-text,
+#screen-videopoker #vp-resultBox .result-text {
+  display: block !important;
+  max-width: 100% !important;
+  line-height: 1.35 !important;
+  font-size: clamp(.82rem, 2.2vw, 1.12rem) !important;
+  letter-spacing: .025em !important;
+  overflow-wrap: anywhere !important;
+  text-wrap: balance;
+}
+
+/* Balance remains reachable at bottom-left on every game screen. */
+:is(#screen-blackjack,#screen-poker,#screen-roulette,#screen-baccarat,#screen-videopoker) > .top-bar .top-bar-balance {
+  position: fixed !important;
+  top: auto !important;
+  right: auto !important;
+  left: max(10px, env(safe-area-inset-left, 0px)) !important;
+  bottom: max(10px, env(safe-area-inset-bottom, 0px)) !important;
+  z-index: 9990 !important;
+}
+#screen-crazytime .ct-bottom-wallet {
+  position: fixed !important;
+  left: max(10px, env(safe-area-inset-left, 0px)) !important;
+  right: auto !important;
+  bottom: max(10px, env(safe-area-inset-bottom, 0px)) !important;
+  z-index: 9990 !important;
+}
+
+/* Roulette: only meaningful feedback remains below the controls. */
+#screen-roulette #rl-savedBetLine { display: none !important; }
+#screen-roulette .chip-selector { margin-top: clamp(32px, 4vh, 46px) !important; }
+#screen-roulette .spin-area {
+  display: grid !important;
+  grid-template-columns: 48px 48px 48px minmax(0,1fr) minmax(0,1.08fr) !important;
+  align-items: stretch !important;
+  gap: 8px !important;
+  width: 100% !important;
+  max-width: 760px !important;
+  margin-inline: auto !important;
+  flex-wrap: nowrap !important;
+}
+#screen-roulette .spin-area > *,
+#screen-roulette .spin-area #rl-spinSpeed {
+  width: 100% !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+}
+#screen-roulette .spin-area #rl-spinSpeed {
+  display: flex !important;
+  align-items: stretch !important;
+}
+#screen-roulette .spin-area #rl-spinSpeedBtn {
+  display: flex !important;
+  flex: 1 1 auto !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 2px !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  min-height: 46px !important;
+  padding: 5px !important;
+  border-radius: 12px !important;
+  background: linear-gradient(145deg, rgba(31,39,29,.98), rgba(9,15,11,.98)) !important;
+  border: 1px solid rgba(226,192,109,.42) !important;
+  color: #f4dda0 !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.08), 0 4px 12px rgba(0,0,0,.28) !important;
+}
+#screen-roulette .spin-area #rl-spinSpeedBtn.active {
+  background: linear-gradient(145deg, #efd58f, #a97f31) !important;
+  color: #191409 !important;
+  border-color: #f3d996 !important;
+}
+#screen-roulette .spin-area #rl-spinSpeedBtn svg { width: 18px !important; height: 18px !important; }
+#screen-roulette .spin-area #rl-spinSpeedBtn .rl-spin-speed-label {
+  display: inline-block !important;
+  font-size: .62rem !important;
+  line-height: 1 !important;
+  font-weight: 900 !important;
+  white-space: nowrap !important;
+}
+#screen-roulette .spin-area > button {
+  min-height: 46px !important;
+  min-width: 0 !important;
+  padding: 8px 9px !important;
+  border-radius: 12px !important;
+  white-space: nowrap !important;
+}
+#screen-roulette .spin-area > button .btn-label { white-space: nowrap !important; }
+#screen-roulette #rl-result-msg { margin-top: 12px !important; }
+
+@media (max-width: 620px) {
+  #screen-roulette .spin-area {
+    grid-template-columns: 38px 38px 40px minmax(0,1fr) minmax(0,1.08fr) !important;
+    gap: 5px !important;
+  }
+  #screen-roulette .spin-area #rl-spinSpeedBtn,
+  #screen-roulette .spin-area > button { min-height: 42px !important; padding: 6px 4px !important; }
+  #screen-roulette .spin-area > button { font-size: .65rem !important; letter-spacing: 0 !important; }
+  #screen-roulette .spin-area #rl-spinSpeedBtn .rl-spin-speed-label { font-size: .56rem !important; }
+}
+@media (max-width: 380px) {
+  #screen-roulette .spin-area {
+    grid-template-columns: 34px 34px 36px minmax(0,1fr) minmax(0,1.06fr) !important;
+    gap: 4px !important;
+  }
+  #screen-roulette .spin-area > button { font-size: .59rem !important; }
+  #screen-roulette .spin-area #rl-spinSpeedBtn svg { width: 15px !important; height: 15px !important; }
+}
+
+/* Blackjack: split hands and controls remain separate and tappable on phones. */
+#screen-blackjack .split-container {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr)) !important;
+  gap: 10px !important;
+  width: 100% !important;
+  min-width: 0 !important;
+}
+#screen-blackjack .split-hand { min-width: 0 !important; overflow: visible !important; }
+#screen-blackjack #bj-action-row {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  justify-content: center !important;
+  align-items: stretch !important;
+  gap: 8px !important;
+  width: 100% !important;
+  min-height: 0 !important;
+}
+#screen-blackjack #bj-action-row > button {
+  flex: 1 1 116px !important;
+  min-width: 0 !important;
+  min-height: 44px !important;
+  white-space: normal !important;
+  line-height: 1.2 !important;
+}
+@media (max-width: 560px) {
+  #screen-blackjack .split-container { grid-template-columns: repeat(2,minmax(0,1fr)) !important; }
+  #screen-blackjack #bj-action-row { display: grid !important; grid-template-columns: repeat(2,minmax(0,1fr)) !important; }
+  #screen-blackjack #bj-action-row > button { width: 100% !important; padding-inline: 5px !important; font-size: clamp(.66rem,2.7vw,.82rem) !important; }
+}
+@media (max-width: 360px) {
+  #screen-blackjack .split-container { grid-template-columns: minmax(0,1fr) !important; }
+}
+
+/* Poker: stake fields share one desktop row; on phones they move below the cards. */
+#screen-poker #pk-tab-game .game-col {
+  display: flex !important;
+  flex-direction: column !important;
+  min-width: 0 !important;
+}
+#screen-poker #pk-tab-game .bet-row {
+  display: grid !important;
+  grid-template-columns: repeat(3,minmax(0,1fr)) minmax(112px,.85fr) !important;
+  align-items: end !important;
+  gap: 9px !important;
+  width: 100% !important;
+}
+#screen-poker #pk-tab-game .bet-row > * { min-width: 0 !important; }
+#screen-poker #pk-tab-game .bet-row input { width: 100% !important; min-width: 0 !important; }
+#screen-poker #pk-tab-game .bet-row button { width: 100% !important; min-width: 0 !important; }
+#screen-poker #pk-tab-game .felt-table { order: 0 !important; min-width: 0 !important; }
+#screen-poker #pk-tab-game .result-box,
+#screen-poker #pk-tab-game .action-area { flex: 0 0 auto !important; }
+#screen-poker .poker-deal-fly {
+  animation: blPokerDealFromCorner 520ms cubic-bezier(.16,.76,.22,1) both !important;
+  animation-delay: var(--poker-deal-delay,0ms) !important;
+  transform-origin: 100% 0 !important;
+  will-change: transform, opacity;
+}
+#screen-poker .poker-dealt { animation: none !important; transform: none !important; }
+@keyframes blPokerDealFromCorner {
+  0% { opacity: 0; transform: translate3d(58vw,-58vh,0) rotate(18deg) scale(.72); }
+  70% { opacity: 1; transform: translate3d(-4px,3px,0) rotate(-1deg) scale(1.02); }
+  100% { opacity: 1; transform: translate3d(0,0,0) rotate(0) scale(1); }
+}
+@media (max-width: 760px) {
+  #screen-poker #pk-tab-game .game-col > .felt-table { order: 1 !important; }
+  #screen-poker #pk-tab-game .game-col > .result-box { order: 2 !important; }
+  #screen-poker #pk-tab-game .game-col > .action-area { order: 3 !important; }
+  #screen-poker #pk-tab-game .game-col > .bet-caption { order: 4 !important; }
+  #screen-poker #pk-tab-game .game-col > .bet-row {
+    order: 5 !important;
+    grid-template-columns: repeat(3,minmax(0,1fr)) !important;
+    gap: 7px !important;
+  }
+  #screen-poker #pk-tab-game .game-col > .stake-bar { order: 6 !important; }
+  #screen-poker #pk-tab-game .bet-row > div:last-child { grid-column: 1 / -1 !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #screen-poker .poker-deal-fly { animation: none !important; }
+}
+
+/* Baccarat uses one deliberate pace. A new card has time to land before the next. */
+#screen-baccarat .speed-toggle,
+#screen-baccarat [data-speed="fast"],
+#screen-baccarat .fast-mode { display: none !important; }
+#screen-baccarat .hand-row { align-items: start !important; }
+#screen-baccarat .hand-row .hand-area { min-width: 0 !important; }
+
+/* Video Poker: keep original card dimensions; give each hand enough width on phones. */
+#screen-videopoker #vp-handsGrid {
+  display: grid !important;
+  grid-template-columns: minmax(0,1fr) !important;
+  gap: 10px !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  overflow: visible !important;
+}
+#screen-videopoker #vp-handsGrid .vp-attached {
+  display: grid !important;
+  grid-template-columns: repeat(3,minmax(0,1fr)) !important;
+  gap: 8px !important;
+  width: 100% !important;
+  min-width: 0 !important;
+}
+#screen-videopoker #vp-handsGrid .vp-hand {
+  min-width: 0 !important;
+  max-width: none !important;
+  overflow: visible !important;
+}
+#screen-videopoker #vp-handsGrid .vp-hand-cards {
+  display: flex !important;
+  flex-wrap: nowrap !important;
+  justify-content: center !important;
+  align-items: center !important;
+  gap: 2px !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  overflow: visible !important;
+}
+#screen-videopoker #vp-handsGrid .vp-hand-cards .playing-card {
+  flex: 0 0 auto !important;
+  max-width: none !important;
+  overflow: visible !important;
+}
+/* Rank and suit corner indexes are equally sized; no card width/height is changed. */
+#screen-videopoker #vp-handsGrid .vp-hand-cards .card-corner-top,
+#screen-videopoker #vp-handsGrid .vp-hand-cards .card-corner-bottom {
+  font-size: .72rem !important;
+  line-height: 1 !important;
+}
+#screen-videopoker #vp-handsGrid .vp-hand-cards .card-corner-top .rank,
+#screen-videopoker #vp-handsGrid .vp-hand-cards .card-corner-top .suit,
+#screen-videopoker #vp-handsGrid .vp-hand-cards .card-corner-bottom .rank,
+#screen-videopoker #vp-handsGrid .vp-hand-cards .card-corner-bottom .suit {
+  font-size: 1em !important;
+  line-height: 1 !important;
+}
+#screen-videopoker #vp-handsGrid .vp-hand-cards .card-suit-center { font-size: 1.05rem !important; }
+#screen-videopoker #vp-resultBox.vp-final-payout {
+  display: flex !important;
+  width: min(100%,420px) !important;
+  min-height: 82px !important;
+  height: auto !important;
+  margin: 10px auto !important;
+  padding: 8px 12px !important;
+  border: 1px solid rgba(228,200,121,.5) !important;
+  border-radius: 16px !important;
+  background: linear-gradient(145deg,rgba(4,10,7,.98),rgba(17,29,20,.98)) !important;
+  box-shadow: 0 12px 30px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.06) !important;
+}
+#screen-videopoker .vp-payout-card {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 4px !important;
+  width: 100% !important;
+  padding: 8px 12px !important;
+  border: 1px solid rgba(228,200,121,.28) !important;
+  border-radius: 12px !important;
+  background: rgba(3,8,5,.82) !important;
+}
+#screen-videopoker .vp-payout-caption { color: #b7ad98 !important; font-size: .64rem !important; letter-spacing: .15em !important; text-transform: uppercase; }
+#screen-videopoker .vp-payout-amount { color: #f4dfa0 !important; font: 800 clamp(1.15rem,3vw,1.7rem)/1.15 'Playfair Display',serif !important; }
+#screen-videopoker .vp-payout-meta { color: #c1b8a7 !important; font-size: .72rem !important; }
+
+/* Crazy Time: a complete control-surface restyle. Wheel SVGs and wheel geometry are untouched. */
+#screen-crazytime {
+  --ct-ink: #070b09;
+  --ct-gold: #e9cd86;
+  --ct-muted: #a9a18f;
+  background:
+    radial-gradient(ellipse at 50% -12%, rgba(80,115,81,.22), transparent 50%),
+    linear-gradient(155deg,#050806 0%,#09110c 54%,#050806 100%) !important;
+  color: #f1ecdf !important;
+}
+#screen-crazytime > .top-bar {
+  min-height: 46px !important;
+  padding: 5px 16px !important;
+  background: rgba(4,8,6,.96) !important;
+  border-bottom: 1px solid rgba(233,205,134,.2) !important;
+  box-shadow: 0 8px 28px rgba(0,0,0,.3) !important;
+}
+#screen-crazytime > .top-bar .rc-home-link { color: #f2dfad !important; letter-spacing: .15em !important; }
+#screen-crazytime > header {
+  padding: 8px 12px 5px !important;
+  margin: 0 !important;
+  background: radial-gradient(ellipse at 50% 0,rgba(233,205,134,.09),transparent 72%) !important;
+}
+#screen-crazytime > header h1 {
+  margin: 0 !important;
+  color: #f2d995 !important;
+  font-size: clamp(1.1rem,2.8vw,1.75rem) !important;
+  line-height: 1.12 !important;
+  letter-spacing: .18em !important;
+  text-shadow: 0 0 22px rgba(233,205,134,.16) !important;
+}
+#screen-crazytime > header h1 span { color: rgba(239,231,211,.62) !important; font-size: .36em !important; }
+#screen-crazytime > nav {
+  width: min(100% - 24px, 520px) !important;
+  margin: 5px auto 10px !important;
+  padding: 4px !important;
+  border: 1px solid rgba(233,205,134,.2) !important;
+  border-radius: 13px !important;
+  background: rgba(5,11,8,.95) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.04) !important;
+}
+#screen-crazytime > nav .tab-btn {
+  min-height: 36px !important;
+  border-radius: 9px !important;
+  color: rgba(236,230,215,.72) !important;
+  background: transparent !important;
+}
+#screen-crazytime > nav .tab-btn.active {
+  color: #171309 !important;
+  background: linear-gradient(135deg,#f3dfa8,#c39a4e) !important;
+  box-shadow: 0 3px 14px rgba(201,165,83,.2) !important;
+}
+#screen-crazytime #ct-tab-game.section.active {
+  padding: 8px 12px 88px !important;
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+}
+#screen-crazytime #ct-tab-game .ct-layout {
+  display: grid !important;
+  grid-template-columns: minmax(0,1.06fr) minmax(390px,.94fr) !important;
+  align-items: start !important;
+  gap: clamp(12px,1.5vw,22px) !important;
+  width: min(1520px,100%) !important;
+  max-width: 1520px !important;
+  margin: 0 auto !important;
+  padding: 0 0 14px !important;
+}
+#screen-crazytime .ct-wheel-panel,
+#screen-crazytime .ct-bet-panel {
+  min-width: 0 !important;
+  border: 1px solid rgba(233,205,134,.22) !important;
+  border-radius: 18px !important;
+  background: linear-gradient(155deg,rgba(13,24,17,.97),rgba(5,10,7,.98)) !important;
+  box-shadow: 0 16px 38px rgba(0,0,0,.36),inset 0 1px 0 rgba(255,255,255,.045) !important;
+}
+#screen-crazytime .ct-wheel-panel {
+  padding: clamp(10px,1.3vw,18px) !important;
+}
+#screen-crazytime .ct-wheel-title { margin: 0 0 9px !important; color: #f0d99d !important; }
+#screen-crazytime .ct-bet-panel {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
+  gap: 12px !important;
+  padding: clamp(11px,1.3vw,18px) !important;
+}
+#screen-crazytime .ct-panel-heading { margin: 0 !important; }
+#screen-crazytime .ct-panel-title { color: #f0d99d !important; font-size: .86rem !important; letter-spacing: .12em !important; }
+#screen-crazytime .ct-panel-copy { color: var(--ct-muted) !important; font-size: .7rem !important; }
+#screen-crazytime .ct-bet-grid {
+  display: grid !important;
+  grid-template-columns: repeat(2,minmax(0,1fr)) !important;
+  align-items: stretch !important;
+  gap: 10px !important;
+}
+#screen-crazytime .ct-bet-group {
+  min-width: 0 !important;
+  padding: 10px !important;
+  border: 1px solid rgba(233,205,134,.16) !important;
+  border-radius: 13px !important;
+  background: rgba(3,8,5,.55) !important;
+}
+#screen-crazytime .ct-group-heading { min-width: 0 !important; margin-bottom: 8px !important; }
+#screen-crazytime .ct-group-heading h3 { color: #e7d5ac !important; font-size: .82rem !important; letter-spacing: .06em !important; }
+#screen-crazytime .ct-zone-grid {
+  display: grid !important;
+  grid-template-columns: repeat(2,minmax(0,1fr)) !important;
+  grid-auto-rows: minmax(60px,auto) !important;
+  gap: 7px !important;
+}
+#screen-crazytime .ct-zone {
+  position: relative !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 4px !important;
+  min-width: 0 !important;
+  min-height: 60px !important;
+  padding: 7px 5px !important;
+  border: 1px solid rgba(255,255,255,.14) !important;
+  border-radius: 11px !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.12),0 5px 12px rgba(0,0,0,.22) !important;
+  touch-action: manipulation !important;
+  -webkit-tap-highlight-color: transparent !important;
+}
+#screen-crazytime .ct-zone-label {
+  max-width: 100% !important;
+  font-size: clamp(.72rem,1vw,.94rem) !important;
+  line-height: 1.1 !important;
+  white-space: normal !important;
+  overflow-wrap: anywhere !important;
+  text-align: center !important;
+}
+#screen-crazytime .ct-zone-sub { color: rgba(255,255,255,.68) !important; font-size: .58rem !important; }
+#screen-crazytime .ct-chip-selector {
+  margin: 0 !important;
+  padding: 11px 12px !important;
+  border: 1px solid rgba(233,205,134,.2) !important;
+  border-radius: 14px !important;
+  background: linear-gradient(145deg,rgba(6,13,9,.95),rgba(15,24,16,.95)) !important;
+}
+#screen-crazytime .ct-chip-selector-head { margin: 0 0 8px !important; color: #cfc5ad !important; }
+#screen-crazytime .ct-chip-selector-head strong { color: #f1dda4 !important; }
+#screen-crazytime .ct-chip-tray {
+  display: grid !important;
+  grid-template-columns: repeat(6,minmax(0,1fr)) !important;
+  align-items: center !important;
+  gap: 7px !important;
+}
+#screen-crazytime .ct-chip { min-width: 0 !important; width: 100% !important; }
+#screen-crazytime .ct-actions {
+  display: grid !important;
+  grid-template-columns: repeat(3,minmax(0,1fr)) !important;
+  gap: 8px !important;
+  width: 100% !important;
+  margin: 0 !important;
+}
+#screen-crazytime .ct-actions > button {
+  min-width: 0 !important;
+  width: 100% !important;
+  min-height: 44px !important;
+  padding: 8px 6px !important;
+  border-radius: 11px !important;
+  font-size: clamp(.62rem,1vw,.76rem) !important;
+  line-height: 1.15 !important;
+  letter-spacing: .025em !important;
+  white-space: normal !important;
+}
+#screen-crazytime .ct-actions .btn-primary {
+  background: linear-gradient(135deg,#f0d99d,#bd9144) !important;
+  border: 1px solid #f4dfaa !important;
+  color: #1b1509 !important;
+}
+#screen-crazytime .ct-actions .btn-secondary {
+  background: linear-gradient(145deg,#17241a,#0b120d) !important;
+  border: 1px solid rgba(233,205,134,.3) !important;
+  color: #efe3c6 !important;
+}
+#screen-crazytime .ct-result:empty { display: none !important; }
+#screen-crazytime .ct-result:not(:empty) {
+  display: block !important;
+  width: 100% !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  padding: 10px 12px !important;
+  border: 1px solid rgba(233,205,134,.28) !important;
+  border-radius: 12px !important;
+  background: rgba(3,8,5,.92) !important;
+  color: #f1e5c7 !important;
+}
+#screen-crazytime .ct-bottom-wallet .ct-wallet-stat { min-width: 0 !important; }
+#screen-crazytime .ct-wallet-stat strong { color: #f3dda0 !important; }
+@media (max-width: 1100px) {
+  #screen-crazytime #ct-tab-game .ct-layout { grid-template-columns: minmax(0,1fr) !important; }
+  #screen-crazytime .ct-bet-grid { grid-template-columns: repeat(2,minmax(0,1fr)) !important; }
+}
+@media (max-width: 620px) {
+  #screen-crazytime #ct-tab-game.section.active { padding: 6px 8px 90px !important; }
+  #screen-crazytime #ct-tab-game .ct-layout { gap: 10px !important; }
+  #screen-crazytime .ct-wheel-panel { padding: 8px !important; }
+  #screen-crazytime .ct-bet-panel { padding: 9px !important; gap: 9px !important; }
+  #screen-crazytime .ct-bet-grid { grid-template-columns: minmax(0,1fr) !important; gap: 9px !important; }
+  #screen-crazytime .ct-bet-group { padding: 8px !important; }
+  #screen-crazytime .ct-zone-grid { grid-template-columns: repeat(2,minmax(0,1fr)) !important; grid-auto-rows: minmax(48px,auto) !important; gap: 6px !important; }
+  #screen-crazytime .ct-zone { min-height: 48px !important; padding: 5px 4px !important; }
+  #screen-crazytime .ct-chip-selector { padding: 9px 8px !important; }
+  #screen-crazytime .ct-chip-tray { grid-template-columns: repeat(6,minmax(0,1fr)) !important; gap: 5px !important; }
+  #screen-crazytime .ct-chip { min-height: 34px !important; }
+  #screen-crazytime .ct-actions { grid-template-columns: repeat(3,minmax(0,1fr)) !important; gap: 5px !important; }
+  #screen-crazytime .ct-actions > button { min-height: 42px !important; padding: 7px 3px !important; font-size: clamp(.56rem,2.55vw,.68rem) !important; }
+  #screen-crazytime .ct-bottom-wallet { left: max(8px,env(safe-area-inset-left,0px)) !important; bottom: max(8px,env(safe-area-inset-bottom,0px)) !important; }
+}
+@media (max-width: 360px) {
+  #screen-crazytime .ct-chip-tray { gap: 4px !important; }
+  #screen-crazytime .ct-chip { min-height: 31px !important; }
+  #screen-crazytime .ct-actions > button { font-size: .54rem !important; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #screen-poker .poker-deal-fly { animation: none !important; }
+}
+
+
+/* Video Poker: keep actions with the bet settings instead of a separate red block. */
+#screen-videopoker .vp-bet-row {
+  display: grid !important;
+  grid-template-columns: minmax(0,1.25fr) minmax(110px,.65fr) minmax(145px,.8fr) !important;
+  align-items: end !important;
+  gap: 10px !important;
+  width: 100% !important;
+  min-width: 0 !important;
+}
+#screen-videopoker .vp-inline-actions {
+  display: grid !important;
+  grid-template-columns: minmax(0,1fr) !important;
+  align-items: end !important;
+  justify-content: stretch !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  gap: 6px !important;
+}
+#screen-videopoker .vp-inline-actions > button {
+  width: 100% !important;
+  max-width: none !important;
+  min-width: 0 !important;
+  min-height: 40px !important;
+  margin: 0 !important;
+  padding: 8px 10px !important;
+}
+#screen-videopoker .vp-bet-row > * { min-width: 0 !important; }
+#screen-videopoker .vp-bet-row .vp-hand-btns {
+  display: grid !important;
+  grid-template-columns: repeat(6,minmax(0,1fr)) !important;
+  gap: 5px !important;
+}
+#screen-videopoker .vp-bet-row .vp-hand-btns button {
+  min-width: 0 !important;
+  width: 100% !important;
+  padding-inline: 3px !important;
+}
+@media (max-width: 620px) {
+  #screen-videopoker .vp-bet-row {
+    grid-template-columns: minmax(0,1fr) minmax(0,.9fr) !important;
+    gap: 8px !important;
+  }
+  #screen-videopoker .vp-bet-row .vp-hands-field { grid-column: 1 / -1 !important; }
+  #screen-videopoker .vp-bet-row > .vp-field:not(.vp-hands-field) { grid-column: 1 !important; }
+  #screen-videopoker .vp-bet-row .vp-inline-actions { grid-column: 2 !important; }
+  #screen-videopoker .vp-inline-actions > button { min-height: 42px !important; font-size: .72rem !important; }
+}
+@media (max-width: 360px) {
+  #screen-videopoker .vp-bet-row { grid-template-columns: minmax(0,1fr) minmax(0,.82fr) !important; gap: 6px !important; }
+  #screen-videopoker .vp-bet-row .vp-hand-btns { gap: 3px !important; }
+  #screen-videopoker .vp-bet-row .vp-hand-btns button { padding-inline: 1px !important; font-size: .68rem !important; }
+}
+
+/* The outer hands stack uses the whole width; only the mini-hands form columns. */
+#screen-videopoker #vp-handsGrid {
+  display: grid !important;
+  grid-template-columns: minmax(0,1fr) !important;
+  align-items: stretch !important;
+  gap: 10px !important;
+}
+#screen-videopoker #vp-handsGrid > .vp-attached {
+  display: grid !important;
+  grid-template-columns: repeat(3,minmax(0,1fr)) !important;
+  align-items: stretch !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  gap: 8px !important;
+}
+#screen-videopoker #vp-handsGrid > .vp-hand.main-hand { grid-column: 1 / -1 !important; }
+#screen-videopoker #vp-handsGrid .vp-hand.attached-hand {
+  min-width: 0 !important;
+  width: 100% !important;
+  max-width: none !important;
+  overflow: visible !important;
+  box-sizing: border-box !important;
+}
+#screen-videopoker #vp-handsGrid .vp-hand.attached-hand .vp-hand-cards {
+  display: flex !important;
+  flex-wrap: nowrap !important;
+  justify-content: center !important;
+  gap: 2px !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  overflow: visible !important;
+}
+#screen-videopoker #vp-handsGrid .vp-hand.attached-hand .vp-hand-cards .playing-card {
+  flex: 0 0 auto !important;
+  max-width: none !important;
+}
+/* Values are larger, while both rank and suit use the same corner-index size. */
+#screen-videopoker #vp-handsGrid[data-count="1"] .vp-hand.main-hand .card-corner-top,
+#screen-videopoker #vp-handsGrid[data-count="1"] .vp-hand.main-hand .card-corner-bottom { font-size: 1.22rem !important; }
+#screen-videopoker #vp-handsGrid[data-count="1"] .vp-hand.main-hand .card-suit-center { font-size: 1.42rem !important; }
+#screen-videopoker #vp-handsGrid[data-count="3"] .vp-hand.attached-hand .card-corner-top,
+#screen-videopoker #vp-handsGrid[data-count="3"] .vp-hand.attached-hand .card-corner-bottom { font-size: .72rem !important; }
+#screen-videopoker #vp-handsGrid[data-count="3"] .vp-hand.attached-hand .card-suit-center { font-size: .84rem !important; }
+#screen-videopoker #vp-handsGrid[data-count="5"] .vp-hand.attached-hand .card-corner-top,
+#screen-videopoker #vp-handsGrid[data-count="5"] .vp-hand.attached-hand .card-corner-bottom { font-size: .64rem !important; }
+#screen-videopoker #vp-handsGrid[data-count="5"] .vp-hand.attached-hand .card-suit-center { font-size: .72rem !important; }
+#screen-videopoker #vp-handsGrid[data-count="10"] .vp-hand.attached-hand .card-corner-top,
+#screen-videopoker #vp-handsGrid[data-count="10"] .vp-hand.attached-hand .card-corner-bottom { font-size: .56rem !important; }
+#screen-videopoker #vp-handsGrid[data-count="10"] .vp-hand.attached-hand .card-suit-center { font-size: .62rem !important; }
+#screen-videopoker #vp-handsGrid[data-count="19"] .vp-hand.attached-hand .card-corner-top,
+#screen-videopoker #vp-handsGrid[data-count="21"] .vp-hand.attached-hand .card-corner-top,
+#screen-videopoker #vp-handsGrid[data-count="19"] .vp-hand.attached-hand .card-corner-bottom,
+#screen-videopoker #vp-handsGrid[data-count="21"] .vp-hand.attached-hand .card-corner-bottom { font-size: .48rem !important; }
+#screen-videopoker #vp-handsGrid[data-count="19"] .vp-hand.attached-hand .card-suit-center,
+#screen-videopoker #vp-handsGrid[data-count="21"] .vp-hand.attached-hand .card-suit-center { font-size: .53rem !important; }
+#screen-videopoker #vp-handsGrid .vp-hand.attached-hand .card-corner-top .rank,
+#screen-videopoker #vp-handsGrid .vp-hand.attached-hand .card-corner-top .suit,
+#screen-videopoker #vp-handsGrid .vp-hand.attached-hand .card-corner-bottom .rank,
+#screen-videopoker #vp-handsGrid .vp-hand.attached-hand .card-corner-bottom .suit {
+  font-size: 1em !important;
+  line-height: 1 !important;
+}
+@media (max-width: 620px) {
+  #screen-videopoker #vp-handsGrid > .vp-attached { grid-template-columns: repeat(2,minmax(0,1fr)) !important; gap: 7px !important; }
+  #screen-videopoker #vp-handsGrid[data-count="3"] > .vp-attached { grid-template-columns: minmax(0,1fr) !important; }
+  #screen-videopoker #vp-handsGrid[data-count="19"] .vp-hand.attached-hand .card-corner-top,
+  #screen-videopoker #vp-handsGrid[data-count="19"] .vp-hand.attached-hand .card-corner-bottom,
+  #screen-videopoker #vp-handsGrid[data-count="21"] .vp-hand.attached-hand .card-corner-top,
+  #screen-videopoker #vp-handsGrid[data-count="21"] .vp-hand.attached-hand .card-corner-bottom { font-size: .48rem !important; }
+  #screen-videopoker #vp-handsGrid[data-count="19"] .vp-hand.attached-hand .card-suit-center,
+  #screen-videopoker #vp-handsGrid[data-count="21"] .vp-hand.attached-hand .card-suit-center { font-size: .5rem !important; }
+}
+@media (max-width: 360px) {
+  #screen-videopoker #vp-handsGrid > .vp-attached { grid-template-columns: minmax(0,1fr) !important; }
+}
