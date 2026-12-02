@@ -1,0 +1,626 @@
+/* ==========================================================================
+   site-final.css — final pass loaded after every theme.
+   1) One shared header/top bar for all games (home look), Crazy Time keeps its own.
+   2) Blackjack: Ultimate Bonus left of the main bet, no max bet limit,
+      fixed felt height, 1–3 simultaneous hands, corner card deal animation,
+      centred result line that blends into the table.
+   ========================================================================== */
+
+/* ======================================================================
+   1. SHARED HEADER + TOP BAR (main-menu look) for every game but Crazy Time
+   ====================================================================== */
+#screen-blackjack > .top-bar,
+#screen-poker > .top-bar,
+#screen-videopoker > .top-bar,
+#screen-roulette > .top-bar,
+#screen-baccarat > .top-bar {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  padding: 12px 28px !important;
+  min-height: 52px !important;
+  background: rgba(0, 0, 0, .5) !important;
+  border-bottom: 1px solid rgba(201, 168, 76, .12) !important;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  position: sticky !important;
+  top: 0 !important;
+  z-index: 500 !important;
+}
+
+#screen-blackjack > .top-bar .top-bar-right,
+#screen-poker > .top-bar .top-bar-right,
+#screen-videopoker > .top-bar .top-bar-right,
+#screen-roulette > .top-bar .top-bar-right,
+#screen-baccarat > .top-bar .top-bar-right {
+  display: flex !important;
+  align-items: center !important;
+  gap: 14px !important;
+}
+
+#screen-blackjack > .top-bar .top-bar-balance,
+#screen-poker > .top-bar .top-bar-balance,
+#screen-videopoker > .top-bar .top-bar-balance,
+#screen-roulette > .top-bar .top-bar-balance,
+#screen-baccarat > .top-bar .top-bar-balance {
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  padding: 7px 16px !important;
+  background: rgba(201, 168, 76, .08) !important;
+  border: 1px solid rgba(201, 168, 76, .25) !important;
+  color: #e8d08a !important;
+  letter-spacing: 2px !important;
+  cursor: pointer;
+  transition: background .2s, border-color .2s;
+}
+
+#screen-blackjack > .top-bar .tbl-label,
+#screen-poker > .top-bar .tbl-label,
+#screen-videopoker > .top-bar .tbl-label,
+#screen-roulette > .top-bar .tbl-label,
+#screen-baccarat > .top-bar .tbl-label {
+  font-family: 'Cormorant Garamond', serif !important;
+  font-size: .65rem !important;
+  letter-spacing: 3px !important;
+  text-transform: uppercase !important;
+  color: rgba(201, 168, 76, .5) !important;
+}
+
+#screen-blackjack > .top-bar .tbl-amount,
+#screen-poker > .top-bar .tbl-amount,
+#screen-videopoker > .top-bar .tbl-amount,
+#screen-roulette > .top-bar .tbl-amount,
+#screen-baccarat > .top-bar .tbl-amount {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 3px;
+  font-family: 'Playfair Display', serif !important;
+  font-size: 1.05rem !important;
+  letter-spacing: 0 !important;
+  color: #c9a84c !important;
+}
+
+/* big centred title band, same background language as the main menu header */
+#screen-blackjack > header,
+#screen-poker > header,
+#screen-videopoker > header,
+#screen-roulette > header,
+#screen-baccarat > header {
+  display: block !important;
+  text-align: center !important;
+  padding: clamp(22px, 3vw, 38px) 20px clamp(18px, 2.6vw, 32px) !important;
+  margin: 0 !important;
+  min-height: 0 !important;
+  position: relative !important;
+  overflow: hidden !important;
+  background:
+    radial-gradient(60% 120% at 50% 0%, rgba(201, 168, 76, .16), transparent 70%),
+    repeating-linear-gradient(45deg, rgba(201, 168, 76, .045) 0 1px, transparent 1px 22px),
+    repeating-linear-gradient(-45deg, rgba(201, 168, 76, .045) 0 1px, transparent 1px 22px),
+    linear-gradient(180deg, #0b1a14, #050505) !important;
+  border-bottom: 1px solid rgba(201, 168, 76, .25) !important;
+}
+
+#screen-blackjack > header::before,
+#screen-poker > header::before,
+#screen-videopoker > header::before,
+#screen-roulette > header::before,
+#screen-baccarat > header::before,
+#screen-blackjack > header::after,
+#screen-poker > header::after,
+#screen-videopoker > header::after,
+#screen-roulette > header::after,
+#screen-baccarat > header::after {
+  display: none !important;
+}
+
+#screen-blackjack > header .header-ornament,
+#screen-poker > header .header-ornament,
+#screen-videopoker > header .header-ornament,
+#screen-roulette > header .header-ornament,
+#screen-baccarat > header .header-ornament {
+  display: inline-block !important;
+  color: #c9a84c !important;
+  font-family: 'Cormorant Garamond', serif !important;
+  font-size: .95rem !important;
+  letter-spacing: 6px !important;
+  text-transform: uppercase !important;
+  opacity: .8 !important;
+  margin: 0 0 16px !important;
+  padding: 0 18px 8px !important;
+  border-bottom: 1px solid rgba(201, 168, 76, .35) !important;
+}
+
+#screen-blackjack > header h1,
+#screen-poker > header h1,
+#screen-videopoker > header h1,
+#screen-roulette > header h1,
+#screen-baccarat > header h1 {
+  display: block !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  white-space: normal !important;
+  text-align: center !important;
+  font-family: 'Playfair Display', Georgia, serif !important;
+  font-weight: 700 !important;
+  font-size: clamp(2.2rem, 5vw, 4rem) !important;
+  line-height: 1 !important;
+  letter-spacing: .05em !important;
+  text-shadow: none !important;
+  background: linear-gradient(180deg, #f3e2a6 0%, #c9a84c 55%, #8b6914 100%) !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  filter: drop-shadow(0 6px 24px rgba(201, 168, 76, .22));
+}
+
+#screen-blackjack > header h1 :is(em, span),
+#screen-poker > header h1 :is(em, span),
+#screen-videopoker > header h1 :is(em, span),
+#screen-roulette > header h1 :is(em, span),
+#screen-baccarat > header h1 :is(em, span) {
+  display: block !important;
+  margin: 14px 0 0 !important;
+  font-family: 'Cormorant Garamond', Georgia, serif !important;
+  font-style: italic !important;
+  font-weight: 400 !important;
+  font-size: .30em !important;
+  line-height: 1.2 !important;
+  letter-spacing: .08em !important;
+  color: rgba(232, 224, 208, .62) !important;
+  -webkit-text-fill-color: rgba(232, 224, 208, .62) !important;
+  background: none !important;
+  text-shadow: none !important;
+}
+
+#screen-blackjack > header .header-suits,
+#screen-poker > header .header-suits,
+#screen-videopoker > header .header-suits,
+#screen-roulette > header .header-suits,
+#screen-baccarat > header .header-suits {
+  display: none !important;
+}
+
+#screen-blackjack > header .gold-line,
+#screen-poker > header .gold-line,
+#screen-videopoker > header .gold-line,
+#screen-roulette > header .gold-line,
+#screen-baccarat > header .gold-line {
+  display: block !important;
+  width: min(260px, 60%) !important;
+  height: 3px !important;
+  border: 0 !important;
+  border-top: 1px solid #c9a84c !important;
+  border-bottom: 1px solid #c9a84c !important;
+  opacity: .55 !important;
+  margin: 22px auto 0 !important;
+  background: none !important;
+}
+
+/* Crazy Time is intentionally excluded: it keeps its own header. */
+
+/* ======================================================================
+   2. BLACKJACK — fixed felt, 1–3 hands, Ultimate left of the main bet
+   ====================================================================== */
+#screen-blackjack .game-wrapper {
+  gap: 12px !important;
+}
+
+/* ---- the table keeps the same size whatever is happening ---- */
+#screen-blackjack .felt-table {
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: flex-start !important;
+  gap: 10px !important;
+  height: clamp(470px, 58vh, 580px) !important;
+  min-height: 470px !important;
+  max-height: 580px !important;
+  padding: clamp(14px, 1.8vw, 24px) !important;
+  margin: 0 auto !important;
+  overflow: hidden !important;
+}
+
+#screen-blackjack .felt-table .hand-area {
+  flex: 1 1 0 !important;
+  min-height: 0 !important;
+  width: 100% !important;
+  margin: 0 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  text-align: center !important;
+}
+
+#screen-blackjack .felt-divider {
+  flex: 0 0 auto !important;
+  margin: 4px 0 !important;
+}
+
+#screen-blackjack .felt-table .hand-label {
+  margin: 0 0 6px !important;
+  flex: 0 0 auto !important;
+}
+
+/* ---- player hand stage with side "+" buttons ---- */
+#screen-blackjack .hand-stage {
+  display: grid !important;
+  grid-template-columns: 42px minmax(0, 1fr) 42px !important;
+  align-items: center !important;
+  justify-items: center !important;
+  gap: 8px !important;
+  width: 100% !important;
+  min-height: 0 !important;
+}
+
+#screen-blackjack #bj-player-hands-container {
+  grid-column: 2 !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  overflow: visible !important;
+}
+
+#screen-blackjack .hand-add-btn {
+  width: 40px !important;
+  height: 40px !important;
+  min-width: 40px !important;
+  min-height: 40px !important;
+  padding: 0 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  border-radius: 50% !important;
+  border: 1px solid rgba(201, 168, 76, .55) !important;
+  background: linear-gradient(160deg, rgba(201, 168, 76, .22), rgba(0, 0, 0, .45)) !important;
+  color: #e8c96e !important;
+  font: 700 1.5rem/1 'IBM Plex Mono', monospace !important;
+  cursor: pointer;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, .45), inset 0 1px 0 rgba(255, 255, 255, .12) !important;
+  transition: transform .15s ease, background .15s ease, opacity .15s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+#screen-blackjack .hand-add-btn:hover {
+  background: linear-gradient(160deg, rgba(201, 168, 76, .4), rgba(0, 0, 0, .4)) !important;
+  transform: translateY(-1px);
+}
+#screen-blackjack .hand-add-btn:active { transform: scale(.94); }
+#screen-blackjack .hand-add-btn[hidden] { display: none !important; }
+#screen-blackjack .hand-add-btn:disabled,
+#screen-blackjack .hand-add-btn.is-disabled {
+  opacity: .3 !important;
+  cursor: default !important;
+  transform: none !important;
+}
+
+#screen-blackjack .hand-count-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 20px;
+  margin-left: 6px;
+  padding: 0 6px;
+  border-radius: 999px;
+  border: 1px solid rgba(201, 168, 76, .4);
+  background: rgba(201, 168, 76, .12);
+  color: #e8c96e;
+  font: 700 .62rem/1 'IBM Plex Mono', monospace;
+  letter-spacing: 0;
+  vertical-align: 1px;
+  cursor: pointer;
+}
+
+/* ---- split / multi-hand grid: up to three equal, non-overlapping lanes ---- */
+#screen-blackjack .split-container {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fit, minmax(0, 1fr)) !important;
+  gap: 8px !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+}
+#screen-blackjack #bj-player-hands-container[data-hands="2"] .split-container {
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+}
+#screen-blackjack #bj-player-hands-container[data-hands="3"] .split-container {
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+}
+
+#screen-blackjack .split-hand {
+  flex: none !important;
+  width: auto !important;
+  min-width: 0 !important;
+  max-width: none !important;
+  padding: 7px 5px !important;
+  overflow: hidden !important;
+}
+#screen-blackjack .split-hand-label { font-size: .5rem !important; letter-spacing: .12em !important; margin-bottom: 3px !important; }
+#screen-blackjack .split-hand-bet { font-size: .68rem !important; margin-bottom: 3px !important; }
+#screen-blackjack .split-hand .cards-row {
+  flex-wrap: wrap !important;
+  gap: 4px !important;
+  min-height: 0 !important;
+}
+#screen-blackjack .split-hand .score-display {
+  font-size: clamp(.95rem, 2dvh, 1.2rem) !important;
+  margin-top: 4px !important;
+}
+#screen-blackjack .split-hand-result {
+  min-height: 1em;
+  margin-top: 3px;
+  text-align: center;
+  font-size: .6rem;
+  letter-spacing: 1px;
+  color: var(--text2, #9a9080);
+}
+
+/* smaller cards when several hands share the table */
+#screen-blackjack #bj-player-hands-container[data-hands="2"] .playing-card {
+  width: clamp(46px, 4.4vw, 68px) !important;
+  height: auto !important;
+}
+#screen-blackjack #bj-player-hands-container[data-hands="3"] .playing-card {
+  width: clamp(32px, 3.2vw, 48px) !important;
+  height: auto !important;
+}
+#screen-blackjack #bj-player-hands-container[data-hands="3"] .card-corner-top,
+#screen-blackjack #bj-player-hands-container[data-hands="3"] .card-corner-bottom { font-size: clamp(.42rem, .62vw, .58rem) !important; }
+#screen-blackjack #bj-player-hands-container[data-hands="3"] .card-suit-center { font-size: clamp(.8rem, 1.2vw, 1.1rem) !important; }
+
+/* ---- result line: centred, calm, blends into the felt ---- */
+#screen-blackjack #bj-result-msg {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  text-align: center !important;
+  background: transparent !important;
+  border: 0 !important;
+  min-height: 92px !important;
+  padding: 20px 12px !important;
+  margin: 0 auto !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  order: 99 !important;
+  flex: 0 0 auto !important;
+}
+#screen-blackjack #bj-result-msg > div {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 auto !important;
+  text-align: center !important;
+}
+#screen-blackjack #bj-result-msg .result-text {
+  display: block !important;
+  width: 100% !important;
+  margin: 0 auto !important;
+  text-align: center !important;
+  font-family: 'Playfair Display', Georgia, serif !important;
+  font-size: clamp(1.5rem, 3vw, 2.25rem) !important;
+  letter-spacing: .08em !important;
+  line-height: 1.15 !important;
+  color: rgba(232, 224, 208, .9) !important;
+  text-shadow: 0 2px 18px rgba(0, 0, 0, .45);
+}
+#screen-blackjack #bj-result-msg .result-text.result-win { color: #e8c96e !important; text-shadow: 0 0 22px rgba(201, 168, 76, .35) !important; }
+#screen-blackjack #bj-result-msg .result-text.result-loss { color: #e74c3c !important; }
+#screen-blackjack #bj-result-msg .result-text.result-push { color: #cfc6b8 !important; }
+#screen-blackjack #bj-result-msg [style*="font-size"] {
+  font-size: 1.02rem !important;
+  margin-top: 6px !important;
+}
+
+/* ---- bet area: Ultimate Bonus sits to the left of the main bet ---- */
+#screen-blackjack .bet-area {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr) minmax(132px, .55fr) !important;
+  align-items: center !important;
+  gap: clamp(10px, 1.3vw, 18px) !important;
+  width: 100% !important;
+  max-width: none !important;
+  padding: 14px 18px !important;
+  min-height: 96px !important;
+  margin: 0 !important;
+}
+
+#screen-blackjack .bet-area .ultimate-area {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
+  justify-content: center !important;
+  flex-wrap: nowrap !important;
+  gap: 7px !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+  padding: 9px 12px !important;
+  border: 1px dashed rgba(201, 168, 76, .32) !important;
+  border-radius: 4px !important;
+  background: linear-gradient(180deg, rgba(201, 168, 76, .07), rgba(0, 0, 0, .28)) !important;
+  position: relative !important;
+}
+#screen-blackjack .bet-area .ultimate-area::before { display: none !important; }
+
+#screen-blackjack .bet-area .ultimate-info { width: 100% !important; min-width: 0 !important; }
+#screen-blackjack .bet-area .ultimate-title {
+  font-family: 'Cinzel', serif !important;
+  font-size: .8rem !important;
+  color: #f5f0e8 !important;
+  letter-spacing: .03em !important;
+  white-space: nowrap !important;
+}
+#screen-blackjack .bet-area .ultimate-desc {
+  font-size: .5rem !important;
+  letter-spacing: .08em !important;
+  line-height: 1.35 !important;
+  margin-top: 2px !important;
+}
+#screen-blackjack .bet-area .ultimate-input-wrap {
+  width: 100% !important;
+  align-items: flex-start !important;
+  gap: 3px !important;
+}
+#screen-blackjack .bet-area .ultimate-input { width: 100% !important; }
+#screen-blackjack .bet-area .ultimate-info-btn {
+  align-self: flex-start !important;
+  font-size: .54rem !important;
+  letter-spacing: .06em !important;
+  padding: 0 !important;
+}
+
+#screen-blackjack .bet-side {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 8px !important;
+  min-width: 0 !important;
+}
+#screen-blackjack .bet-side .balance-display { width: 100% !important; }
+#screen-blackjack .bet-side .bet-limits .balance-amount {
+  font-size: 1rem !important;
+  opacity: .82;
+  color: #e8c96e !important;
+}
+
+/* ---- card deal animation: flies in from the top-right corner ---- */
+#screen-blackjack .felt-table .playing-card {
+  animation: bjDealFromCorner var(--deal-duration, .28s) cubic-bezier(.22, .9, .3, 1.06) !important;
+}
+@keyframes bjDealFromCorner {
+  0%   { opacity: 0; transform: translate3d(420%, -520%, 0) rotate(22deg) scale(.72); }
+  12%  { opacity: 1; }
+  72%  { transform: translate3d(-2%, 1.5%, 0) rotate(-1.5deg) scale(1.015); }
+  100% { opacity: 1; transform: translate3d(0, 0, 0) rotate(0) scale(1); }
+}
+
+/* ======================================================================
+   3. Responsive tweaks
+   ====================================================================== */
+@media (max-width: 900px) {
+  #screen-blackjack .bet-area {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
+    min-height: 0 !important;
+  }
+  #screen-blackjack .bet-area .bet-input-wrap { order: 1 !important; grid-column: 1 !important; }
+  #screen-blackjack .bet-area .bet-side { order: 1 !important; grid-column: 2 !important; }
+  #screen-blackjack .bet-area .ultimate-area {
+    order: 2 !important;
+    grid-column: 1 / -1 !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    flex-wrap: wrap !important;
+    gap: 8px 14px !important;
+  }
+  #screen-blackjack .bet-area .ultimate-info { flex: 1 1 160px; width: auto !important; }
+  #screen-blackjack .bet-area .ultimate-input-wrap { flex: 0 1 150px; width: auto !important; align-items: flex-end !important; }
+  #screen-blackjack .bet-area .ultimate-info-btn { align-self: center !important; }
+}
+
+@media (max-width: 620px) {
+  #screen-blackjack > .top-bar,
+  #screen-poker > .top-bar,
+  #screen-videopoker > .top-bar,
+  #screen-roulette > .top-bar,
+  #screen-baccarat > .top-bar { padding: 10px 14px !important; }
+  #screen-blackjack > .top-bar .top-bar-right,
+  #screen-poker > .top-bar .top-bar-right,
+  #screen-videopoker > .top-bar .top-bar-right,
+  #screen-roulette > .top-bar .top-bar-right,
+  #screen-baccarat > .top-bar .top-bar-right { gap: 8px !important; }
+
+  #screen-blackjack > header,
+  #screen-poker > header,
+  #screen-videopoker > header,
+  #screen-roulette > header,
+  #screen-baccarat > header { padding: 16px 12px 14px !important; }
+  #screen-blackjack > header .header-ornament,
+  #screen-poker > header .header-ornament,
+  #screen-videopoker > header .header-ornament,
+  #screen-roulette > header .header-ornament,
+  #screen-baccarat > header .header-ornament { font-size: .68rem !important; letter-spacing: 3px !important; margin-bottom: 10px !important; }
+  #screen-blackjack > header h1,
+  #screen-poker > header h1,
+  #screen-videopoker > header h1,
+  #screen-roulette > header h1,
+  #screen-baccarat > header h1 { font-size: clamp(1.7rem, 7vw, 2.6rem) !important; }
+  #screen-blackjack > header .gold-line,
+  #screen-poker > header .gold-line,
+  #screen-videopoker > header .gold-line,
+  #screen-roulette > header .gold-line,
+  #screen-baccarat > header .gold-line { margin-top: 14px !important; width: 180px !important; }
+
+  #screen-blackjack .felt-table {
+    height: clamp(430px, 64vh, 520px) !important;
+    min-height: 430px !important;
+    max-height: 520px !important;
+    padding: 10px 8px !important;
+  }
+  #screen-blackjack .hand-stage { grid-template-columns: 34px minmax(0, 1fr) 34px !important; gap: 4px !important; }
+  #screen-blackjack .hand-add-btn { width: 32px !important; height: 32px !important; min-width: 32px !important; min-height: 32px !important; font-size: 1.2rem !important; }
+  #screen-blackjack .split-container { gap: 5px !important; }
+  #screen-blackjack #bj-player-hands-container[data-hands="3"] .playing-card { width: clamp(26px, 7.2vw, 40px) !important; }
+  #screen-blackjack #bj-player-hands-container[data-hands="2"] .playing-card { width: clamp(38px, 10vw, 58px) !important; }
+  #screen-blackjack #bj-result-msg { min-height: 76px !important; padding: 14px 6px !important; }
+  #screen-blackjack #bj-result-msg .result-text { font-size: clamp(1.3rem, 6vw, 1.9rem) !important; letter-spacing: .05em !important; }
+  #screen-blackjack .bet-area {
+    padding: 10px 10px !important;
+    gap: 8px !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+  /* keep the input and the six quick-bet chips on one readable row */
+  #screen-blackjack .bet-area .bet-input-wrap {
+    grid-column: 1 / -1 !important;
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    gap: 7px !important;
+    width: 100% !important;
+  }
+  #screen-blackjack .bet-area .bet-inputs-row { flex: 0 0 auto !important; }
+  #screen-blackjack .bet-area .bet-input { width: 78px !important; min-height: 34px !important; padding: 6px 4px !important; }
+  #screen-blackjack .bet-area .quick-bets {
+    flex: 1 1 auto !important;
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    justify-content: stretch !important;
+    gap: 3px !important;
+    min-width: 0 !important;
+  }
+  #screen-blackjack .bet-area .quick-bet-btn {
+    flex: 1 1 0 !important;
+    min-width: 0 !important;
+    padding: 6px 1px !important;
+    font-size: .6rem !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+  }
+  #screen-blackjack .bet-area .bet-side {
+    grid-column: 1 / -1 !important;
+    flex-direction: row !important;
+    align-items: flex-end !important;
+    justify-content: space-between !important;
+    width: 100% !important;
+    gap: 12px !important;
+  }
+  #screen-blackjack .bet-area .bet-side .balance-display {
+    width: auto !important;
+    text-align: left !important;
+  }
+  #screen-blackjack .bet-area .bet-side .balance-display.bet-limits {
+    text-align: right !important;
+    margin-left: auto !important;
+  }
+  #screen-blackjack .bet-area .ultimate-area { padding: 8px 10px !important; }
+}
+
+@media (max-width: 380px) {
+  #screen-blackjack .hand-stage { grid-template-columns: 30px minmax(0, 1fr) 30px !important; }
+  #screen-blackjack .hand-add-btn { width: 28px !important; height: 28px !important; min-width: 28px !important; min-height: 28px !important; font-size: 1rem !important; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #screen-blackjack .felt-table .playing-card { animation: none !important; }
+}

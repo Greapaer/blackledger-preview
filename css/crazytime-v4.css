@@ -1,0 +1,584 @@
+/* Crazy Time v4: roulette chips, temporary Top Slot, corrected wheel labels and responsive polish. */
+#screen-crazytime .top-bar-right { display:flex; align-items:center; justify-content:flex-end; min-width:40px; overflow:visible; }
+#screen-crazytime .profile-btn.rc-ava-btn {
+  position:relative !important;
+  display:inline-flex !important;
+  flex:0 0 38px !important;
+  width:38px !important;
+  min-width:38px !important;
+  max-width:38px !important;
+  height:38px !important;
+  min-height:38px !important;
+  max-height:38px !important;
+  box-sizing:border-box !important;
+  padding:0 !important;
+  margin:0 !important;
+  border-radius:50% !important;
+  overflow:hidden !important;
+  clip-path:circle(50% at 50% 50%);
+  isolation:isolate;
+}
+#screen-crazytime .profile-btn.rc-ava-btn .rc-ava-img {
+  position:absolute !important;
+  inset:0 !important;
+  display:block;
+  width:100% !important;
+  height:100% !important;
+  min-width:0 !important;
+  min-height:0 !important;
+  max-width:100% !important;
+  max-height:100% !important;
+  object-fit:cover !important;
+  border-radius:50% !important;
+}
+#screen-crazytime .profile-btn.rc-ava-btn .rc-ava-fallback {
+  position:relative;
+  z-index:1;
+  width:100%;
+  height:100%;
+  align-items:center;
+  justify-content:center;
+}
+#screen-crazytime .profile-btn.rc-ava-btn .rc-ava-fallback svg { width:18px !important; height:18px !important; }
+#screen-crazytime .profile-btn.rc-ava-btn .rc-ava-img[hidden] { display:none !important; }
+
+/* The main wheel is significantly larger on desktop while staying above the betting mats. */
+@media (min-width:761px) {
+  #screen-crazytime #ct-tab-game .ct-layout { max-width:1240px; }
+  #screen-crazytime #ct-tab-game .ct-wheel-wrap {
+    width:min(760px, 54vw, 66dvh);
+    max-width:calc(100vw - 56px);
+    padding:10px;
+  }
+  #screen-crazytime #ct-tab-game .ct-wheel-panel { position:relative; }
+}
+@media (min-width:761px) and (max-height:820px) {
+  #screen-crazytime #ct-tab-game .ct-wheel-wrap { width:min(560px, 48vw, 62dvh); }
+}
+@media (min-width:761px) and (min-height:1000px) {
+  #screen-crazytime #ct-tab-game .ct-wheel-wrap { width:min(760px, 54vw, 66dvh); }
+}
+
+/* Bonus sector labels now occupy the complete visible radial strip outside the central hub. */
+#screen-crazytime #ct-wheelSvg .ct-wheel-sector { stroke:rgba(255,255,255,.62); }
+#screen-crazytime #ct-wheelSvg text { user-select:none; }
+#screen-crazytime .ct-zone-label { white-space:normal; overflow:visible; text-overflow:clip; }
+#screen-crazytime .ct-zone { overflow:visible; }
+#screen-crazytime .ct-zone-sheen { border-radius:inherit; }
+#screen-crazytime .ct-zone-chip-stack {
+  position:absolute;
+  right:8px;
+  top:7px;
+  display:flex;
+  align-items:center;
+  width:30px;
+  height:20px;
+  pointer-events:none;
+}
+#screen-crazytime .ct-zone-chip-stack i {
+  position:absolute;
+  width:15px;
+  height:15px;
+  border:1.5px dashed rgba(255,255,255,.92);
+  border-radius:50%;
+  background:radial-gradient(circle at 34% 28%,rgba(255,255,255,.9),var(--chip-color) 45%,#202039 100%);
+  box-shadow:0 2px 4px rgba(0,0,0,.4);
+}
+#screen-crazytime .ct-zone-chip-stack i:nth-child(1) { left:0; }
+#screen-crazytime .ct-zone-chip-stack i:nth-child(2) { left:7px; }
+#screen-crazytime .ct-zone-chip-stack i:nth-child(3) { left:14px; }
+#screen-crazytime .ct-zone.has-bet .ct-zone-amount { color:#fff2b0; font-weight:950; }
+
+/* Real roulette-style chip selector. Tapping any zone adds exactly one selected chip. */
+#screen-crazytime .ct-chip-selector {
+  display:flex;
+  flex-direction:column;
+  gap:7px;
+  margin:7px 0 2px;
+  padding:9px 11px 10px;
+  border:1px solid rgba(220,175,245,.18);
+  border-radius:14px;
+  background:linear-gradient(115deg,rgba(49,31,76,.58),rgba(12,18,42,.78) 58%,rgba(70,31,77,.36));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.075),0 6px 16px rgba(0,0,0,.18);
+}
+#screen-crazytime .ct-chip-selector-head {
+  display:flex;
+  flex-wrap:wrap;
+  align-items:baseline;
+  justify-content:center;
+  gap:6px 10px;
+  color:rgba(237,213,255,.72);
+  font-size:.58rem;
+  font-weight:900;
+  letter-spacing:.14em;
+}
+#screen-crazytime .ct-chip-selector-head strong {
+  color:#fff1b1;
+  font-size:.88rem;
+  font-weight:1000;
+  letter-spacing:.03em;
+  text-shadow:0 0 12px rgba(255,220,122,.24);
+}
+#screen-crazytime .ct-chip-selector-head small {
+  color:rgba(218,218,244,.5);
+  font-size:.55rem;
+  font-weight:700;
+  letter-spacing:0;
+}
+#screen-crazytime .ct-chip-tray {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:clamp(7px,1.3vw,15px);
+  width:100%;
+}
+#screen-crazytime .ct-chip {
+  --chip-color:#3b9bdf;
+  position:relative;
+  display:inline-flex;
+  flex:0 0 clamp(42px,4.2vw,58px);
+  width:clamp(42px,4.2vw,58px);
+  height:clamp(42px,4.2vw,58px);
+  align-items:center;
+  justify-content:center;
+  padding:0;
+  border:3px solid rgba(255,255,255,.8);
+  border-radius:50%;
+  color:#fff;
+  background:radial-gradient(circle at 31% 25%,rgba(255,255,255,.85),var(--chip-color) 34%,color-mix(in srgb,var(--chip-color),#111 48%) 78%,#090d20 100%);
+  box-shadow:0 4px 0 rgba(0,0,0,.42),0 6px 12px rgba(0,0,0,.34),inset 0 0 0 2px rgba(0,0,0,.22),inset 0 1px 7px rgba(255,255,255,.32);
+  cursor:pointer;
+  transition:transform .18s ease,filter .18s ease,box-shadow .18s ease,opacity .18s ease;
+  -webkit-tap-highlight-color:transparent;
+}
+#screen-crazytime .ct-chip::before {
+  content:"";
+  position:absolute;
+  inset:4px;
+  border:1.5px dashed rgba(255,255,255,.87);
+  border-radius:50%;
+  box-shadow:inset 0 0 0 1px rgba(0,0,0,.2);
+}
+#screen-crazytime .ct-chip span {
+  position:relative;
+  z-index:1;
+  display:grid;
+  place-items:center;
+  width:65%;
+  height:65%;
+  border-radius:50%;
+  background:rgba(12,16,36,.48);
+  color:#fff;
+  font-size:clamp(.65rem,1vw,.88rem);
+  font-weight:1000;
+  line-height:1;
+  letter-spacing:-.04em;
+  text-shadow:0 1px 2px rgba(0,0,0,.7);
+}
+#screen-crazytime .ct-chip:hover:not(:disabled) { transform:translateY(-3px) scale(1.05); filter:brightness(1.14); }
+#screen-crazytime .ct-chip.selected {
+  transform:translateY(-4px) scale(1.09);
+  border-color:#fff6bc;
+  box-shadow:0 5px 0 rgba(0,0,0,.38),0 0 0 3px rgba(255,224,112,.18),0 0 22px color-mix(in srgb,var(--chip-color),transparent 35%),inset 0 0 0 2px rgba(0,0,0,.18);
+}
+#screen-crazytime .ct-chip:active:not(:disabled) { transform:translateY(0) scale(.96); }
+#screen-crazytime .ct-chip:disabled { opacity:.28; filter:grayscale(.7); cursor:not-allowed; box-shadow:none; }
+#screen-crazytime .ct-chip-10 { --chip-color:#aab8ca; }
+#screen-crazytime .ct-chip-50 { --chip-color:#da485c; }
+#screen-crazytime .ct-chip-100 { --chip-color:#328fd0; }
+#screen-crazytime .ct-chip-500 { --chip-color:#28a36e; }
+#screen-crazytime .ct-chip-1000 { --chip-color:#8954bf; }
+#screen-crazytime .ct-chip-5000 { --chip-color:#d6a52e; }
+
+/* Top Slot is a short-lived display above the wheel, never a permanent betting panel. */
+#screen-crazytime .ct-wheel-panel { position:relative; }
+#screen-crazytime .ct-top-slot[hidden] { display:none !important; }
+#screen-crazytime .ct-top-slot {
+  position:absolute;
+  z-index:25;
+  top:20px;
+  left:50%;
+  width:min(450px,calc(100% - 32px));
+  max-width:450px;
+  margin:0;
+  padding:10px 13px 8px;
+  transform:translate(-50%,10px) scale(.96);
+  transform-origin:50% 0;
+  opacity:0;
+  border:1px solid rgba(255,225,137,.52);
+  border-radius:18px;
+  background:linear-gradient(125deg,rgba(28,38,78,.97),rgba(7,12,31,.97) 53%,rgba(73,40,81,.96));
+  backdrop-filter:blur(16px);
+  box-shadow:0 12px 45px rgba(0,0,0,.58),0 0 26px rgba(255,206,81,.17),inset 0 1px 0 rgba(255,255,255,.18);
+  pointer-events:none;
+}
+#screen-crazytime .ct-top-slot.is-entering { animation:ctTopSlotIn .32s cubic-bezier(.16,.88,.25,1.18) forwards; }
+#screen-crazytime .ct-top-slot.is-hiding { animation:ctTopSlotOut .24s ease forwards; }
+#screen-crazytime .ct-top-slot.rolling { border-color:rgba(104,232,248,.9); box-shadow:0 0 0 1px rgba(104,232,248,.2),0 0 38px rgba(104,232,248,.24),0 12px 45px rgba(0,0,0,.58),inset 0 1px 0 rgba(255,255,255,.2); }
+#screen-crazytime .ct-top-slot-heading { margin-bottom:6px; font-size:.72rem; }
+#screen-crazytime .ct-top-slot-heading span { text-shadow:0 0 14px rgba(255,219,107,.45); }
+#screen-crazytime .ct-top-slot-heading small { font-size:.55rem; }
+#screen-crazytime .ct-top-slot-reels { gap:10px; }
+#screen-crazytime .ct-top-slot-reel { padding:7px 9px; }
+#screen-crazytime .ct-top-slot-reel strong { font-size:clamp(1.1rem,2.2vw,1.55rem); }
+#screen-crazytime .ct-top-slot.rolling .ct-top-slot-reel { animation:ctTopReelShake .18s linear infinite; }
+#screen-crazytime .ct-top-slot.rolling .ct-top-slot-reel strong { animation:ctReelFlicker .1s steps(2,end) infinite; }
+#screen-crazytime .ct-top-slot-result { margin-top:5px; font-size:.55rem; }
+@keyframes ctTopSlotIn { 0% { opacity:0; transform:translate(-50%,18px) scale(.9); filter:blur(6px); } 70% { opacity:1; transform:translate(-50%,-2px) scale(1.015); filter:blur(0); } 100% { opacity:1; transform:translate(-50%,0) scale(1); } }
+@keyframes ctTopSlotOut { to { opacity:0; transform:translate(-50%,-12px) scale(.94); filter:blur(4px); } }
+@keyframes ctTopReelShake { 0%,100% { transform:translateY(0); } 50% { transform:translateY(1px); } }
+
+/* Real-world bonus flow: countdowns, automatic toss/drop/spin, and visible result states. */
+#screen-crazytime .ct-pac-board { height:340px; border:2px solid rgba(255,213,124,.35); background:radial-gradient(ellipse at 50% 100%,rgba(198,53,173,.34),transparent 62%),linear-gradient(180deg,#291044,#170d2a 64%,#0b1021); box-shadow:inset 0 0 34px rgba(239,92,216,.14),0 10px 26px rgba(0,0,0,.38); }
+#screen-crazytime .ct-pac-pegs { display:none; }
+#screen-crazytime .ct-pac-peg-field { position:absolute; inset:12px 8% 54px; display:flex; flex-direction:column; justify-content:space-between; pointer-events:none; }
+#screen-crazytime .ct-pac-peg-row { display:flex; justify-content:space-around; align-items:center; width:100%; height:9px; }
+#screen-crazytime .ct-pac-peg-row i { display:block; width:5px; height:5px; border-radius:50%; background:radial-gradient(circle at 30% 25%,#fff5cd,#e6b849 58%,#84521b); box-shadow:0 0 6px rgba(255,220,128,.5),0 1px 3px rgba(0,0,0,.6); }
+#screen-crazytime .ct-pac-ball { z-index:3; width:15px; height:15px; margin-left:-7.5px; top:12px; transition:left .08s linear,top .08s linear; background:radial-gradient(circle at 30% 25%,#fff,#f8e4a0 33%,#d89b37 70%,#70451a); box-shadow:0 0 12px rgba(255,222,140,.8),0 4px 8px rgba(0,0,0,.55); }
+#screen-crazytime .ct-pac-ball.drop { top:12px; }
+#screen-crazytime .ct-pac-ball.in-flight { animation:ctPuckGlow .3s ease-in-out infinite alternate; }
+#screen-crazytime .ct-pac-slots { z-index:4; left:4px; right:4px; bottom:7px; gap:2px; }
+#screen-crazytime .ct-pac-slot { display:flex; align-items:center; justify-content:center; min-height:34px; padding:4px 1px; border-radius:5px; background:linear-gradient(180deg,rgba(255,215,100,.18),rgba(22,13,39,.96)); border:1px solid rgba(255,219,131,.36); color:#fff0a5; font:900 clamp(.42rem,.8vw,.65rem) 'IBM Plex Mono',monospace; text-shadow:0 1px 3px #000; }
+#screen-crazytime .ct-pac-slot.double { background:linear-gradient(180deg,#fff1ad,#d68d34); color:#311727; }
+#screen-crazytime .ct-pac-slot.hit { outline:2px solid #fff3a4; box-shadow:0 0 18px rgba(255,225,123,.5); }
+#screen-crazytime .ct-pac-slot.rescue { background:linear-gradient(180deg,#7ce8ef,#147b96); }
+#screen-crazytime .ct-pac-status { color:rgba(255,231,175,.72); font:900 .66rem 'IBM Plex Mono',monospace; letter-spacing:.14em; }
+#screen-crazytime .ct-pac-board.doubled .ct-pac-slot { border-color:#ffe07a; }
+@keyframes ctPuckGlow { from { filter:brightness(1); } to { filter:brightness(1.7); } }
+
+#screen-crazytime .ct-cash-countdown { font-size:.83rem; font-weight:1000; letter-spacing:.13em; }
+#screen-crazytime .ct-cash-grid { grid-template-columns:repeat(9,minmax(0,1fr)); gap:4px; padding:10px; border:1px solid rgba(255,214,119,.28); border-radius:15px; background:linear-gradient(145deg,#123b2b,#0a1e23 52%,#102d23); box-shadow:inset 0 0 24px rgba(51,220,147,.11),0 12px 30px rgba(0,0,0,.36); }
+#screen-crazytime .ct-cash-cell { min-height:28px; font-size:clamp(.55rem,.9vw,.78rem); font-weight:1000; border-radius:4px; background:linear-gradient(145deg,#27334a,#131c31); border:1px solid rgba(255,232,170,.2); color:#e4edfa; box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 2px 3px rgba(0,0,0,.25); }
+#screen-crazytime .ct-cash-cell:not(:disabled):hover { transform:scale(1.05); border-color:#fff0a8; background:linear-gradient(145deg,#4d5680,#1b2846); }
+#screen-crazytime .ct-cash-cell.hit { background:linear-gradient(145deg,#fff1a8,#e6a530); color:#25182d; box-shadow:0 0 22px rgba(255,220,106,.55); }
+#screen-crazytime .ct-cash-aim { text-align:center; color:#b9f1d8; font:900 .65rem 'IBM Plex Mono',monospace; letter-spacing:.14em; }
+#screen-crazytime .ct-world-countdown { text-align:center; color:#ffe7a2; font:900 .72rem 'IBM Plex Mono',monospace; letter-spacing:.14em; }
+#screen-crazytime .ct-world-pointer.green { top:0; left:calc(50% - 8px); border-top-color:#69e8a4; }
+#screen-crazytime .ct-world-pointer.blue { bottom:16%; left:6%; transform:rotate(-140deg); border-top-color:#69caff; }
+#screen-crazytime .ct-world-pointer.yellow { bottom:16%; right:6%; transform:rotate(140deg); border-top-color:#ffe169; }
+#screen-crazytime .ct-flapper-choice.green { border-color:rgba(94,235,157,.38); }
+#screen-crazytime .ct-flapper-choice.green span { color:#80f0b2; }
+#screen-crazytime .ct-flapper-choice.blue { border-color:rgba(92,199,255,.38); }
+#screen-crazytime .ct-flapper-choice.blue span { color:#8cdaff; }
+#screen-crazytime .ct-flapper-choice.yellow { border-color:rgba(255,224,105,.38); }
+#screen-crazytime .ct-flapper-choice.yellow span { color:#ffe37b; }
+#screen-crazytime .ct-flapper-choice.selected { transform:translateY(-2px); outline:2px solid rgba(255,237,157,.9); box-shadow:0 0 24px rgba(255,220,104,.24); }
+#screen-crazytime .ct-flapper-choice.landed { box-shadow:inset 0 0 0 2px #fff3a1,0 0 28px rgba(255,224,105,.34); }
+
+/* The chip-based controls replace the two separate add buttons and numeric stake input. */
+#screen-crazytime .ct-bet-input-row,
+#screen-crazytime .ct-add-action { display:none !important; }
+#screen-crazytime .ct-selected { min-height:25px; padding:6px 9px; border-radius:9px; color:rgba(238,228,255,.73); }
+#screen-crazytime .ct-actions { margin-top:3px; }
+#screen-crazytime .ct-actions #ct-spinBtn { min-width:34%; }
+
+@media (max-width:760px) {
+  #screen-crazytime .profile-btn.rc-ava-btn { flex-basis:34px !important; width:34px !important; min-width:34px !important; height:34px !important; min-height:34px !important; }
+  #screen-crazytime #ct-tab-game .ct-wheel-wrap { width:min(78vw,330px,max(190px,calc(100dvh - 540px))); padding:5px; }
+  #screen-crazytime #ct-tab-game .ct-wheel-center { width:36%; height:36%; }
+  #screen-crazytime .ct-top-slot { top:8px; width:min(360px,calc(100% - 12px)); padding:7px 8px 6px; border-radius:13px; }
+  #screen-crazytime .ct-top-slot-heading { font-size:.57rem; margin-bottom:4px; }
+  #screen-crazytime .ct-top-slot-heading small { font-size:.42rem; }
+  #screen-crazytime .ct-top-slot-reels { gap:6px; }
+  #screen-crazytime .ct-top-slot-reel { padding:5px 6px; }
+  #screen-crazytime .ct-top-slot-reel span { font-size:.43rem; }
+  #screen-crazytime .ct-top-slot-reel strong { font-size:1rem; }
+  #screen-crazytime .ct-top-slot-x { font-size:1rem; }
+  #screen-crazytime .ct-top-slot-result { font-size:.43rem; }
+  #screen-crazytime .ct-chip-selector { margin:4px 0 1px; padding:6px 6px 7px; gap:5px; }
+  #screen-crazytime .ct-chip-selector-head { gap:4px 7px; font-size:.49rem; }
+  #screen-crazytime .ct-chip-selector-head strong { font-size:.72rem; }
+  #screen-crazytime .ct-chip-selector-head small { flex:1 0 100%; text-align:center; font-size:.46rem; }
+  #screen-crazytime .ct-chip-tray { gap:clamp(4px,1.7vw,9px); }
+  #screen-crazytime .ct-chip { flex-basis:clamp(36px,10.5vw,47px); width:clamp(36px,10.5vw,47px); height:clamp(36px,10.5vw,47px); border-width:2px; }
+  #screen-crazytime .ct-chip::before { inset:3px; border-width:1px; }
+  #screen-crazytime .ct-chip span { font-size:.64rem; }
+  #screen-crazytime .ct-zone-chip-stack { transform:scale(.75); transform-origin:right top; right:5px; top:3px; }
+  #screen-crazytime .ct-pac-board { height:275px; }
+  #screen-crazytime .ct-pac-slot { min-height:29px; font-size:.42rem; }
+  #screen-crazytime .ct-cash-grid { grid-template-columns:repeat(9,minmax(0,1fr)); gap:2px; padding:5px; }
+  #screen-crazytime .ct-cash-cell { min-height:24px; font-size:.5rem; }
+}
+@media (max-width:390px) {
+  #screen-crazytime #ct-tab-game .ct-wheel-wrap { width:min(76vw,290px,max(180px,calc(100dvh - 545px))); }
+  #screen-crazytime .ct-chip { flex-basis:36px; width:36px; height:36px; }
+  #screen-crazytime .ct-chip span { font-size:.57rem; }
+  #screen-crazytime .ct-zone-label { font-size:.72rem; }
+  #screen-crazytime .ct-zone-amount { font-size:.43rem; }
+  #screen-crazytime .ct-pac-board { height:250px; }
+}
+@media (prefers-reduced-motion:reduce) {
+  #screen-crazytime .ct-top-slot,
+  #screen-crazytime .ct-chip,
+  #screen-crazytime .ct-zone { animation:none !important; transition:none !important; }
+}
+
+
+/* v5 finishing pass: accurate clapper geometry, larger wheel and true-chip stack visuals. */
+#screen-crazytime .profile-btn.rc-ava-btn,
+#screen-crazytime .profile-btn.rc-ava-btn::before,
+#screen-crazytime .profile-btn.rc-ava-btn::after {
+  overflow:hidden !important;
+  clip-path:circle(50% at 50% 50%) !important;
+}
+#screen-crazytime .profile-btn.rc-ava-btn .rc-ava-img {
+  inset:1px !important;
+  width:calc(100% - 2px) !important;
+  height:calc(100% - 2px) !important;
+  object-position:center !important;
+  clip-path:circle(50% at 50% 50%) !important;
+}
+#screen-crazytime .profile-btn.rc-ava-btn .rc-ava-fallback {
+  position:absolute !important;
+  inset:0 !important;
+  display:inline-flex !important;
+  z-index:2;
+  border-radius:50%;
+  overflow:hidden;
+}
+
+@media (min-width:761px) {
+  #screen-crazytime #ct-tab-game .ct-wheel-wrap { width:min(820px,64vw,72dvh); }
+}
+@media (min-width:761px) and (max-height:820px) {
+  #screen-crazytime #ct-tab-game .ct-wheel-wrap { width:min(650px,55vw,70dvh); }
+}
+
+#screen-crazytime .ct-zone-chip-stack {
+  width:auto;
+  min-width:28px;
+  height:20px;
+  gap:0;
+  align-items:center;
+}
+#screen-crazytime .ct-zone-chip-stack i {
+  display:grid;
+  place-items:center;
+  width:18px;
+  height:18px;
+  border:1.4px dashed rgba(255,255,255,.92);
+  color:#fff;
+  font:900 6px/1 'IBM Plex Mono',monospace;
+  text-shadow:0 1px 2px rgba(0,0,0,.8);
+}
+#screen-crazytime .ct-zone-chip-stack i:nth-child(1) { left:0; }
+#screen-crazytime .ct-zone-chip-stack i:nth-child(2) { left:8px; }
+#screen-crazytime .ct-zone-chip-stack i:nth-child(3) { left:16px; }
+#screen-crazytime .ct-zone-chip-stack b {
+  position:absolute;
+  left:34px;
+  top:1px;
+  min-width:16px;
+  height:16px;
+  display:grid;
+  place-items:center;
+  padding:0 3px;
+  border:1px solid rgba(255,255,255,.5);
+  border-radius:10px;
+  background:rgba(9,13,31,.92);
+  color:#fff;
+  font:800 7px/1 'IBM Plex Mono',monospace;
+}
+
+/* More theatrical synchronized wheel + Top Slot animation. */
+#screen-crazytime .ct-wheel-wrap.is-spinning {
+  animation:ctWheelAura 1s ease-in-out infinite alternate;
+}
+#screen-crazytime .ct-wheel-wrap.is-spinning .ct-pointer span {
+  animation:ctNeedleTap .12s ease-in-out infinite alternate;
+  transform-origin:50% 15%;
+  display:inline-block;
+}
+#screen-crazytime .ct-top-slot.rolling {
+  overflow:hidden;
+  isolation:isolate;
+}
+#screen-crazytime .ct-top-slot.rolling::before {
+  content:"";
+  position:absolute;
+  inset:-40% -60%;
+  z-index:-1;
+  background:linear-gradient(112deg,transparent 34%,rgba(126,232,255,.16) 47%,rgba(255,231,157,.28) 50%,rgba(126,232,255,.13) 53%,transparent 66%);
+  transform:translateX(-55%) rotate(9deg);
+  animation:ctSlotSweep .65s linear infinite;
+}
+#screen-crazytime .ct-top-slot.rolling .ct-top-slot-reel {
+  position:relative;
+  overflow:hidden;
+  border-color:rgba(133,237,255,.7);
+  box-shadow:inset 0 0 24px rgba(69,211,255,.13),0 0 17px rgba(69,211,255,.18);
+}
+#screen-crazytime .ct-top-slot.rolling .ct-top-slot-reel::before {
+  content:"";
+  position:absolute;
+  inset:-100% 0;
+  pointer-events:none;
+  background:repeating-linear-gradient(180deg,transparent 0 10px,rgba(255,255,255,.075) 11px 13px,transparent 14px 22px);
+  animation:ctSlotLines .24s linear infinite;
+}
+#screen-crazytime .ct-top-slot.rolling .ct-top-slot-reel::after {
+  content:"";
+  position:absolute;
+  left:-25%;
+  right:-25%;
+  top:0;
+  height:45%;
+  pointer-events:none;
+  background:linear-gradient(180deg,rgba(255,255,255,.22),transparent);
+  animation:ctSlotGlint .58s ease-in-out infinite alternate;
+}
+#screen-crazytime .ct-top-slot.rolling .ct-top-slot-reel strong {
+  position:relative;
+  z-index:1;
+  filter:drop-shadow(0 0 7px rgba(120,235,255,.72));
+}
+@keyframes ctWheelAura { from { filter:drop-shadow(0 0 12px rgba(255,215,100,.18)) brightness(1); } to { filter:drop-shadow(0 0 28px rgba(255,215,100,.42)) brightness(1.06); } }
+@keyframes ctNeedleTap { from { transform:rotate(-5deg) translateY(0); } to { transform:rotate(5deg) translateY(3px); } }
+@keyframes ctSlotSweep { to { transform:translateX(55%) rotate(9deg); } }
+@keyframes ctSlotLines { to { transform:translateY(22px); } }
+@keyframes ctSlotGlint { from { transform:translateY(-15px); opacity:.15; } to { transform:translateY(28px); opacity:.75; } }
+
+#screen-crazytime .ct-cash-grid.shuffling .ct-cash-cell {
+  animation:ctCashShuffle .24s ease-in-out infinite alternate;
+  filter:blur(.5px) brightness(1.4);
+  pointer-events:none;
+}
+#screen-crazytime .ct-cash-grid.shuffling .ct-cash-cell:nth-child(3n) { animation-delay:-.08s; }
+#screen-crazytime .ct-cash-grid.shuffling .ct-cash-cell:nth-child(3n + 1) { animation-delay:-.16s; }
+@keyframes ctCashShuffle { from { transform:translateY(-2px) rotate(-2deg) scale(.96); } to { transform:translateY(2px) rotate(2deg) scale(1.03); } }
+
+@media (prefers-reduced-motion:reduce) {
+  #screen-crazytime .ct-wheel-wrap.is-spinning,
+  #screen-crazytime .ct-wheel-wrap.is-spinning .ct-pointer span,
+  #screen-crazytime .ct-top-slot.rolling::before,
+  #screen-crazytime .ct-top-slot.rolling .ct-top-slot-reel::before,
+  #screen-crazytime .ct-top-slot.rolling .ct-top-slot-reel::after,
+  #screen-crazytime .ct-cash-grid.shuffling .ct-cash-cell { animation:none !important; }
+}
+
+
+/* v6: strict avatar containment; prevent the profile photo or shadow escaping its circular button. */
+#screen-crazytime .top-bar { overflow:visible; }
+#screen-crazytime .top-bar-right { flex:0 0 auto; min-width:38px; max-width:42px; overflow:hidden; padding:2px; }
+#screen-crazytime .top-bar-right .profile-btn.rc-ava-btn {
+  flex:0 0 34px !important; width:34px !important; min-width:34px !important; max-width:34px !important;
+  height:34px !important; min-height:34px !important; max-height:34px !important;
+  padding:0 !important; margin:0 !important; border:1px solid rgba(255,220,150,.52) !important;
+  border-radius:50% !important; overflow:hidden !important; clip-path:circle(50% at 50% 50%) !important;
+  contain:paint !important; transform:none; box-shadow:0 0 0 2px rgba(8,12,29,.8),0 0 12px rgba(191,113,255,.2);
+}
+#screen-crazytime .top-bar-right .profile-btn.rc-ava-btn .rc-ava-img {
+  position:absolute !important; inset:0 !important; width:100% !important; height:100% !important;
+  min-width:0 !important; min-height:0 !important; max-width:100% !important; max-height:100% !important;
+  padding:0 !important; margin:0 !important; border:0 !important; border-radius:50% !important;
+  object-fit:cover !important; object-position:center !important; overflow:hidden !important;
+}
+#screen-crazytime .top-bar-right .profile-btn.rc-ava-btn .rc-ava-img[hidden] { display:none !important; }
+#screen-crazytime .top-bar-right .profile-btn.rc-ava-btn .rc-ava-fallback { position:absolute !important; inset:0 !important; width:100% !important; height:100% !important; margin:0 !important; }
+#screen-crazytime .top-bar-right .profile-btn.rc-ava-btn .rc-ava-fallback svg { width:17px !important; height:17px !important; }
+
+/* Bonus words sit in the outer annulus, not underneath the central hub. */
+#screen-crazytime #ct-wheelSvg .ct-wheel-bonus-label { paint-order:stroke; }
+#screen-crazytime #ct-topSlotPanel[hidden] { display:none !important; }
+
+@media (min-width:761px) {
+  #screen-crazytime #ct-tab-game .ct-wheel-wrap { width:min(860px,68vw,78dvh); }
+}
+@media (min-width:761px) and (max-height:820px) {
+  #screen-crazytime #ct-tab-game .ct-wheel-wrap { width:min(700px,58vw,74dvh); }
+}
+@media (max-width:760px) {
+  #screen-crazytime .top-bar-right { min-width:38px; max-width:42px; }
+  #screen-crazytime .top-bar-right .profile-btn.rc-ava-btn { flex-basis:32px !important; width:32px !important; min-width:32px !important; max-width:32px !important; height:32px !important; min-height:32px !important; max-height:32px !important; }
+}
+
+/* v7: keep the profile control centred inside its header slot at every breakpoint. */
+#screen-crazytime > .top-bar { position:sticky; overflow:visible; }
+#screen-crazytime > .top-bar .top-bar-right {
+  position:absolute !important;
+  top:50% !important;
+  right:12px !important;
+  transform:translateY(-50%) !important;
+  display:flex !important;
+  align-items:center !important;
+  justify-content:center !important;
+  flex:0 0 42px !important;
+  width:42px !important;
+  min-width:42px !important;
+  max-width:42px !important;
+  height:42px !important;
+  min-height:42px !important;
+  max-height:42px !important;
+  margin:0 !important;
+  padding:0 !important;
+  overflow:visible !important;
+  box-sizing:border-box !important;
+  z-index:5;
+}
+#screen-crazytime > .top-bar .profile-btn.rc-ava-btn {
+  position:relative !important;
+  display:flex !important;
+  flex:0 0 34px !important;
+  width:34px !important;
+  min-width:34px !important;
+  max-width:34px !important;
+  height:34px !important;
+  min-height:34px !important;
+  max-height:34px !important;
+  aspect-ratio:1 / 1 !important;
+  box-sizing:border-box !important;
+  padding:0 !important;
+  margin:0 !important;
+  border-radius:50% !important;
+  overflow:hidden !important;
+  clip-path:circle(50% at 50% 50%) !important;
+  contain:paint !important;
+  line-height:0 !important;
+  transform:none !important;
+  isolation:isolate;
+}
+#screen-crazytime > .top-bar .profile-btn.rc-ava-btn::before,
+#screen-crazytime > .top-bar .profile-btn.rc-ava-btn::after { display:none !important; content:none !important; }
+#screen-crazytime > .top-bar .profile-btn.rc-ava-btn .rc-ava-img {
+  position:absolute !important;
+  inset:0 !important;
+  display:block !important;
+  width:100% !important;
+  height:100% !important;
+  min-width:0 !important;
+  min-height:0 !important;
+  max-width:100% !important;
+  max-height:100% !important;
+  box-sizing:border-box !important;
+  padding:0 !important;
+  margin:0 !important;
+  border:0 !important;
+  border-radius:50% !important;
+  object-fit:cover !important;
+  clip-path:circle(50% at 50% 50%) !important;
+}
+#screen-crazytime > .top-bar .profile-btn.rc-ava-btn .rc-ava-img[hidden] { display:none !important; }
+#screen-crazytime > .top-bar .profile-btn.rc-ava-btn .rc-ava-fallback {
+  position:absolute !important;
+  inset:0 !important;
+  display:flex !important;
+  align-items:center !important;
+  justify-content:center !important;
+  width:100% !important;
+  height:100% !important;
+  margin:0 !important;
+  padding:0 !important;
+  border-radius:50% !important;
+  overflow:hidden !important;
+  line-height:0 !important;
+}
+#screen-crazytime > .top-bar .profile-btn.rc-ava-btn .rc-ava-fallback svg { display:block !important; width:17px !important; height:17px !important; flex:0 0 17px !important; }
+#screen-crazytime .ct-top-slot.is-hiding { animation:ctTopSlotOut .16s ease forwards; }
+
+@media (max-width:760px) {
+  #screen-crazytime > .top-bar .top-bar-right { right:8px !important; }
+  #screen-crazytime > .top-bar .profile-btn.rc-ava-btn {
+    flex-basis:32px !important; width:32px !important; min-width:32px !important; max-width:32px !important;
+    height:32px !important; min-height:32px !important; max-height:32px !important;
+  }
+}
