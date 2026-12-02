@@ -1421,8 +1421,13 @@ function undoLastBet() {
     if(activeBets[key] <= 0) delete activeBets[key];
     balance += amt;
     refunded += amt;
-    renderChipsOnCell(key);
   }
+  // Repaint the complete chip layer after undo: this removes stale junction
+  // highlights/ghosts instead of leaving fragments from the removed chip.
+  clearChipVisuals(true);
+  Object.keys(activeBets).forEach(function (key) { renderChipsOnCell(key); });
+  hoveredBlock = null;
+  hoveredNum = null;
   syncPending();
   updateUI();
   refreshOpenPreviews();
