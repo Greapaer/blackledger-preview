@@ -65,6 +65,7 @@
   var lastWin = 0;
   var isDrawing = false;
   var timers = [];
+  var finalResultTimer = null;
   var cardEls = [];                // [hand][card] DOM references
 
   // ==================== HELPERS ====================
@@ -418,17 +419,16 @@
   function syncControls() {
     var dealing = phase === 'deal' && !isDrawing;
     var result = phase === 'result' && !isDrawing;
+    var idle = phase === 'idle' && !isDrawing;
 
-    $('vp-dealBtn').disabled = dealing || isDrawing;
+    $('vp-dealBtn').hidden = !idle;
+    $('vp-dealBtn').disabled = !idle;
     $('vp-betInput').disabled = dealing || isDrawing;
     $('vp-drawBtn').hidden = !dealing;
     $('vp-newBtn').hidden = !result;
 
     var btns = $('vp-handBtns').querySelectorAll('button');
     for (var i = 0; i < btns.length; i++) btns[i].disabled = dealing || isDrawing;
-
-    var quick = $('vp-quickBets').querySelectorAll('button');
-    for (var j = 0; j < quick.length; j++) quick[j].disabled = dealing || isDrawing;
   }
 
   function resetToSlots() {
@@ -437,6 +437,9 @@
     phase = 'idle';
     totalBet = 0;
     lastWin = 0;
+    if (finalResultTimer) { clearTimeout(finalResultTimer); finalResultTimer = null; }
+    var resultBox = $('vp-resultBox');
+    if (resultBox) resultBox.classList.remove('vp-final-payout');
     baseHand = [];
     handsState = [];
     heldMask = [false, false, false, false, false];
@@ -619,11 +622,7 @@
       updateStakeBar();
       recordStats(totalWin, wins, best, maxHandPayout);
 
-      if (totalWin > 0) {
-        setResult('+' + fmt(totalWin) + ' &nbsp;·&nbsp; Побед: ' + wins + ' из ' + handsCount, 'result-win');
-      } else {
-        setResult('Без выигрыша', 'result-loss');
-      }
+      showFinalPayout(totalWin, wins);
       syncControls();
     }, totalMs);
   }
@@ -631,7 +630,25 @@
   function setResult(html, cls) {
     var box = $('vp-resultBox');
     if (!box) return;
-    box.innerHTML = '<span class="result-text ' + (cls || '') + '">' + html + '</span>';
+    box.innerHTML = html ? '<span class="result-text ' + (cls || '') + '">' + html + '</span>' : '';
+  }
+
+  function showFinalPayout(totalWin, wins) {
+    var box = $('vp-resultBox');
+    if (!box) return;
+    if (finalResultTimer) clearTimeout(finalResultTimer);
+    box.classList.add('vp-final-payout');
+    var amount = totalWin > 0 ? '+' + fmt(totalWin) : fmt(0);
+    var caption = totalWin > 0 ? 'Выигрыш' : 'Выплата';
+    box.innerHTML = '<div class="vp-payout-card ' + (totalWin > 0 ? 'is-win' : 'is-empty') + '">' +
+      '<span class="vp-payout-caption">' + caption + '</span>' +
+      '<strong class="vp-payout-amount">' + amount + '</strong>' +
+      '<span class="vp-payout-meta">Побед: ' + wins + ' из ' + handsCount + '</span></div>';
+    finalResultTimer = setTimeout(function () {
+      box.classList.remove('vp-final-payout');
+      if (phase === 'result') box.innerHTML = '';
+      finalResultTimer = null;
+    }, 2000);
   }
 
   // ==================== STATISTICS ====================
@@ -816,13 +833,7 @@
       });
     });
 
-    $('vp-quickBets').querySelectorAll('button').forEach(function (b) {
-      b.addEventListener('click', function () {
-        var v = b.getAttribute('data-bet');
-        if (v === 'max') maxBet();
-        else setBet(v);
-      });
-    });
+
   }
 
   function init() {
