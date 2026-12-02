@@ -20,7 +20,7 @@ let selectedZone = null;
 let selectedBonusZone = null;
 let lastBets = null;
 let gameInProgress = false;
-let gameSpeed = 'fast';
+let gameSpeed = 'slow';
 
 let bets = { player: 0, banker: 0, tie: 0 };
 let bonusBets = { 'panda': 0, 'dragon-p': 0, 'dragon-b': 0, 'either-pair': 0, 'perfect-pair': 0 };
@@ -45,7 +45,7 @@ function newDeck(){
 function renderCard(card, container, delayMs=0){
   const isRed=RED_SUITS.has(card.suit);
   const div=document.createElement('div'); div.className='playing-card baccarat-deal-card';
-  const dur=gameSpeed==='slow'?'0.6s':'0.25s';
+  const dur='0.85s';
   div.style.setProperty('--deal-duration',dur);
   if(delayMs) div.style.animationDelay=(delayMs/1000)+'s';
   div.innerHTML=`<div class="card-corner-top ${isRed?'card-red':'card-black'}">${card.rank}<br>${card.suit}</div><div class="card-suit-center ${isRed?'card-red':'card-black'}">${card.suit}</div><div class="card-corner-bottom ${isRed?'card-red':'card-black'}">${card.rank}<br>${card.suit}</div>`;
@@ -55,14 +55,10 @@ function renderCard(card, container, delayMs=0){
 
 function fmtMoney(n){ return window.RC_FMT(n); }
 function sleep(ms){ return new Promise(r=>setTimeout(r,ms)); }
-function t(ms){ return gameSpeed==='slow'?ms*4:ms; }
+function t(ms){ return ms * 4; }
 
 // ==================== SPEED ====================
-function setSpeed(s){
-  gameSpeed=s;
-  document.getElementById('bk-speed-slow').classList.toggle('active',s==='slow');
-  document.getElementById('bk-speed-fast').classList.toggle('active',s==='fast');
-}
+function setSpeed(){ gameSpeed = 'slow'; }
 
 // ==================== BALANCE MODAL ====================
 function openBalanceModal(){ renderBalanceModal(); document.getElementById('bk-balanceModalOverlay').classList.add('open'); }
