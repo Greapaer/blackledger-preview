@@ -8,8 +8,9 @@ const RED_SUITS = new Set(['♥','♦']);
 const BAL_KEY = 'casinoBalance';
 const STATS_KEY = 'bj_stats_v2';
 const TX_KEY = 'bjTxHistory';
-const MAX_HANDS = 5; // maximum live hands after splits
 const MAX_PLANNED_HANDS = 3; // initial hand-count selector
+const MAX_SPLITS_PER_GROUP = 4; // up to four split actions across each originally selected hand
+const MAX_HANDS = MAX_PLANNED_HANDS * (MAX_SPLITS_PER_GROUP + 1); // safety cap: 15 live hands
 
 // ==================== STATE ====================
 let balance = RC.getBalance();
@@ -34,6 +35,8 @@ let isAceSplit = false;
 let plannedHands = 1;        // 1..3 hands chosen before the deal
 let roundOpened = false;     // cards are already visible
 let originalPreSplitCards = []; // cards before split for Ultimate Bonus evaluation
+let splitCounts = Object.create(null);
+let roundClearTimer = null;
 
 let stats = loadStats();
 let txHistory = (() => { try { return JSON.parse(localStorage.getItem(TX_KEY) || '[]'); } catch(e) { return []; } })();
@@ -157,8 +160,40 @@ function updateHandControls() {
   });
 }
 
+function clearFinishedRound(resetPlan) {
+  if (gameInProgress) return;
+  if (resetPlan) plannedHands = 1;
+  dealerHand = [];
+  playerHands = [];
+  currentHandIndex = 0;
+  isSplit = plannedHands > 1;
+  isAceSplit = false;
+  roundBet = 0;
+  roundUltimateBet = 0;
+  roundOpened = false;
+  originalPreSplitCards = [];
+  splitCounts = Object.create(null);
+  const dc = document.getElementById('bj-dealer-cards');
+  const ds = document.getElementById('bj-dealer-score');
+  if (dc) dc.innerHTML = '';
+  if (ds) ds.textContent = '';
+  renderIdleHands();
+  setResult('');
+  setActions('<button class="btn-primary" id="bj-deal-btn" onclick="RCG[\'blackjack\'].startGame()">Раздать карты</button>');
+  syncPending();
+  updateUI();
+}
+
+function flushRoundClearTimer() {
+  if (!roundClearTimer) return;
+  clearTimeout(roundClearTimer);
+  roundClearTimer = null;
+  if (!gameInProgress) clearFinishedRound(false);
+}
+
 function addHand() {
   if (gameInProgress) return;
+  flushRoundClearTimer();
   if (plannedHands >= MAX_PLANNED_HANDS) { showToast('До начала игры можно выбрать максимум ' + MAX_PLANNED_HANDS + ' руки'); return; }
   plannedHands += 1;
   renderIdleHands();
@@ -166,13 +201,17 @@ function addHand() {
 }
 
 function resetHands() {
-  if (gameInProgress || plannedHands === 1) return;
+  if (gameInProgress) return;
+  flushRoundClearTimer();
+  if (plannedHands === 1) return;
   plannedHands = 1;
   renderIdleHands();
 }
 
 function removeHand(index) {
-  if (gameInProgress || plannedHands <= 1 || index < 0 || index >= plannedHands) return;
+  if (gameInProgress) return;
+  flushRoundClearTimer();
+  if (plannedHands <= 1 || index < 0 || index >= plannedHands) return;
   plannedHands = Math.max(1, plannedHands - 1);
   renderIdleHands();
   sfx('chip');
@@ -184,7 +223,7 @@ function renderIdleHands() {
   currentHandIndex = 0;
   playerHands = [];
   for (let i = 0; i < plannedHands; i++) {
-    playerHands.push({ cards: [], bet: 0, doubled: false, done: false, natural: false });
+    playerHands.push({ cards: [], bet: 0, doubled: false, done: false, natural: false, splitGroupId: i, splitDepth: 0 });
   }
   const container = document.getElementById('bj-player-hands-container');
   if (!container) return;
@@ -200,7 +239,7 @@ function renderIdleHands() {
 
 // ==================== CARD RENDERING ====================
 function makeCardEl(card, hidden = false) {
-  const dur = gameSpeed === 'slow' ? '0.6s' : '0.25s';
+  const dur = gameSpeed === 'slow' ? '0.72s' : '0.48s';
   const div = document.createElement('div');
   div.className = 'playing-card';
   div.style.setProperty('--deal-duration', dur);
@@ -220,9 +259,19 @@ function makeCardEl(card, hidden = false) {
 
 async function renderCardAnimated(card, container, hidden = false, delay = 0) {
   if (delay) await sleep(delay);
+  if (!container) return null;
   sfx('card');
   const el = makeCardEl(card, hidden);
+  el.classList.add('bj-deal-fly');
   container.appendChild(el);
+  const duration = gameSpeed === 'slow' ? 720 : 480;
+  setTimeout(function () {
+    if (!el.isConnected) return;
+    el.classList.remove('bj-deal-fly');
+    el.classList.add('bj-dealt');
+    el.style.animation = 'none';
+    el.style.transform = 'none';
+  }, duration + 40);
   return el;
 }
 
@@ -252,9 +301,9 @@ function revealHiddenCard(container, card) {
       hiddenEl.classList.add('face-revealed');
     }, 562);
     setTimeout(() => {
-      hiddenEl.classList.remove('flipping', 'face-revealed');
-      // Keep the deal animation disabled permanently on the revealed card.
-      // Clearing this inline value would replay the original fly-in animation.
+      hiddenEl.classList.remove('flipping', 'face-revealed', 'bj-deal-fly');
+      hiddenEl.classList.add('bj-revealed-card', 'bj-dealt');
+      // Keep the revealed card pinned in its original slot; never replay deal motion.
       hiddenEl.style.animation = 'none';
       hiddenEl.style.transform = 'none';
       resolve();
@@ -347,11 +396,12 @@ function handCardsContainer(i) {
 async function startGame() { if (!RC.inPlay()) { return; }
   const bet = Math.max(0, parseInt(document.getElementById('bj-betInput').value) || 0);
   const ubet = Math.max(0, parseInt(document.getElementById('bj-ultimateInput').value) || 0);
-  const handCount = Math.max(1, Math.min(MAX_HANDS, plannedHands));
+  const handCount = Math.max(1, Math.min(MAX_PLANNED_HANDS, plannedHands));
 
   if (bet < 10) { showToast('Минимальная ставка: 10' + (window.RC_CUR || '')); return; }
   if (bet * handCount + ubet > balance) { showToast('Недостаточно средств'); return; }
   if (gameInProgress) return;
+  if (roundClearTimer) { clearTimeout(roundClearTimer); roundClearTimer = null; }
 
   if (deck.length < NUM_DECKS * 52 * 0.25) {
     deck = newDeck();
@@ -376,8 +426,10 @@ async function startGame() { if (!RC.inPlay()) { return; }
   // Reset board
   dealerHand = [];
   playerHands = [];
+  splitCounts = Object.create(null);
   for (let i = 0; i < handCount; i++) {
-    playerHands.push({ cards: [], bet, doubled: false, done: false, natural: false });
+    splitCounts[i] = 0;
+    playerHands.push({ cards: [], bet, doubled: false, done: false, natural: false, splitGroupId: i, splitDepth: 0 });
   }
   currentHandIndex = 0;
   syncPending();
@@ -515,6 +567,8 @@ function canSplit() {
   if (playerHands.length >= MAX_HANDS) return false;
   const h = playerHands[currentHandIndex];
   if (!h || h.done || h.aceSplit) return false;
+  const groupId = Number.isInteger(h.splitGroupId) ? h.splitGroupId : currentHandIndex;
+  if ((splitCounts[groupId] || 0) >= MAX_SPLITS_PER_GROUP) return false;
   return h.cards.length === 2 &&
     h.cards[0].rank === h.cards[1].rank &&
     balance >= h.bet;
@@ -538,7 +592,7 @@ function showPlayerActions() {
   ].filter(Boolean).join('');
   setActions(actions);
   // the "Dealing..." caption used to stay on screen during the player's turn
-  setResult('<span class="result-text" style="font-style:italic;">Ваш ход</span>');
+  setResult('<span class="result-text bj-turn-label">ВАШ ХОД</span>');
 }
 
 async function hit() { if (!RC.inPlay()) { return; }
@@ -640,6 +694,13 @@ async function doSplit() { if (!RC.inPlay()) { return; }
   const hand = playerHands[currentHandIndex];
   const splitCard = hand.cards[1];
   const splitAces = hand.cards[0].rank === 'A';
+  const splitGroupId = Number.isInteger(hand.splitGroupId) ? hand.splitGroupId : currentHandIndex;
+  const groupSplitCount = splitCounts[splitGroupId] || 0;
+  if (groupSplitCount >= MAX_SPLITS_PER_GROUP) {
+    showToast('Для этой исходной руки использованы все 4 сплита');
+    showPlayerActions();
+    return;
+  }
 
   if (!originalPreSplitCards.length || !isSplit) {
     // This is the single original two-card hand used for the round's
@@ -647,6 +708,9 @@ async function doSplit() { if (!RC.inPlay()) { return; }
     originalPreSplitCards = [...hand.cards];
   }
   isSplit = true;
+  splitCounts[splitGroupId] = groupSplitCount + 1;
+  hand.splitGroupId = splitGroupId;
+  hand.splitDepth = (hand.splitDepth || 0) + 1;
   hand.aceSplit = splitAces;
 
   // A split creates exactly one additional main-hand wager. The round's
@@ -658,7 +722,7 @@ async function doSplit() { if (!RC.inPlay()) { return; }
   updateUI();
 
   hand.cards = [hand.cards[0]];
-  const newHand = { cards: [splitCard], bet: hand.bet, doubled: false, done: false, natural: false, aceSplit: splitAces };
+  const newHand = { cards: [splitCard], bet: hand.bet, doubled: false, done: false, natural: false, aceSplit: splitAces, splitGroupId: splitGroupId, splitDepth: hand.splitDepth };
   playerHands.splice(currentHandIndex + 1, 0, newHand);
   syncPending();
   rebuildSplitUI();
@@ -907,6 +971,12 @@ function endRound() {
   syncPending();
   updateHandControls();
   setActions(`<button class="btn-primary" onclick="RCG['blackjack'].startGame()">Играть снова</button>`);
+  if (roundClearTimer) clearTimeout(roundClearTimer);
+  // Keep the result visible briefly, then clear the finished deal automatically.
+  roundClearTimer = setTimeout(function () {
+    roundClearTimer = null;
+    if (!gameInProgress) clearFinishedRound(false);
+  }, 2000);
 }
 
 // ==================== ULTIMATE BONUS ====================
@@ -1206,16 +1276,8 @@ window.RCG['blackjack'].__bal_set = function (v) { balance = v; };
 window.RCG['blackjack'].destroy = function () {
   try { if (typeof stopMusic === 'function') stopMusic(); } catch (e) {}
   try { if (musicEnabled) { musicEnabled = false; RC.paintAudioBtn(document.getElementById('bj-music-btn'), false, 'music'); } } catch (e) {}
-  // Preserve a round in progress, but clear a finished table before returning.
-  if (!gameInProgress && (dealerHand.length || playerHands.some(h => h.cards.length))) {
-    dealerHand = []; playerHands = []; plannedHands = 1; currentHandIndex = 0;
-    isSplit = false; isAceSplit = false; roundBet = 0; roundUltimateBet = 0;
-    roundOpened = false; originalPreSplitCards = [];
-    const dc = document.getElementById('bj-dealer-cards'); if (dc) dc.innerHTML = '';
-    const ds = document.getElementById('bj-dealer-score'); if (ds) ds.textContent = '';
-    setActions("<button class=\"btn-primary\" id=\"bj-deal-btn\" onclick=\"RCG['blackjack'].startGame()\">Раздать карты</button>");
-    setResult('<span class="result-text" style="opacity:.45;font-style:italic;">Сделайте ставку и нажмите «Раздать карты»</span>');
-    renderIdleHands(); syncPending();
-  }
+  if (roundClearTimer) { clearTimeout(roundClearTimer); roundClearTimer = null; }
+  // An unfinished round remains recoverable; a completed one never leaks old cards.
+  if (!gameInProgress && (dealerHand.length || playerHands.some(h => h.cards.length))) clearFinishedRound(true);
 };
 })();
