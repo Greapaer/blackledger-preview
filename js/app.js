@@ -163,7 +163,7 @@ var ADS_ENABLED = !/[?&]noads=1/.test(location.search);
     if (loaded[key]) return loaded[key];
     loaded[key] = new Promise(function (resolve, reject) {
       var s = document.createElement('script');
-      s.src = GAME_JS[key] + '?v=12';
+      s.src = GAME_JS[key] + '?v=13';
       s.onload = function () {
         if (!window.RCG || !window.RCG[key]) {
           reject(new Error('module did not register: ' + key));
@@ -265,7 +265,7 @@ var ADS_ENABLED = !/[?&]noads=1/.test(location.search);
     if (!themeLink) themeLink = $('rc-theme');
     if (!themeLink) return;
     // The profile and the bonus screens reuse the main menu look.
-    themeLink.href = 'css/' + (key === 'profile' || key === 'balance' ? 'home' : key) + '.css?v=5';
+    themeLink.href = 'css/' + (key === 'profile' || key === 'balance' ? 'home' : key) + '.css?v=6';
   }
 
   // Every theme is fetched up front, so switching screens never shows a screen
