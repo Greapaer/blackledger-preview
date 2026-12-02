@@ -570,7 +570,7 @@ function canSplit() {
   const groupId = Number.isInteger(h.splitGroupId) ? h.splitGroupId : currentHandIndex;
   if ((splitCounts[groupId] || 0) >= MAX_SPLITS_PER_GROUP) return false;
   return h.cards.length === 2 &&
-    h.cards[0].rank === h.cards[1].rank &&
+    cardVal(h.cards[0].rank) === cardVal(h.cards[1].rank) &&
     balance >= h.bet;
 }
 
