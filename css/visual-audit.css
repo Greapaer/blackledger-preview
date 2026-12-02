@@ -330,3 +330,81 @@
 @media(max-width:620px){
  #screen-baccarat .bet-area .quick-bets{grid-template-columns:repeat(3,minmax(0,1fr))!important}
 }
+
+
+/* ===== Blackjack final interaction pass ===== */
+#screen-blackjack .hand-area-player>.hand-label{display:none!important}
+#screen-blackjack .hand-area-player{margin-top:0!important}
+#screen-blackjack .felt-table{display:flex!important;flex-direction:column!important;gap:8px!important}
+#screen-blackjack #bj-result-msg{
+ display:flex!important;align-items:center!important;justify-content:center!important;
+ min-height:24px!important;height:auto!important;margin:20px auto 0!important;padding:4px 12px!important;
+ border:0!important;background:transparent!important;box-shadow:none!important;
+ position:relative!important;z-index:3!important;transform:translateY(8px)!important;
+}
+#screen-blackjack #bj-result-msg .bj-turn-label{
+ display:inline-block!important;font-family:'Cinzel',serif!important;
+ font-size:clamp(.72rem,1.35vw,1rem)!important;font-weight:700!important;
+ letter-spacing:.18em!important;line-height:1.3!important;color:#e8d9ae!important;
+ opacity:.84!important;text-shadow:0 2px 9px rgba(0,0,0,.4)!important;
+}
+#screen-blackjack .split-container{
+ display:grid!important;grid-template-columns:repeat(auto-fit,minmax(min(100%,155px),1fr))!important;
+ gap:clamp(7px,1vw,12px)!important;width:100%!important;max-width:100%!important;
+ min-width:0!important;align-items:stretch!important;overflow:visible!important;
+}
+#screen-blackjack .split-hand{
+ min-width:0!important;width:100%!important;max-width:none!important;
+ overflow:visible!important;padding:38px 7px 10px!important;
+}
+#screen-blackjack .split-hand .cards-row{
+ min-width:0!important;max-width:100%!important;min-height:clamp(76px,10vw,112px)!important;
+ display:flex!important;flex-wrap:wrap!important;align-items:center!important;justify-content:center!important;
+ gap:clamp(3px,.55vw,7px)!important;overflow:visible!important;
+}
+#screen-blackjack .split-hand .playing-card{
+ width:clamp(29px,4.2vw,58px)!important;height:auto!important;aspect-ratio:.69!important;
+ min-width:0!important;flex:0 1 auto!important;
+}
+#screen-blackjack .split-hand-remove{top:6px!important;right:6px!important;z-index:9!important}
+#screen-blackjack #bj-player-hands-container{width:100%!important;max-width:100%!important;min-width:0!important;overflow:visible!important}
+
+/* Deal every BJ card from outside the upper-right of the viewport into its final slot. */
+#screen-blackjack .playing-card.bj-deal-fly{
+ animation:bjCardFlyFromTopRight .48s cubic-bezier(.16,.76,.22,1) both!important;
+ transform-origin:center center!important;will-change:transform,opacity;
+}
+#screen-blackjack .playing-card.bj-deal-fly[style*="--deal-duration: 0.72s"]{animation-duration:.72s!important}
+@keyframes bjCardFlyFromTopRight{
+ 0%{opacity:0;transform:translate3d(58vw,-58vh,0) rotate(17deg) scale(.78)}
+ 68%{opacity:1;transform:translate3d(-5px,5px,0) rotate(-1.5deg) scale(1.025)}
+ 100%{opacity:1;transform:translate3d(0,0,0) rotate(0) scale(1)}
+}
+#screen-blackjack .playing-card.bj-dealt{animation:none!important;transform:none!important;will-change:auto!important}
+#screen-blackjack .playing-card.flipping{
+ animation:bjDealerFlipNoBounce 1.125s cubic-bezier(.35,.05,.22,1) both!important;
+ transform-origin:center center!important;transform-style:preserve-3d!important;backface-visibility:visible!important;
+}
+@keyframes bjDealerFlipNoBounce{
+ 0%{transform:perspective(900px) rotateY(0deg)}
+ 49%{transform:perspective(900px) rotateY(88deg)}
+ 50%{transform:perspective(900px) rotateY(90deg)}
+ 100%{transform:perspective(900px) rotateY(0deg)}
+}
+#screen-blackjack .playing-card.bj-revealed-card,
+#screen-blackjack .playing-card.bj-revealed-card:hover{animation:none!important;transform:none!important;transition:none!important}
+#screen-blackjack .felt-table>.hand-area:first-child .playing-card{pointer-events:none}
+@media(max-width:900px){
+ #screen-blackjack .split-container{grid-template-columns:repeat(auto-fit,minmax(min(100%,145px),1fr))!important}
+}
+@media(max-width:620px){
+ #screen-blackjack .split-container{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:6px!important}
+ #screen-blackjack .split-hand{padding:36px 4px 8px!important}
+ #screen-blackjack .split-hand .cards-row{gap:2px!important;min-height:76px!important}
+ #screen-blackjack .split-hand .playing-card{width:clamp(24px,7.5vw,36px)!important}
+ #screen-blackjack #bj-result-msg{margin-top:14px!important;transform:translateY(5px)!important}
+}
+@media(max-width:360px){
+ #screen-blackjack .split-container{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ #screen-blackjack .split-hand .playing-card{width:clamp(22px,7vw,29px)!important}
+}
