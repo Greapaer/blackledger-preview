@@ -573,3 +573,25 @@
   #screen-blackjack .split-container { grid-template-columns: minmax(0,1fr) !important; }
   #screen-blackjack #bj-action-row > button { font-size: .64rem !important; }
 }
+
+/* Give Crazy Time a true viewport-sized frame; the active tab owns scrolling. */
+#screen-crazytime:not([hidden]) {
+  display: flex !important;
+  flex-direction: column !important;
+  width: 100% !important;
+  height: 100vh !important;
+  height: 100dvh !important;
+  min-height: 0 !important;
+  overflow: hidden !important;
+}
+#screen-crazytime #ct-tab-game.section.active,
+#screen-crazytime #ct-tab-rules.section.active,
+#screen-crazytime #ct-tab-stats.section.active {
+  flex: 1 1 0 !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
