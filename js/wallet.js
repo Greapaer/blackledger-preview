@@ -33,7 +33,7 @@
     { key: 'videopoker', name: 'Video Poker', icon: '🂡', stats: 'vpStats', tx: 'vpTxHistory', txPrefix: 'Видеопокер' },
     { key: 'roulette', name: 'Roulette', icon: '🎡', stats: 'rouletteStats', tx: 'rouletteTxHistory', txPrefix: 'Рулетка' },
     { key: 'baccarat', name: 'Baccarat', icon: '🎴', stats: 'baccarat_stats_v1', tx: 'baccaratTxHistory', txPrefix: 'Баккара' },
-    { key: 'crazytime', name: 'Crazy Time', icon: '🎡', stats: 'crazytimeStats', tx: 'crazytimeTxHistory', txPrefix: 'Crazy Time' }
+    { key: 'crazytime', name: 'Crazy Time', icon: '🎡', stats: 'crazytimeStats', tx: 'crazytimeTxHistory', txPrefix: 'Crazy Time', hideStats: true }
   ];
 
   var ysdk = null;
@@ -105,7 +105,9 @@
   }
 
   function allStats() {
-    return GAMES.map(gameStats);
+    // Games marked `hideStats` (e.g. Crazy Time) are excluded from profile
+    // statistics AND totals, but keep their own stats + transaction history.
+    return GAMES.filter(function (g) { return !g.hideStats; }).map(gameStats);
   }
 
   function totals(list) {
