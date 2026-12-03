@@ -19,6 +19,8 @@
 "💡 Смотреть рекламу и получить игровую валюту": "💡 Watch an ad and get game currency",
 "Позже": "Later",
 "Баланс": "Balance",
+"ВЫ ВЫИГРАЛИ": "YOU WIN",
+"ПРОДОЛЖИТЬ": "CONTINUE",
 "Добро пожаловать в мир азарта": "Welcome to the world of chance",
 "Выберите игру": "Choose a game",
 "Классика казино. Обыграй дилера, не превысив 21. Есть Ultimate Bonus!": "Casino classic. Beat the dealer without going over 21. Ultimate Bonus included!",

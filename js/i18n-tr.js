@@ -9,6 +9,8 @@
 "💡 Смотреть рекламу и получить игровую валюту": "💡 Reklam izle ve oyun parası kazan",
 "Позже": "Sonra",
 "Баланс": "Bakiye",
+"ВЫ ВЫИГРАЛИ": "KAZANDINIZ",
+"ПРОДОЛЖИТЬ": "DEVAM ET",
 "Добро пожаловать в мир азарта": "Heyecan dünyasına hoş geldiniz",
 "Выберите игру": "Bir oyun seçin",
 "Классика казино. Обыграй дилера, не превысив 21. Есть Ultimate Bonus!": "Kumarhane klasiği. 21'i geçmeden krupiyeyi yen. Ultimate Bonus var!",

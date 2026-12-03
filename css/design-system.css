@@ -1591,11 +1591,12 @@ body::before { opacity: .24 !important; }
 }
 #rc-win-overlay .rc-win-card,
 .rc-win-card {
-  border: 1px solid var(--ds-line-strong) !important;
-  border-radius: var(--ds-r-lg) !important;
+  border: 1px solid rgba(255, 214, 120, .78) !important;
+  border-radius: 28px !important;
   background:
-    radial-gradient(90% 120% at 50% 0%, rgba(214, 179, 101, .18), transparent 58%),
-    linear-gradient(160deg, #111c16, #070b09) !important;
+    radial-gradient(120% 90% at 50% -12%, rgba(255, 214, 110, .30), transparent 62%),
+    radial-gradient(80% 70% at 50% 118%, rgba(255, 176, 54, .14), transparent 70%),
+    linear-gradient(165deg, #151b2c 0%, #0a0f1c 56%, #060a13 100%) !important;
 }
 #rc-win-overlay :is(.rc-win-title, .rc-win-amount) { font-family: var(--ds-display) !important; }
 

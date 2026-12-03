@@ -24,17 +24,16 @@
     detailEl.textContent = detail ? String(detail) : '';
     amountEl.textContent = '+0';
     overlay.hidden = false;
-    requestAnimationFrame(function () {
-      overlay.classList.remove('show');
-      void overlay.offsetWidth;
-      overlay.classList.add('show');
-    });
+    overlay.classList.remove('show');
+    void overlay.offsetWidth;
+    overlay.classList.add('show');
     var start = performance.now();
     var duration = 850;
+    var locale = (window.RC_LOCALE && window.RC_LOCALE()) || 'de-DE';
     numberTimer = window.setInterval(function () {
       var t = Math.min(1, (performance.now() - start) / duration);
       var eased = 1 - Math.pow(1 - t, 3);
-      amountEl.textContent = '+' + Math.round(value * eased).toLocaleString('de-DE');
+      amountEl.textContent = '+' + Math.round(value * eased).toLocaleString(locale);
       if (t >= 1) clearInterval(numberTimer);
     }, 24);
     timer = window.setTimeout(close, 3600);
