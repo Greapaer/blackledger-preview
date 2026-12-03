@@ -232,9 +232,9 @@
     var rank = card.slice(0, -1);
     var suit = card.slice(-1);
     var color = RED.has(suit) ? 'card-red' : 'card-black';
-    return '<div class="card-corner-top ' + color + '">' + rank + '<br>' + suit + '</div>' +
+    return '<div class="card-corner-top ' + color + '"><span class="rank">' + rank + '</span><span class="suit">' + suit + '</span></div>' +
       '<div class="card-suit-center ' + color + '">' + suit + '</div>' +
-      '<div class="card-corner-bottom ' + color + '">' + rank + '<br>' + suit + '</div>';
+      '<div class="card-corner-bottom ' + color + '"><span class="rank">' + rank + '</span><span class="suit">' + suit + '</span></div>';
   }
 
   function makeCard(card, handIdx, cardIdx, interactive) {
