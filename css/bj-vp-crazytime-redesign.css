@@ -5,7 +5,7 @@
    BLACKJACK — 2–3 hands use the full felt width on tablets/phones.
    A single column stops the hand panels from squeezing the cards.
    ========================================================= */
-@media (max-width: 980px) {
+@media (max-width: 1040px) {
   #rc-stage #screen-blackjack #bj-tab-game #bj-player-hands-container > .split-container {
     display: grid !important;
     grid-template-columns: minmax(0,1fr) !important;
@@ -413,7 +413,7 @@
 }
 #rc-stage #screen-crazytime #ct-tab-game .ct-layout {
   display: grid !important;
-  grid-template-columns: minmax(0,1.08fr) minmax(390px,.92fr) !important;
+  grid-template-columns: minmax(0,1.08fr) minmax(450px,.92fr) !important;
   grid-template-rows: auto !important;
   align-items: start !important;
   gap: 19px !important;
