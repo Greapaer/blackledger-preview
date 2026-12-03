@@ -1308,3 +1308,258 @@
     font-size: clamp(8px,2vw,9px) !important;
   }
 }
+
+
+/* =========================================================
+   FINAL PHONE RECOVERY — override every older per-game theme.
+   The game theme is linked near the top of <head>; this file is
+   deliberately last so old 16–30px card rules cannot win.
+   ========================================================= */
+
+/* Blackjack: give split hands the entire width and real card size.
+   Cards may wrap for long hands, but must never be compressed. */
+@media (max-width: 1040px) {
+  #rc-stage #screen-blackjack #bj-tab-game #bj-player-hands-container > .split-container {
+    display: grid !important;
+    grid-template-columns: minmax(0,1fr) !important;
+    grid-auto-flow: row !important;
+    align-items: stretch !important;
+    gap: 12px !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    overflow: visible !important;
+  }
+  #rc-stage #screen-blackjack #bj-tab-game #bj-player-hands-container .split-hand {
+    display: flex !important;
+    flex-direction: column !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    min-height: 184px !important;
+    padding: 32px 10px 12px !important;
+    overflow: visible !important;
+    box-sizing: border-box !important;
+  }
+  #rc-stage #screen-blackjack #bj-tab-game #bj-player-hands-container .split-hand .cards-row {
+    display: flex !important;
+    flex-flow: row wrap !important;
+    align-items: center !important;
+    justify-content: center !important;
+    align-content: center !important;
+    gap: 7px !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    min-height: 126px !important;
+    height: auto !important;
+    padding: 8px 3px !important;
+    overflow: visible !important;
+    box-sizing: border-box !important;
+  }
+  #rc-stage #screen-blackjack #bj-tab-game #bj-player-hands-container .split-hand .cards-row > .playing-card {
+    display: block !important;
+    flex: 0 0 clamp(68px,17vw,82px) !important;
+    width: clamp(68px,17vw,82px) !important;
+    max-width: none !important;
+    min-width: 0 !important;
+    height: auto !important;
+    aspect-ratio: .70 !important;
+    margin: 0 !important;
+    box-sizing: border-box !important;
+  }
+  #rc-stage #screen-blackjack #bj-tab-game #bj-player-hands-container .split-hand .playing-card .card-corner-top,
+  #rc-stage #screen-blackjack #bj-tab-game #bj-player-hands-container .split-hand .playing-card .card-corner-bottom {
+    font-size: clamp(17px,4vw,22px) !important;
+    line-height: .96 !important;
+    font-weight: 950 !important;
+  }
+  #rc-stage #screen-blackjack #bj-tab-game #bj-player-hands-container .split-hand .playing-card .card-suit-center {
+    font-size: clamp(36px,8vw,48px) !important;
+    line-height: 1 !important;
+    opacity: 1 !important;
+  }
+}
+@media (max-width: 420px) {
+  #rc-stage #screen-blackjack #bj-tab-game #bj-player-hands-container .split-hand {
+    padding-inline: 7px !important;
+  }
+  #rc-stage #screen-blackjack #bj-tab-game #bj-player-hands-container .split-hand .cards-row > .playing-card {
+    flex-basis: 68px !important;
+    width: 68px !important;
+  }
+}
+
+/* Video Poker: for every multi-hand game on a phone, use one full-width
+   row per mini hand. Five cards then get 46–64px each instead of 16–30px. */
+@media (max-width: 760px) {
+  #rc-stage #screen-videopoker #vp-tab-game #vp-handsGrid {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 9px !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    overflow: visible !important;
+  }
+  #rc-stage #screen-videopoker #vp-tab-game #vp-handsGrid > .vp-attached {
+    display: grid !important;
+    grid-template-columns: minmax(0,1fr) !important;
+    grid-auto-flow: row !important;
+    align-items: stretch !important;
+    gap: 9px !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    overflow: visible !important;
+  }
+  #rc-stage #screen-videopoker #vp-tab-game #vp-handsGrid .vp-hand.attached-hand {
+    display: flex !important;
+    flex-direction: column !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    min-height: 112px !important;
+    padding: 9px 10px 7px !important;
+    overflow: visible !important;
+    box-sizing: border-box !important;
+  }
+  #rc-stage #screen-videopoker #vp-tab-game #vp-handsGrid .vp-hand.attached-hand .vp-hand-cards {
+    display: flex !important;
+    flex-flow: row nowrap !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: clamp(4px,1.2vw,7px) !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    padding: 5px 0 !important;
+    overflow: visible !important;
+  }
+  #rc-stage #screen-videopoker #vp-tab-game #vp-handsGrid .vp-hand.attached-hand .vp-hand-cards > .playing-card {
+    display: block !important;
+    flex: 0 0 clamp(46px,14vw,64px) !important;
+    width: clamp(46px,14vw,64px) !important;
+    max-width: none !important;
+    min-width: 0 !important;
+    height: auto !important;
+    aspect-ratio: .70 !important;
+    margin: 0 !important;
+    box-sizing: border-box !important;
+  }
+  #rc-stage #screen-videopoker #vp-tab-game #vp-handsGrid .vp-hand.attached-hand .vp-flip .card-front .card-corner-top,
+  #rc-stage #screen-videopoker #vp-tab-game #vp-handsGrid .vp-hand.attached-hand .vp-flip .card-front .card-corner-bottom {
+    font-size: clamp(12px,3vw,16px) !important;
+    line-height: .96 !important;
+  }
+  #rc-stage #screen-videopoker #vp-tab-game #vp-handsGrid .vp-hand.attached-hand .vp-flip .card-front .card-suit-center {
+    font-size: clamp(22px,6vw,31px) !important;
+    line-height: 1 !important;
+  }
+}
+@media (max-width: 350px) {
+  #rc-stage #screen-videopoker #vp-tab-game #vp-handsGrid .vp-hand.attached-hand .vp-hand-cards > .playing-card {
+    flex-basis: 44px !important;
+    width: 44px !important;
+  }
+  #rc-stage #screen-videopoker #vp-tab-game #vp-handsGrid .vp-hand.attached-hand .vp-hand-cards {
+    gap: 3px !important;
+  }
+}
+
+/* Crazy Time: let the document own vertical scrolling. The old cascade
+   contained several fixed 100dvh shells and nested overflow containers.
+   This resets the root, body, stage and active tab to ordinary page flow. */
+html.rc-crazytime-active {
+  height: auto !important;
+  min-height: 100% !important;
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+  overscroll-behavior-y: auto !important;
+  scroll-behavior: auto !important;
+}
+html.rc-crazytime-active body {
+  position: static !important;
+  height: auto !important;
+  min-height: 100vh !important;
+  min-height: 100svh !important;
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+  overscroll-behavior-y: auto !important;
+  scroll-behavior: auto !important;
+  touch-action: pan-y !important;
+}
+html.rc-crazytime-active #rc-stage {
+  display: block !important;
+  position: relative !important;
+  height: auto !important;
+  min-height: 100svh !important;
+  max-height: none !important;
+  overflow: visible !important;
+  transform: none !important;
+}
+html.rc-crazytime-active #screen-crazytime:not([hidden]) {
+  display: block !important;
+  position: relative !important;
+  inset: auto !important;
+  width: 100% !important;
+  height: auto !important;
+  min-height: 100svh !important;
+  max-height: none !important;
+  margin: 0 !important;
+  overflow: visible !important;
+  overflow-x: clip !important;
+  overflow-y: visible !important;
+  overscroll-behavior: auto !important;
+  touch-action: pan-y !important;
+  transform: none !important;
+  animation: none !important;
+}
+html.rc-crazytime-active #screen-crazytime #ct-tab-game.section.active,
+html.rc-crazytime-active #screen-crazytime #ct-tab-rules.section.active,
+html.rc-crazytime-active #screen-crazytime #ct-tab-stats.section.active {
+  display: block !important;
+  position: relative !important;
+  flex: none !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  margin: 0 auto !important;
+  overflow: visible !important;
+  overflow-x: clip !important;
+  overflow-y: visible !important;
+  overscroll-behavior: auto !important;
+  touch-action: pan-y !important;
+  transform: none !important;
+  animation: none !important;
+}
+html.rc-crazytime-active #screen-crazytime #ct-tab-game .ct-layout {
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  overflow: visible !important;
+}
+html.rc-crazytime-active #screen-crazytime .ct-wheel-panel,
+html.rc-crazytime-active #screen-crazytime .ct-bet-panel {
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  overflow: visible !important;
+  contain: none !important;
+}
+html.rc-crazytime-active #screen-crazytime .ct-bet-panel {
+  overscroll-behavior: auto !important;
+}
+html.rc-crazytime-active #screen-crazytime .ct-bottom-wallet {
+  position: static !important;
+  inset: auto !important;
+  transform: none !important;
+  animation: none !important;
+}
+@media (max-width: 1040px) {
+  html.rc-crazytime-active #screen-crazytime #ct-tab-game .ct-layout {
+    grid-template-columns: minmax(0,1fr) !important;
+    grid-template-rows: auto !important;
+    gap: 13px !important;
+  }
+}
