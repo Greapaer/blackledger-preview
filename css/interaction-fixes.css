@@ -57,15 +57,10 @@
   text-wrap: balance;
 }
 
-/* Balance remains reachable at bottom-left on every game screen. */
-:is(#screen-blackjack,#screen-poker,#screen-roulette,#screen-baccarat,#screen-videopoker) > .top-bar .top-bar-balance {
-  position: fixed !important;
-  top: auto !important;
-  right: auto !important;
-  left: max(10px, env(safe-area-inset-left, 0px)) !important;
-  bottom: max(10px, env(safe-area-inset-bottom, 0px)) !important;
-  z-index: 9990 !important;
-}
+/* BUGFIX #1: the old fixed bottom-left `.top-bar-balance` rule was removed.
+   It duplicated and conflicted with css/requested-ui-fix.css (loaded last),
+   which now renders the balance dock in normal flow (`position: static`).
+   Crazy Time keeps its own separate wallet. */
 #screen-crazytime .ct-bottom-wallet {
   position: fixed !important;
   left: max(10px, env(safe-area-inset-left, 0px)) !important;

@@ -1,0 +1,156 @@
+/* =====================================================================
+   Black Ledger — Poker fixes, loaded LAST.
+   Consolidated overrides for the long-standing poker bugs (see report).
+   Everything here intentionally wins over the earlier !important layers.
+   ===================================================================== */
+
+/* ---------- BUG #1: balance plaque must not overlay anything ---------- */
+:is(#screen-blackjack,#screen-poker,#screen-roulette,#screen-baccarat,#screen-videopoker) > .top-bar-balance {
+  position: static !important;
+  inset: auto !important;
+  z-index: auto !important;
+  display: flex !important;
+  width: fit-content !important;
+  max-width: 100% !important;
+  margin: 12px auto !important;
+  box-sizing: border-box !important;
+}
+/* and it is never a fixed overlay on poker either */
+#screen-poker > .top-bar-balance {
+  position: static !important;
+  inset: auto !important;
+  z-index: auto !important;
+}
+
+/* ---------- BUG #2: stable table height ----------
+   Reserve vertical space for card rows + combination labels so the felt
+   (and therefore the action block below it) never jumps between
+   rest / dealt / flop / showdown. Also reserves space on phones. */
+#screen-poker #pk-tab-game {
+  --pk-card-w: clamp(32px, 11vw, 44px);
+  --pk-card-h: calc(var(--pk-card-w) * 1.45);
+  --pk-combo-h: 1.5em;
+}
+#screen-poker #pk-tab-game .felt-table .cards-row {
+  min-height: var(--pk-card-h) !important;
+  align-items: center !important;
+  /* reserved even when the row is currently empty */
+  box-sizing: border-box !important;
+}
+#screen-poker #pk-tab-game .felt-table .cards-row:empty { min-height: var(--pk-card-h) !important; }
+#screen-poker #pk-tab-game .combo-display {
+  min-height: var(--pk-combo-h) !important;
+  margin-top: 4px !important;
+  line-height: 1.25 !important;
+  /* reserve one line even while the combination label is empty */
+  visibility: visible !important;
+}
+#screen-poker #pk-tab-game .combo-display:empty { min-height: var(--pk-combo-h) !important; }
+
+/* combination label must not bleed onto the felt bottom edge (phones) */
+#screen-poker #pk-tab-game .combo-display {
+  max-width: 100% !important;
+  overflow-wrap: anywhere !important;
+  padding-bottom: 2px !important;
+  box-sizing: border-box !important;
+}
+
+/* ---------- BUG #3: translatable labels (no layout impact) ---------- */
+/* (translations are provided in js/i18n.js + js/i18n-tr.js) */
+
+/* ---------- BUG #4: "Новая игра" centered, full width ---------- */
+#screen-poker #pk-tab-game #pk-actionBtns { align-items: stretch !important; }
+#screen-poker #pk-tab-game #pk-actionBtns > button:only-child,
+#screen-poker #pk-tab-game #pk-actionBtns > .action-hint + button:last-child:nth-child(2) {
+  grid-column: 1 / -1 !important;
+  justify-self: stretch !important;
+  align-self: stretch !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  margin-inline: 0 !important;
+}
+/* center the label inside */
+#screen-poker #pk-tab-game #pk-actionBtns > button:only-child { text-align: center !important; }
+
+/* ---------- BUG #5: no empty result frame before a result ---------- */
+#screen-poker #pk-resultBox:empty { display: none !important; }
+#screen-poker #pk-resultBox:not(:empty) { min-height: 46px !important; }
+
+/* ---------- BUG #6: mobile tabs aligned with 10px content, not clipped ---------- */
+@media (max-width: 760px) {
+  #screen-poker > nav {
+    box-sizing: border-box !important;
+    width: calc(100% - 20px) !important;
+    max-width: calc(100% - 20px) !important;
+    margin-inline: 10px !important;
+    padding: 6px !important;
+    overflow: visible !important;
+    overflow-x: visible !important;
+    flex-wrap: nowrap !important;
+  }
+  #screen-poker > nav .tab-btn {
+    flex: 1 1 0 !important;
+    min-width: 0 !important;
+    width: auto !important;
+    max-width: none !important;
+    box-sizing: border-box !important;
+  }
+  /* reserve a bit less vertical space for the preflop hint on small phones */
+  #screen-poker #pk-tab-game .action-hint { padding: 6px 8px !important; }
+}
+
+/* ---------- BUG #7: inactive "Раздать" + bet fields are clearly disabled ---------- */
+#screen-poker #pk-startBtn:disabled,
+#screen-poker #pk-bbBet:disabled,
+#screen-poker #pk-tripsBet:disabled,
+#screen-poker #pk-ultimateBet:disabled {
+  cursor: not-allowed !important;
+  opacity: .5 !important;
+  filter: saturate(.5) !important;
+  box-shadow: none !important;
+}
+#screen-poker #pk-startBtn:disabled { transform: none !important; }
+#screen-poker #pk-bbBet:disabled,
+#screen-poker #pk-tripsBet:disabled,
+#screen-poker #pk-ultimateBet:disabled { background: rgba(0,0,0,.28) !important; }
+
+/* ---------- MINOR: readable neutral combination ---------- */
+#screen-poker .combo-display.neutral { color: #f0e3c2 !important; text-shadow: none !important; }
+#screen-poker .combo-display { color: #f0e3c2; }
+
+/* combination states (previously only in the never-loaded css/poker.css).
+   Green "you won" is reserved for the PLAYER hand; a stronger dealer is never green. */
+#screen-poker #pk-playerCombo.combo-display.better { color: #2ecc71 !important; text-shadow: 0 0 12px rgba(46,204,113,.35) !important; }
+#screen-poker .combo-display.worse  { color: #e74c3c !important; }
+#screen-poker .combo-display.tie    { color: var(--gold, #e4c879) !important; }
+/* fold: dealer being stronger is NOT a "you won" green */
+#screen-poker #pk-dealerCombo.combo-display.neutral { color: #f0e3c2 !important; text-shadow: none !important; }
+
+/* ---------- MINOR: bet-field "ghost frame" ---------- */
+#screen-poker #pk-tab-game .bet-field {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  border-radius: 0 !important;
+  min-width: 0 !important;
+}
+#screen-poker #pk-tab-game .bet-field label { width: 100% !important; box-sizing: border-box !important; }
+
+/* ---------- MINOR: dealing animation must not cover labels ---------- */
+#screen-poker .hand-label { position: relative !important; z-index: 6 !important; }
+#screen-poker .felt-table { position: relative; }
+#screen-poker .poker-card.poker-deal-fly { z-index: 1 !important; }
+#screen-poker .poker-card.poker-dealt { z-index: 2 !important; }
+
+/* ---------- MINOR: readable card corners on small phones ---------- */
+@media (max-width: 480px) {
+  #screen-poker .poker-card .card-corner-top,
+  #screen-poker .poker-card .card-corner-bottom {
+    font-size: clamp(.5rem, 2.6vw, .66rem) !important;
+    line-height: 1.02 !important;
+  }
+}
+
+/* ---------- disabled controls shared ---------- */
+#screen-poker :is(button, input):disabled { cursor: not-allowed !important; }

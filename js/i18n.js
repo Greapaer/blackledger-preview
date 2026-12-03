@@ -484,6 +484,20 @@
 "Недостаточно средств: нужно ": "Not enough funds: need ",
 "Максимальная ставка на число: ": "Maximum bet per number: ",
 "Конфигурации: 0 / 3": "Configurations: 0 / 3",
+// BUGFIX #3: poker labels that previously stayed Russian in other languages.
+"Ставки": "Bets",
+"Анте / ББ": "Ante / BB",
+"Трипс": "Trips",
+"Ультимейт": "Ultimate",
+// BUGFIX #3: pay-table titles + hand rows that were hardcoded English in the Russian UI.
+"Трипс-бонус": "Trips Bonus",
+"Ультимейт-бонус": "Ultimate Bonus",
+"AK одной масти": "AK suited",
+"AQ одной масти": "AQ suited",
+"AJ одной масти": "AJ suited",
+"AK разных мастей": "AK offsuit",
+"AQ разных мастей": "AQ offsuit",
+"AJ разных мастей": "AJ offsuit",
 };
   var EN = {};
   Object.keys(RAW).forEach(function (k) { EN[norm(k)] = RAW[k]; });

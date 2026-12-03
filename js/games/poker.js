@@ -313,6 +313,17 @@ async function appendCards(containerId, newCards) {
 // ==================== GAME FLOW ====================
 document.getElementById('pk-startBtn').onclick=startGame;
 
+// BUGFIX #7: while a hand is in progress, "Раздать" + bet fields look and act disabled.
+const BET_CONTROL_IDS=['pk-startBtn','pk-bbBet','pk-tripsBet','pk-ultimateBet'];
+function setBettingLocked(locked){
+  BET_CONTROL_IDS.forEach(function(id){
+    const el=document.getElementById(id); if(!el) return;
+    el.disabled=locked;
+    el.setAttribute('aria-disabled', locked?'true':'false');
+    el.classList.toggle('is-disabled', locked);
+  });
+}
+
 const MAX_BB = 25000, MAX_SIDE = 10000;
 function clampBet(id, val, max){
   if(val>max){
@@ -345,6 +356,7 @@ async function startGame(){ if (!RC.inPlay()) { return; }
   playerCards=draw(2); botCards=draw(2);
   flop=[]; turn=[]; river=[];
   stage='dealing';
+  setBettingLocked(true);
   document.getElementById('pk-playerCombo').textContent='';
   document.getElementById('pk-dealerCombo').textContent='';
   document.getElementById('pk-resultBox').innerHTML='';
@@ -465,7 +477,8 @@ async function foldGame(){
   savePokerStats();
 
   document.getElementById('pk-dealerCombo').textContent=dealerEval.name;
-  document.getElementById('pk-dealerCombo').className='combo-display better';
+  // BUGFIX (minor): after a fold you lose — a stronger dealer hand is NOT shown green ("you won").
+  document.getElementById('pk-dealerCombo').className='combo-display neutral';
   updateCombo(true);
   const sideText = sidePayout > 0 ? ' · Боковые ставки: +' + fmtMoney(sidePayout) : '';
   setResult('Вы сбросили карты' + sideText, sidePayout > 0 ? 'result-push' : 'result-loss');
@@ -539,6 +552,7 @@ async function finishGame(){
 
 function showNewGameBtn(){
   stage='done';
+  setBettingLocked(false);   // BUGFIX #7: re-enable betting controls for the next hand
   showActions('',[{
     label:'Новая игра',cls:'btn-primary',
     onClick:()=>{
@@ -574,7 +588,8 @@ function renderStats(){
   document.getElementById('pk-s-totalwon').innerHTML = fmtMoney(won);
   document.getElementById('pk-s-totallost').innerHTML = fmtMoney(lost);
   const pnlEl = document.getElementById('pk-s-pnl');
-  pnlEl.innerHTML = (pnl >= 0 ? '+' : '') + fmtMoney(pnl);
+  // BUGFIX (minor): a zero P&L shows "0", not "+0".
+  pnlEl.innerHTML = (pnl > 0 ? '+' : '') + fmtMoney(pnl);
   pnlEl.style.color = pnl > 0 ? '#2ecc71' : pnl < 0 ? '#e74c3c' : 'var(--gold)';
 
   const total=(pokerStats.games||0);

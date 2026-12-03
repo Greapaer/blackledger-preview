@@ -1,10 +1,13 @@
 /* Requested UI consolidation: balances, card fit, aligned controls. Loaded last. */
 
-/* A single real balance dock per game, anchored to the viewport bottom-left. */
+/* A single real balance dock per game.
+   BUGFIX #1: no longer a fixed overlay anchored to the viewport bottom-left.
+   `position: static` keeps it in normal flow so it reserves its own space and
+   can never cover controls, labels or stats at any breakpoint or scroll offset. */
 :is(#screen-blackjack,#screen-poker,#screen-roulette,#screen-baccarat,#screen-videopoker) > .top-bar-balance {
-  position: fixed !important;
-  inset: auto auto max(12px, env(safe-area-inset-bottom, 0px)) max(12px, env(safe-area-inset-left, 0px)) !important;
-  z-index: 99999 !important;
+  position: static !important;
+  inset: auto !important;
+  z-index: auto !important;
   display: inline-flex !important;
   align-items: center !important;
   justify-content: center !important;
@@ -573,11 +576,12 @@
   }
 }
 
-/* Mobile balance chip stays above the browser safe area and game controls. */
+/* Mobile balance chip: same reserved-flow treatment, safe-area aware padding.
+   BUGFIX #1: not fixed, never overlapping controls. */
 @media (max-width: 760px) {
   :is(#screen-blackjack,#screen-poker,#screen-roulette,#screen-baccarat,#screen-videopoker) > .top-bar-balance {
-    bottom: max(10px, env(safe-area-inset-bottom, 0px)) !important;
-    left: max(10px, env(safe-area-inset-left, 0px)) !important;
+    position: static !important;
+    inset: auto !important;
     min-height: 40px !important;
     padding: 7px 11px !important;
   }

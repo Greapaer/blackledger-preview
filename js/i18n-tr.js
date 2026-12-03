@@ -472,6 +472,19 @@
 "Недостаточно средств: нужно ": "Yeterli bakiye yok: gerekli ",
 "Максимальная ставка на число: ": "Sayı başına maksimum bahis: ",
 "Конфигурации: 0 / 3": "Yapılandırmalar: 0 / 3",
+// BUGFIX #3: poker labels + pay-table titles/hands previously left untranslated.
+"Ставки": "Bahisler",
+"Анте / ББ": "Ante / BB",
+"Трипс": "Trips",
+"Ультимейт": "Ultimate",
+"Трипс-бонус": "Trips Bonus",
+"Ультимейт-бонус": "Ultimate Bonus",
+"AK одной масти": "Aynı takımdan AK",
+"AQ одной масти": "Aynı takımdan AQ",
+"AJ одной масти": "Aynı takımdan AJ",
+"AK разных мастей": "Farklı takımlardan AK",
+"AQ разных мастей": "Farklı takımlardan AQ",
+"AJ разных мастей": "Farklı takımlardan AJ",
 };
 
   var P = [
