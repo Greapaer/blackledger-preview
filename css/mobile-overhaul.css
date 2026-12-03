@@ -1113,8 +1113,8 @@
     max-width: min(185px,calc(100vw - 18px)) !important;
   }
   #screen-crazytime #ct-tab-game .ct-result { width: 100% !important; }
-  #screen-crazytime .ct-multiplier-wheel-overlay,
-  #screen-crazytime .ct-bonus-overlay {
+  #screen-crazytime .ct-multiplier-wheel-overlay:not([hidden]),
+  #screen-crazytime .ct-bonus-overlay:not([hidden]) {
     position: fixed !important;
     inset: 0 !important;
     display: flex !important;
@@ -1123,6 +1123,8 @@
     padding: max(12px,env(safe-area-inset-top,0px)) 10px max(12px,env(safe-area-inset-bottom,0px)) !important;
     overflow-y: auto !important;
   }
+  #screen-crazytime .ct-multiplier-wheel-overlay[hidden],
+  #screen-crazytime .ct-bonus-overlay[hidden] { display: none !important; }
   #screen-crazytime .ct-multiplier-wheel-card,
   #screen-crazytime .ct-bonus-modal {
     width: 100% !important;
