@@ -420,12 +420,16 @@
     var dealing = phase === 'deal' && !isDrawing;
     var result = phase === 'result' && !isDrawing;
     var idle = phase === 'idle' && !isDrawing;
+    var canDeal = idle || result;
 
-    $('vp-dealBtn').hidden = !idle;
-    $('vp-dealBtn').disabled = !idle;
+    // Keep the two game actions in a permanent, aligned row. "Раздать"
+    // starts a fresh hand after a result; a separate "Новая раздача" button
+    // is not needed.
+    $('vp-dealBtn').hidden = false;
+    $('vp-dealBtn').disabled = !canDeal;
     $('vp-betInput').disabled = dealing || isDrawing;
-    $('vp-drawBtn').hidden = !dealing;
-    $('vp-newBtn').hidden = !result;
+    $('vp-drawBtn').hidden = false;
+    $('vp-drawBtn').disabled = !dealing || isDrawing;
 
     var btns = $('vp-handBtns').querySelectorAll('button');
     for (var i = 0; i < btns.length; i++) btns[i].disabled = dealing || isDrawing;
@@ -812,7 +816,6 @@
   function bind() {
     $('vp-dealBtn').addEventListener('click', deal);
     $('vp-drawBtn').addEventListener('click', draw);
-    $('vp-newBtn').addEventListener('click', deal);
 
     $('vp-betInput').addEventListener('input', function () {
       if (phase === 'deal' || isDrawing) return;
