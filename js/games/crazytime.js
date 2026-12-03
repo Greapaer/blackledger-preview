@@ -257,17 +257,12 @@
       disc.style.transition = 'transform ' + (TOP_SLOT_SPIN_MS / 1000) + 's cubic-bezier(.12,.67,.08,1)';
       disc.style.transform = 'rotate(' + bonusWheelAngle + 'deg)';
     }
-    var elapsed = 0;
-    while (elapsed < TOP_SLOT_SPIN_MS) {
-      if (targetEl) targetEl.textContent = pick(ZONES).label.toUpperCase();
-      if (multiplierEl) multiplierEl.textContent = pick(TOP_SLOT_MULTIPLIERS) + '×';
-      await sleep(110);
-      elapsed += 110;
-    }
+    // Keep the selected result stable while the wheel animation completes.
+    await sleep(TOP_SLOT_SPIN_MS);
     if (targetEl) targetEl.textContent = 'ЦЕЛЬ: ' + target.label.toUpperCase();
     if (multiplierEl) multiplierEl.textContent = multiplier + '×';
-    if (statusEl) statusEl.textContent = 'Бонус зафиксирован · основное колесо продолжает вращение';
-    if (resultEl) resultEl.textContent = 'Цель и множитель зафиксированы';
+    if (statusEl) statusEl.textContent = 'Цель и множитель зафиксированы';
+    if (resultEl) resultEl.textContent = 'TOP SLOT · ' + target.label + ' × ' + multiplier + '×';
     if (overlay) overlay.classList.add('is-locked');
     return { target: target.id, multiplier: multiplier };
   }
@@ -701,7 +696,7 @@
     }
     var payout = Math.floor(state.stake * (value + 1)); // Odds plus returned stake.
     if (hint) hint.textContent = 'РЕЗУЛЬТАТ · ' + (side === 'red' ? 'КРАСНАЯ' : 'СИНЯЯ') + ' СТОРОНА';
-    setBonusResult('Coin Flip: сверху <b>' + (side === 'red' ? 'красная' : 'синяя') + '</b> сторона · odds <b>' + value + 'x</b> + возврат ставки · выплата <b>' + fmt(payout) + '</b>');
+    setBonusResult('<strong>' + (side === 'red' ? 'КРАСНАЯ' : 'СИНЯЯ') + ' СТОРОНА</strong> · <b>' + value + '×</b><br><span class="ct-bonus-payout-label">Выплата ' + fmt(payout) + '</span>');
     window.__ctCoinResult = payout;
     if (payout > 0) credit(payout, 'Crazy Time — Coin Flip');
     await sleep(1600);
@@ -893,15 +888,26 @@
 
     try {
       var segment = pick(WHEEL_SEGMENTS);
-      // Both wheels start at the same moment. The bonus wheel locks first;
-      // the main wheel finishes roughly 2.5 seconds afterwards.
-      var mainSpinPromise = spinWheelTo(segment);
+      // First reveal the Top Slot result. Keep it on screen briefly so the
+      // player can read the bonus, then show the main wheel on its own.
       var topSlot = await spinTopSlotWheel();
-      // Both start together: the 6s main spin naturally runs ~2.5s beyond the 3.5s bonus wheel.
-      await mainSpinPromise;
+      var slotStatus = $('ct-bonusWheelStatus');
+      if (slotStatus) slotStatus.textContent = 'Усиление готово · основное колесо запускается…';
+      await sleep(2400);
+
       var finishedBonusOverlay = $('ct-multiplierWheelOverlay');
-      if (finishedBonusOverlay) { finishedBonusOverlay.classList.remove('is-open','is-locked'); finishedBonusOverlay.classList.add('is-leaving'); await sleep(360); finishedBonusOverlay.hidden = true; finishedBonusOverlay.classList.remove('is-leaving'); }
-      var last = $('ct-lastSegment'); if (last) last.textContent = segment.label;
+      if (finishedBonusOverlay) {
+        finishedBonusOverlay.classList.remove('is-open','is-locked');
+        finishedBonusOverlay.classList.add('is-leaving');
+        await sleep(300);
+        finishedBonusOverlay.hidden = true;
+        finishedBonusOverlay.classList.remove('is-leaving');
+      }
+
+      var last = $('ct-lastSegment');
+      if (last) last.textContent = 'КОЛЕСО КРУТИТСЯ…';
+      await spinWheelTo(segment);
+      if (last) last.textContent = segment.label;
       await processResult(segment, stake, topSlot);
     } catch (err) {
       console.error('Crazy Time round failed', err);
@@ -950,47 +956,49 @@
 
   async function processResult(segment, stake, topSlot) {
     var id = segment.id;
-    var ownStake = (bets[id] || 0);
+    var ownStake = bets[id] || 0;
     var payout = 0;
     var topMult = topSlot && topSlot.target === id ? topSlot.multiplier : 1;
-    var resultText = '';
     var multiplierApplied = 1;
-    var topResult = topSlot && topSlot.target === id
-      ? 'Top Slot совпал с ' + id + ': x' + topMult + '.'
-      : 'Top Slot: ' + (topSlot ? topSlot.target + ' x' + topSlot.multiplier : 'без совпадения') + '.';
+
     var topStatus = $('ct-topSlotResult');
-    if (topStatus) topStatus.textContent = topSlot && topSlot.target === id
-      ? 'TOP SLOT HIT! ' + id + ' усилен в ' + topMult + ' раз.'
-      : 'TOP SLOT: ' + (topSlot ? topSlot.target + ' x' + topSlot.multiplier : 'без совпадения') + ' · усиление не применено.';
+    if (topStatus) {
+      topStatus.textContent = topSlot && topSlot.target === id
+        ? 'TOP SLOT HIT · ' + id + ' × ' + topMult + '×'
+        : 'TOP SLOT · ' + (topSlot ? topSlot.target + ' × ' + topSlot.multiplier + '×' : 'без совпадения');
+    }
     setMultiplier(topMult);
 
     if (['1', '2', '5', '10'].indexOf(id) !== -1) {
       var n = Number(id);
-      payout = ownStake * (n * topMult + 1); // Winning odds plus original stake returned.
+      payout = ownStake * (n * topMult + 1);
       multiplierApplied = n * topMult;
-      resultText = 'Выпало ' + id + '. Odds: ' + ownStake + ' × ' + n + ' × ' + topMult + ' + возврат ставки = ' + payout + '. ' + topResult;
       if (payout > 0) credit(payout, 'Crazy Time — ' + id);
-    } else {
-      if (ownStake > 0) {
-        stats.bonusPlays = (stats.bonusPlays || 0) + 1;
-        setResult('Бонус <b>' + esc(id) + '</b>. ' + topResult + ' Запускаем бонус…', 'bonus');
-        if (id === 'Coin Flip') { await runCoinFlip(ownStake, topMult); payout = readBonusPayout('__ctCoinResult', ownStake, topMult); }
-        else if (id === 'Cash Hunt') { await runCashHunt(ownStake, topMult); payout = window.__ctCashResult || 0; }
-        else if (id === 'Pachinko') { await runPachinko(ownStake, topMult); payout = window.__ctPachinkoResult || 0; }
-        else if (id === 'Crazy Time') { await runCrazyTime(ownStake, topMult); payout = window.__ctCrazyResult || 0; }
-        multiplierApplied = ownStake ? payout / ownStake : 1;
-        resultText = 'Бонус ' + id + '. ' + topResult + ' Ставка: ' + ownStake + '. Выплата: ' + payout + '.';
-      } else {
-        resultText = 'Выпал бонус <b>' + esc(id) + '</b>, но на него нет ставки. ' + topResult;
-        setMultiplier(topMult);
+    } else if (ownStake > 0) {
+      stats.bonusPlays = (stats.bonusPlays || 0) + 1;
+      if (id === 'Coin Flip') {
+        await runCoinFlip(ownStake, topMult);
+        payout = readBonusPayout('__ctCoinResult', ownStake, topMult);
+      } else if (id === 'Cash Hunt') {
+        await runCashHunt(ownStake, topMult);
+        payout = window.__ctCashResult || 0;
+      } else if (id === 'Pachinko') {
+        await runPachinko(ownStake, topMult);
+        payout = window.__ctPachinkoResult || 0;
+      } else if (id === 'Crazy Time') {
+        await runCrazyTime(ownStake, topMult);
+        payout = window.__ctCrazyResult || 0;
       }
+      multiplierApplied = ownStake ? payout / ownStake : 1;
     }
 
-    // `payout` already credited inside bonus handlers; don't double-credit.
     var won = payout;
     lastWin = won;
     var stakeBeforeClear = stake;
-    bets = {}; betStacks = {}; selectedZone = null; renderBets();
+    bets = {};
+    betStacks = {};
+    selectedZone = null;
+    renderBets();
     var pnl = won - stakeBeforeClear;
 
     recordRound({
@@ -1003,11 +1011,9 @@
       bonus: ['Coin Flip', 'Cash Hunt', 'Pachinko', 'Crazy Time'].indexOf(id) !== -1
     });
     roundRecorded = true;
-
-    setResult(resultText + ' Выигрыш: <b>' + fmt(won) + '</b>', won > 0 ? 'win' : '');
-    if (won > 0 && window.RCShowWin) window.RCShowWin('CRAZY TIME', won, segment.label);
-    var lw = $('ct-lastWin'); if (lw) lw.innerHTML = fmt(won);
-    updateUI(); renderStats();
+    setResult('');
+    updateUI();
+    renderStats();
   }
 
   // Coin Flip stores result in global; helper kept for clarity.
