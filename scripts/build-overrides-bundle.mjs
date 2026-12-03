@@ -3,6 +3,7 @@ import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = resolve(fileURLToPath(new URL('..', import.meta.url)));
+const newline = String.fromCharCode(10);
 const sources = [
   'css/crazytime-refinement.css',
   'css/type-refresh.css',
@@ -29,9 +30,9 @@ const outputPath = resolve(root, 'css/overrides-bundle.css');
 
 const pieces = await Promise.all(sources.map(async (relativePath) => {
   const content = await readFile(resolve(root, relativePath), 'utf8');
-  return `/* ===== Bundled source: ${relativePath} ===== */\\n${content.replace(/\\s+$/, '')}`;
+  return '/* ===== Bundled source: ' + relativePath + ' ===== */' + newline + content.trimEnd();
 }));
-const expected = pieces.join('\\n\\n') + '\\n';
+const expected = pieces.join(newline + newline) + newline;
 
 if (process.argv.includes('--check')) {
   const current = await readFile(outputPath, 'utf8');
@@ -39,9 +40,9 @@ if (process.argv.includes('--check')) {
     console.error('CSS override bundle is stale. Run: node scripts/build-overrides-bundle.mjs');
     process.exitCode = 1;
   } else {
-    console.log(`CSS override bundle is up to date (${sources.length} source files).`);
+    console.log('CSS override bundle is up to date (' + sources.length + ' source files).');
   }
 } else {
   await writeFile(outputPath, expected);
-  console.log(`Wrote css/overrides-bundle.css from ${sources.length} source files.`);
+  console.log('Wrote css/overrides-bundle.css from ' + sources.length + ' source files.');
 }
