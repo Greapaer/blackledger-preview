@@ -799,8 +799,7 @@ async function doSplit() { if (!RC.inPlay()) { return; }
   playerHands.splice(currentHandIndex + 1, 0, newHand);
   syncPending();
   rebuildSplitUI();
-  // A split creates two one-card hands. The player chooses how to continue
-  // each hand; do not auto-draw a replacement card here.
+  // Both split hands receive their replacement card automatically before the player's turn.
   updateSplitScores();
   updateUI();
 
