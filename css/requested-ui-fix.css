@@ -625,3 +625,66 @@
     flex: 0 1 clamp(46px, 12.6vw, 62px) !important;
   }
 }
+
+/* ---------- ONE shared playing-card look: pure white face, crisp suits ---------- */
+:is(#screen-blackjack,#screen-poker,#screen-baccarat,#screen-videopoker) .playing-card {
+  background: #ffffff !important;
+  border: 1px solid #d8d1c4 !important;
+  border-radius: 8px !important;
+  box-shadow: 0 8px 18px rgba(0,0,0,.45), 0 1px 2px rgba(0,0,0,.35) !important;
+}
+:is(#screen-blackjack,#screen-poker,#screen-baccarat,#screen-videopoker) .playing-card .card-front,
+:is(#screen-blackjack,#screen-poker,#screen-baccarat,#screen-videopoker) .playing-card .bj-card-front,
+:is(#screen-blackjack,#screen-poker,#screen-baccarat,#screen-videopoker) .playing-card .poker-card-front,
+:is(#screen-videopoker) .playing-card.vp-flip .card-front {
+  background: #ffffff !important;
+  background-image: none !important;
+  border: 1px solid #d8d1c4 !important;
+  box-shadow: inset 0 0 0 1px rgba(0,0,0,.05) !important;
+  color: #141414 !important;
+}
+:is(#screen-blackjack,#screen-poker,#screen-baccarat,#screen-videopoker) .playing-card .card-red {
+  color: #c62828 !important;
+  -webkit-text-fill-color: #c62828 !important;
+  text-shadow: none !important;
+}
+:is(#screen-blackjack,#screen-poker,#screen-baccarat,#screen-videopoker) .playing-card .card-black {
+  color: #141414 !important;
+  -webkit-text-fill-color: #141414 !important;
+  text-shadow: none !important;
+}
+:is(#screen-blackjack,#screen-poker,#screen-baccarat,#screen-videopoker) .playing-card .card-corner-top,
+:is(#screen-blackjack,#screen-poker,#screen-baccarat,#screen-videopoker) .playing-card .card-corner-bottom {
+  font-family: "Golos Text","Segoe UI",system-ui,sans-serif !important;
+  font-weight: 800 !important;
+  letter-spacing: 0 !important;
+  line-height: .95 !important;
+  text-shadow: none !important;
+}
+/* Same card back everywhere */
+:is(#screen-blackjack,#screen-poker,#screen-baccarat,#screen-videopoker) .playing-card .card-back,
+:is(#screen-blackjack,#screen-poker,#screen-baccarat,#screen-videopoker) .playing-card .bj-card-back,
+:is(#screen-blackjack,#screen-poker,#screen-baccarat,#screen-videopoker) .playing-card .poker-card-back {
+  background-color: #0f2a1d !important;
+  background-image: repeating-linear-gradient(45deg,#0f2a1d 0 6px,#17452f 6px 12px) !important;
+  border: 1px solid rgba(231,205,142,.7) !important;
+}
+/* Main table rows: rank/suit large enough that the card never looks blank */
+:is(#bj-dealer-cards,#bj-player-cards,#pk-botCards,#pk-tableCards,#pk-playerCards,#bk-player-cards,#bk-banker-cards) > .playing-card .card-corner-top,
+:is(#bj-dealer-cards,#bj-player-cards,#pk-botCards,#pk-tableCards,#pk-playerCards,#bk-player-cards,#bk-banker-cards) > .playing-card .card-corner-bottom {
+  font-size: clamp(13px, 1.15vw, 19px) !important;
+  top: 5% !important;
+  left: 6% !important;
+}
+:is(#bj-dealer-cards,#bj-player-cards,#pk-botCards,#pk-tableCards,#pk-playerCards,#bk-player-cards,#bk-banker-cards) > .playing-card .card-corner-bottom {
+  top: auto !important;
+  left: auto !important;
+  bottom: 5% !important;
+  right: 6% !important;
+}
+:is(#bj-dealer-cards,#bj-player-cards,#pk-botCards,#pk-tableCards,#pk-playerCards,#bk-player-cards,#bk-banker-cards) > .playing-card .card-suit-center {
+  font-size: clamp(26px, 3vw, 44px) !important;
+  line-height: 1 !important;
+  opacity: 1 !important;
+  filter: none !important;
+}
