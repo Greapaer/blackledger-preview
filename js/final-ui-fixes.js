@@ -2,7 +2,7 @@
 (function () {
   'use strict';
 
-  var gameIds = ['blackjack', 'poker', 'roulette', 'baccarat', 'videopoker'];
+  var gameIds = ['blackjack', 'poker', 'baccarat', 'videopoker'];
   gameIds.forEach(function (gameId) {
     var screen = document.getElementById('screen-' + gameId);
     if (!screen) return;
@@ -23,8 +23,12 @@
       legacy.remove();
     });
 
-    if (primaryWallet && primaryWallet.parentElement !== crazyTimeScreen) {
-      crazyTimeScreen.appendChild(primaryWallet);
+    // Keep the balance inside the betting panel's document flow, not fixed to the viewport.
+    var bettingPanel = crazyTimeScreen.querySelector('#ct-tab-game .ct-bet-panel');
+    if (primaryWallet && bettingPanel) {
+      var chipSelector = bettingPanel.querySelector('.ct-chip-selector');
+      if (chipSelector) bettingPanel.insertBefore(primaryWallet, chipSelector);
+      else if (primaryWallet.parentElement !== bettingPanel) bettingPanel.insertBefore(primaryWallet, bettingPanel.firstChild);
     }
   }
 })();

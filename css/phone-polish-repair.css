@@ -1,0 +1,79 @@
+/* Targeted fixes loaded after all legacy styles. */
+#rc-stage #screen-blackjack #bj-tab-game .felt-table .cards-row>.playing-card .card-corner-top,
+#rc-stage #screen-blackjack #bj-tab-game .felt-table .cards-row>.playing-card .card-corner-bottom{font-size:clamp(15px,3.8vw,21px)!important;line-height:.96!important;font-weight:900!important}
+#rc-stage #screen-blackjack #bj-tab-game .felt-table .cards-row>.playing-card .card-suit-center{font-size:clamp(32px,8vw,48px)!important;line-height:1!important;opacity:1!important}
+#rc-stage #screen-blackjack #bj-tab-game #bj-player-hands-container .split-hand .playing-card .card-corner-top,
+#rc-stage #screen-blackjack #bj-tab-game #bj-player-hands-container .split-hand .playing-card .card-corner-bottom{font-size:clamp(13px,2.8vw,17px)!important;line-height:.96!important}
+#rc-stage #screen-blackjack #bj-tab-game #bj-player-hands-container .split-hand .playing-card .card-suit-center{font-size:clamp(24px,5.2vw,34px)!important;line-height:1!important}
+#rc-stage #screen-blackjack #bj-tab-game .hand-add-row{display:flex!important;align-items:center!important;justify-content:center!important;width:100%!important;min-height:56px!important;margin:8px 0 4px!important;box-sizing:border-box!important}
+#rc-stage #screen-blackjack #bj-tab-game #bj-hand-add-right{position:static!important;inset:auto!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:8px!important;width:auto!important;min-width:142px!important;min-height:44px!important;height:44px!important;margin:0!important;padding:7px 18px!important;border-radius:999px!important;box-sizing:border-box!important}
+#rc-stage #screen-blackjack #bj-tab-game #bj-hand-add-right[hidden]{display:none!important}
+#rc-stage #screen-blackjack #bj-tab-game #bj-hand-add-right .hand-add-plus{font-size:20px!important;line-height:1!important}
+#rc-stage #screen-blackjack #bj-tab-game #bj-hand-add-right .hand-add-label{font-size:11px!important;line-height:1!important}
+@media(max-width:760px){
+#rc-stage #screen-blackjack #bj-tab-game .felt-table{width:100%!important;max-width:100%!important;min-width:0!important;height:auto!important;max-height:none!important;overflow:visible!important;padding:14px 10px 16px!important;box-sizing:border-box!important}
+#rc-stage #screen-blackjack #bj-tab-game .hand-stage{display:block!important;width:100%!important;min-width:0!important;max-width:100%!important}
+#rc-stage #screen-blackjack #bj-tab-game #bj-player-hands-container{display:block!important;width:100%!important;min-width:0!important;max-width:100%!important;overflow:visible!important;box-sizing:border-box!important}
+#rc-stage #screen-blackjack #bj-tab-game .felt-table .cards-row,
+#rc-stage #screen-blackjack #bj-tab-game #bj-player-hands-container .split-hand .cards-row{display:flex!important;flex-flow:row wrap!important;align-items:center!important;justify-content:center!important;align-content:center!important;width:100%!important;min-width:0!important;max-width:100%!important;height:auto!important;min-height:104px!important;gap:6px!important;padding:8px 3px!important;overflow:visible!important;box-sizing:border-box!important}
+#rc-stage #screen-blackjack #bj-tab-game .felt-table .cards-row>.playing-card{flex:0 1 clamp(48px,13vw,62px)!important;width:clamp(48px,13vw,62px)!important;max-width:calc((100% - 24px)/5)!important;min-width:0!important;height:auto!important;aspect-ratio:.70!important;margin:0!important;box-sizing:border-box!important}
+#rc-stage #screen-blackjack #bj-tab-game #bj-player-hands-container>.split-container{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;align-items:stretch!important;gap:10px!important;width:100%!important;max-width:100%!important;min-width:0!important;overflow:visible!important;box-sizing:border-box!important}
+#rc-stage #screen-blackjack #bj-tab-game #bj-player-hands-container .split-hand{display:flex!important;flex-direction:column!important;align-items:stretch!important;width:100%!important;max-width:100%!important;min-width:0!important;padding:12px 6px 10px!important;overflow:visible!important;box-sizing:border-box!important}
+#rc-stage #screen-blackjack #bj-tab-game #bj-player-hands-container .split-hand .cards-row>.playing-card{flex:0 1 clamp(44px,11.5vw,56px)!important;width:clamp(44px,11.5vw,56px)!important;max-width:calc((100% - 12px)/4)!important;min-width:0!important;height:auto!important;aspect-ratio:.70!important;margin:0!important;box-sizing:border-box!important}
+#rc-stage #screen-blackjack #bj-tab-game .hand-add-row{min-height:58px!important;margin:8px 0 6px!important}
+}
+@media(max-width:480px){
+#rc-stage #screen-blackjack #bj-tab-game #bj-player-hands-container>.split-container{grid-template-columns:minmax(0,1fr)!important;gap:9px!important}
+#rc-stage #screen-blackjack #bj-tab-game #bj-player-hands-container .split-hand .cards-row>.playing-card{flex-basis:clamp(48px,13vw,60px)!important;width:clamp(48px,13vw,60px)!important;max-width:calc((100% - 20px)/5)!important}
+}
+
+/* Video Poker: larger ranks and suit pips on the main hand and all attached hands. */
+#rc-stage #screen-videopoker #vp-tab-game #vp-handsGrid .vp-hand.main-hand .vp-flip .card-front .card-corner-top,
+#rc-stage #screen-videopoker #vp-tab-game #vp-handsGrid .vp-hand.main-hand .vp-flip .card-front .card-corner-bottom{font-size:clamp(17px,1.8vw,23px)!important;line-height:.94!important;font-weight:900!important}
+#rc-stage #screen-videopoker #vp-tab-game #vp-handsGrid .vp-hand.main-hand .vp-flip .card-front .card-suit-center{font-size:clamp(34px,4vw,50px)!important;line-height:1!important;opacity:1!important}
+#rc-stage #screen-videopoker #vp-tab-game #vp-handsGrid .vp-hand.attached-hand .vp-flip .card-front .card-corner-top,
+#rc-stage #screen-videopoker #vp-tab-game #vp-handsGrid .vp-hand.attached-hand .vp-flip .card-front .card-corner-bottom{font-size:clamp(12px,1.15vw,16px)!important;line-height:.95!important;font-weight:900!important}
+#rc-stage #screen-videopoker #vp-tab-game #vp-handsGrid .vp-hand.attached-hand .vp-flip .card-front .card-suit-center{font-size:clamp(21px,1.9vw,28px)!important;line-height:1!important;opacity:1!important}
+#rc-stage #screen-videopoker #vp-tab-game #vp-handsGrid .vp-hand-cards{justify-content:center!important;align-items:center!important;gap:4px!important;padding:8px 4px 5px!important;overflow:visible!important}
+#rc-stage #screen-videopoker #vp-tab-game #vp-handsGrid .vp-flip .card-front .card-corner-top{top:5px!important;left:6px!important;z-index:4!important}
+#rc-stage #screen-videopoker #vp-tab-game #vp-handsGrid .vp-flip .card-front .card-corner-bottom{right:6px!important;bottom:5px!important;z-index:4!important}
+#rc-stage #screen-videopoker #vp-tab-game #vp-handsGrid .vp-hold-badge{top:3px!important;right:3px!important;left:auto!important;z-index:6!important;max-width:calc(100% - 12px)!important;padding:2px 5px!important;font-size:9px!important;line-height:1!important;letter-spacing:.04em!important;white-space:nowrap!important}
+@media(max-width:760px){
+#rc-stage #screen-videopoker #vp-tab-game #vp-handsGrid .vp-hand.main-hand .vp-flip .card-front .card-corner-top,
+#rc-stage #screen-videopoker #vp-tab-game #vp-handsGrid .vp-hand.main-hand .vp-flip .card-front .card-corner-bottom{font-size:clamp(14px,3.7vw,19px)!important}
+#rc-stage #screen-videopoker #vp-tab-game #vp-handsGrid .vp-hand.main-hand .vp-flip .card-front .card-suit-center{font-size:clamp(28px,7vw,42px)!important}
+#rc-stage #screen-videopoker #vp-tab-game #vp-handsGrid .vp-hand.attached-hand .vp-flip .card-front .card-corner-top,
+#rc-stage #screen-videopoker #vp-tab-game #vp-handsGrid .vp-hand.attached-hand .vp-flip .card-front .card-corner-bottom{font-size:clamp(11px,2.9vw,15px)!important}
+#rc-stage #screen-videopoker #vp-tab-game #vp-handsGrid .vp-hand.attached-hand .vp-flip .card-front .card-suit-center{font-size:clamp(18px,5vw,25px)!important}
+}
+
+/* Roulette: compact action cluster; balance remains in the header, not over buttons. */
+#rc-stage #screen-roulette .top-bar-right{display:flex!important;align-items:center!important;justify-content:flex-end!important;gap:7px!important;min-width:0!important}
+#rc-stage #screen-roulette .top-bar-right>.top-bar-balance{position:static!important;inset:auto!important;z-index:1!important;min-width:0!important;min-height:38px!important;max-width:min(185px,48vw)!important;margin:0!important;padding:6px 10px!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:5px!important;white-space:nowrap!important;border-radius:999px!important}
+#rc-stage #screen-roulette .top-bar-right>.top-bar-balance .tbl-label{display:inline!important;font-size:.58rem!important}
+#rc-stage #screen-roulette .top-bar-right>.top-bar-balance .tbl-amount{font-size:.82rem!important}
+#rc-stage #screen-roulette #rl-tab-game .spin-area{display:grid!important;grid-template-columns:repeat(4,40px) minmax(0,1fr)!important;align-items:stretch!important;justify-content:stretch!important;gap:5px!important;width:100%!important;min-width:0!important;margin:10px 0 0!important;padding:0!important;box-sizing:border-box!important}
+#rc-stage #screen-roulette #rl-tab-game .spin-area>.spin-speed,
+#rc-stage #screen-roulette #rl-tab-game .spin-area>#rl-clearBtn,
+#rc-stage #screen-roulette #rl-tab-game .spin-area>#rl-rebetBtn,
+#rc-stage #screen-roulette #rl-tab-game .spin-area>#rl-configsBtn{display:flex!important;align-items:center!important;justify-content:center!important;width:100%!important;min-width:0!important;max-width:none!important;min-height:42px!important;height:42px!important;margin:0!important;padding:3px!important;box-sizing:border-box!important;white-space:nowrap!important}
+#rc-stage #screen-roulette #rl-tab-game .spin-area>#rl-configsBtn{font-size:.58rem!important;letter-spacing:0!important}
+#rc-stage #screen-roulette #rl-tab-game .spin-area>#rl-spinBtn{width:100%!important;min-width:0!important;min-height:44px!important;height:44px!important;margin:0!important;padding:6px 8px!important;box-sizing:border-box!important;font-size:clamp(.72rem,3vw,.9rem)!important;line-height:1.1!important;white-space:nowrap!important}
+@media(max-width:380px){#rc-stage #screen-roulette #rl-tab-game .spin-area{grid-template-columns:repeat(4,34px) minmax(0,1fr)!important;gap:4px!important}}
+
+/* Crazy Time: balance is inside the betting panel's normal scroll flow. */
+#rc-stage #screen-crazytime #ct-tab-game .ct-bet-panel>.ct-bottom-wallet{position:static!important;inset:auto!important;display:inline-flex!important;align-self:flex-start!important;width:max-content!important;max-width:100%!important;min-height:0!important;margin:0 0 10px!important;padding:0!important;transform:none!important;animation:none!important;pointer-events:auto!important;z-index:1!important}
+#rc-stage #screen-crazytime #ct-tab-game .ct-bet-panel>.ct-bottom-wallet .ct-wallet-stat{pointer-events:auto!important}
+#rc-stage #screen-crazytime #ct-tab-game .ct-chip-selector{padding:8px 9px!important;margin-top:6px!important}
+#rc-stage #screen-crazytime #ct-tab-game .ct-chip-tray{display:flex!important;flex-flow:row wrap!important;align-items:center!important;justify-content:center!important;gap:6px!important;column-gap:6px!important;row-gap:6px!important;width:100%!important;padding:6px 0 2px!important;box-sizing:border-box!important}
+#rc-stage #screen-crazytime #ct-tab-game .ct-chip-tray>.ct-chip{flex:0 0 42px!important;width:42px!important;min-width:42px!important;height:42px!important;min-height:42px!important;padding:0!important;border-radius:50%!important;margin:0!important}
+#rc-stage #screen-crazytime #ct-tab-game .ct-chip-tray>.ct-chip::before{inset:3px!important;border-radius:50%!important}
+#rc-stage #screen-crazytime #ct-tab-game .ct-chip-tray>.ct-chip>span{width:68%!important;height:68%!important;border-radius:50%!important;font-size:10px!important}
+#rc-stage #screen-crazytime #ct-tab-game .ct-actions{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;align-items:stretch!important;gap:7px!important;padding:0!important;margin-top:10px!important}
+#rc-stage #screen-crazytime #ct-tab-game .ct-actions>button{min-width:0!important;min-height:42px!important;padding:7px 5px!important;margin:0!important;font-size:clamp(.62rem,2.4vw,.78rem)!important;line-height:1.15!important}
+@media(max-width:620px){
+#rc-stage #screen-crazytime #ct-tab-game .ct-chip-tray{gap:5px!important;column-gap:5px!important;row-gap:5px!important}
+#rc-stage #screen-crazytime #ct-tab-game .ct-chip-tray>.ct-chip{flex-basis:36px!important;width:36px!important;min-width:36px!important;height:36px!important;min-height:36px!important}
+#rc-stage #screen-crazytime #ct-tab-game .ct-chip-tray>.ct-chip>span{font-size:9px!important}
+#rc-stage #screen-crazytime #ct-tab-game .ct-actions>button{min-height:40px!important;font-size:.67rem!important}
+}
