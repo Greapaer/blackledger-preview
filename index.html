@@ -33,6 +33,7 @@
 <link rel="stylesheet" href="css/ux-final-pass.css?v=4">
 <link rel="stylesheet" href="css/interaction-fixes.css?v=1">
 <link rel="stylesheet" href="css/mobile-overhaul.css?v=2">
+<link rel="stylesheet" href="css/requested-ui-fix.css?v=1">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="rc-cur-m" viewBox="0 0 24 24"><path d="M4 20V4l8 12 8-12v16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol></svg>
@@ -563,18 +564,18 @@
     <div class="game-col">
 
       <!-- Bet inputs -->
-      <div class="bet-caption">Ставки: BB / Ante, Trips и Ultimate</div>
+      <div class="bet-caption">Ставки</div>
       <div class="bet-row">
         <div class="bet-field">
-          <label>BB / Ante</label>
+          <label>Анте / ББ</label>
           <input type="number" inputmode="numeric" pattern="[0-9]*" id="pk-bbBet" min="1" max="25000" placeholder="100">
         </div>
         <div class="bet-field">
-          <label>Trips</label>
+          <label>Трипс</label>
           <input type="number" inputmode="numeric" pattern="[0-9]*" id="pk-tripsBet" min="0" max="10000" placeholder="0">
         </div>
         <div class="bet-field">
-          <label>Ultimate</label>
+          <label>Ультимейт</label>
           <input type="number" inputmode="numeric" pattern="[0-9]*" id="pk-ultimateBet" min="0" max="10000" placeholder="0">
         </div>
         <div style="display:flex;align-items:flex-end;">
@@ -585,10 +586,10 @@
       <!-- Stake bar -->
       <div class="stake-bar">
         <div class="stake-item"><span class="stake-label">Баланс</span><span class="stake-value" id="pk-balanceInGame">0 <span class="rc-cur"><svg viewBox="0 0 24 24"><use href="#rc-cur-m"/></svg></span></span></div>
-        <div class="stake-item"><span class="stake-label">Ante / BB</span><span class="stake-value" id="pk-disp-ante">—</span></div>
-        <div class="stake-item"><span class="stake-label">Play</span><span class="stake-value" id="pk-disp-play">—</span></div>
-        <div class="stake-item"><span class="stake-label">Trips</span><span class="stake-value" id="pk-disp-trips">—</span></div>
-        <div class="stake-item"><span class="stake-label">Ultimate</span><span class="stake-value" id="pk-disp-ult">—</span></div>
+        <div class="stake-item"><span class="stake-label">Анте / ББ</span><span class="stake-value" id="pk-disp-ante">—</span></div>
+        <div class="stake-item"><span class="stake-label">Игра</span><span class="stake-value" id="pk-disp-play">—</span></div>
+        <div class="stake-item"><span class="stake-label">Трипс</span><span class="stake-value" id="pk-disp-trips">—</span></div>
+        <div class="stake-item"><span class="stake-label">Ультимейт</span><span class="stake-value" id="pk-disp-ult">—</span></div>
       </div>
 
       <!-- Felt table -->
@@ -927,7 +928,7 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 14 5-5-5-5"/><path d="M20 9H10a6 6 0 0 0 0 12h1"/></svg>
         <span class="rl-x2" hidden>2x</span>
       </button>
-      <button class="btn-secondary" id="rl-configsBtn" onclick="RCG['roulette'].openConfigs('saved')">Конфигурации</button>
+      <button class="btn-secondary" id="rl-configsBtn" onclick="RCG['roulette'].openConfigs('saved')" aria-label="Конфигурации" title="Конфигурации">Схемы</button>
       <button class="btn-primary" id="rl-spinBtn" onclick="RCG['roulette'].spin()">Крутить</button>
     </div>
     <div class="saved-bet-line" id="rl-savedBetLine" aria-live="polite"></div>
@@ -1096,6 +1097,11 @@
           <div class="cards-row" id="bk-banker-cards"></div>
           <div class="score-display" id="bk-banker-score"></div>
         </div>
+      </div>
+      <div class="bk-decision-explainer" aria-live="polite">
+        <div class="bk-decision-heading">Почему берётся карта</div>
+        <div class="bk-decision-line" id="bk-player-decision"></div>
+        <div class="bk-decision-line" id="bk-banker-decision"></div>
       </div>
       <div class="result-msg" id="bk-result-msg" aria-live="polite"></div>
     </div>
@@ -1309,7 +1315,6 @@
         <div class="vp-actions vp-inline-actions">
           <button class="btn-primary" id="vp-dealBtn" type="button">Раздать</button>
           <button class="btn-primary" id="vp-drawBtn" type="button" hidden>Замена</button>
-          <button class="btn-secondary" id="vp-newBtn" type="button" hidden>Новая раздача</button>
         </div>
       </div>
 
@@ -1754,6 +1759,7 @@
 <script src="js/win-overlay.js"></script>
 <script src="js/sfx.js"></script>
 <script src="js/cardflip.js"></script>
+<script src="js/final-ui-fixes.js?v=1"></script>
 
 </body>
 </html>
