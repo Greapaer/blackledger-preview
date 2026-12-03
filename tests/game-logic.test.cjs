@@ -17,7 +17,7 @@ function walk(directory) {
 
 /* Extract exact production functions so tests exercise live rules without booting UI. */
 function extractFunction(source, functionName) {
-  const match = new RegExp('\\bfunction\\s+' + functionName + '\\s*\\(').exec(source);
+  const match = new RegExp('\\b(?:async\\s+)?function\\s+' + functionName + '\\s*\\(').exec(source);
   assert.ok(match, 'Expected function ' + functionName + ' to exist');
   const open = source.indexOf('{', match.index);
   assert.notEqual(open, -1);
