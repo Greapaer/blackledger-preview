@@ -765,13 +765,13 @@
 /* Video Poker: make the main hand genuinely larger on phones and bring mini-hands
    up a step in size while keeping five cards inside their own hand slot. */
 @media (max-width: 760px) {
-  #screen-videopoker #vp-tab-game .vp-hand-cards {
+  #screen-videopoker #vp-tab-game #vp-handsGrid .vp-hand-cards {
     gap: 2px !important;
     padding: 2px !important;
     justify-content: center !important;
     overflow: hidden !important;
   }
-  #screen-videopoker #vp-tab-game .vp-hand.main-hand .vp-hand-cards > .playing-card {
+  #screen-videopoker #vp-tab-game #vp-handsGrid .vp-hand.main-hand .vp-hand-cards > .playing-card {
     width: clamp(54px,16vw,68px) !important;
     max-width: calc((100% - 12px) / 5) !important;
     flex: 0 1 clamp(54px,16vw,68px) !important;
@@ -779,7 +779,7 @@
     height: auto !important;
     aspect-ratio: .69 !important;
   }
-  #screen-videopoker #vp-tab-game .vp-hand.attached-hand .vp-hand-cards > .playing-card {
+  #screen-videopoker #vp-tab-game #vp-handsGrid .vp-hand.attached-hand .vp-hand-cards > .playing-card {
     width: clamp(27px,8vw,34px) !important;
     max-width: calc((100% - 8px) / 5) !important;
     flex: 0 1 clamp(27px,8vw,34px) !important;
@@ -788,7 +788,7 @@
     aspect-ratio: .69 !important;
   }
   /* Rank + its small suit stay in the top-left corner; only the centre pip is shrunk. */
-  #screen-videopoker #vp-tab-game .vp-flip .card-corner-top {
+  #screen-videopoker #vp-tab-game #vp-handsGrid .vp-flip .card-corner-top {
     position: absolute !important;
     top: 3px !important;
     left: 4px !important;
@@ -807,29 +807,29 @@
     font-weight: 900 !important;
     z-index: 3 !important;
   }
-  #screen-videopoker #vp-tab-game .vp-flip .card-suit-center {
+  #screen-videopoker #vp-tab-game #vp-handsGrid .vp-flip .card-suit-center {
     font-size: .78rem !important;
     line-height: 1 !important;
   }
-  #screen-videopoker #vp-tab-game .vp-hand.attached-hand .vp-flip .card-corner-top {
+  #screen-videopoker #vp-tab-game #vp-handsGrid .vp-hand.attached-hand .vp-flip .card-corner-top {
     top: 2px !important;
     left: 3px !important;
     font-size: .55rem !important;
   }
-  #screen-videopoker #vp-tab-game .vp-hand.attached-hand .vp-flip .card-corner-bottom {
+  #screen-videopoker #vp-tab-game #vp-handsGrid .vp-hand.attached-hand .vp-flip .card-corner-bottom {
     display: none !important;
   }
-  #screen-videopoker #vp-tab-game .vp-hand.attached-hand .vp-flip .card-suit-center {
+  #screen-videopoker #vp-tab-game #vp-handsGrid .vp-hand.attached-hand .vp-flip .card-suit-center {
     font-size: .48rem !important;
     line-height: 1 !important;
   }
 }
 @media (max-width: 380px) {
-  #screen-videopoker #vp-tab-game .vp-hand.main-hand .vp-hand-cards > .playing-card {
+  #screen-videopoker #vp-tab-game #vp-handsGrid .vp-hand.main-hand .vp-hand-cards > .playing-card {
     width: clamp(51px,15vw,59px) !important;
     flex-basis: clamp(51px,15vw,59px) !important;
   }
-  #screen-videopoker #vp-tab-game .vp-hand.attached-hand .vp-hand-cards > .playing-card {
+  #screen-videopoker #vp-tab-game #vp-handsGrid .vp-hand.attached-hand .vp-hand-cards > .playing-card {
     width: clamp(25px,7.7vw,30px) !important;
     flex-basis: clamp(25px,7.7vw,30px) !important;
   }
