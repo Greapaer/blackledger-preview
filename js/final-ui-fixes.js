@@ -19,7 +19,7 @@
     wallets.forEach(function (duplicate) { duplicate.remove(); });
 
     // The old floating orb/top chip was retired in favour of this single dock.
-    crazyTimeScreen.querySelectorAll('.ct-floating-balance, .top-bar-balance, .ct-topbar-balance').forEach(function (legacy) {
+    crazyTimeScreen.querySelectorAll('.ct-floating-balance, .top-bar-balance, .ct-topbar-balance, #ct-balance').forEach(function (legacy) {
       legacy.remove();
     });
 
