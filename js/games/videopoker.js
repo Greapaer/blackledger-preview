@@ -232,9 +232,9 @@
     var rank = card.slice(0, -1);
     var suit = card.slice(-1);
     var color = RED.has(suit) ? 'card-red' : 'card-black';
-    return '<div class="card-corner-top ' + color + '"><span class="rank">' + rank + '</span><span class="suit">' + suit + '</span></div>' +
+    return '<div class="card-corner-top ' + color + '">' + rank + '<br>' + suit + '</div>' +
       '<div class="card-suit-center ' + color + '">' + suit + '</div>' +
-      '<div class="card-corner-bottom ' + color + '"><span class="rank">' + rank + '</span><span class="suit">' + suit + '</span></div>';
+      '<div class="card-corner-bottom ' + color + '">' + rank + '<br>' + suit + '</div>';
   }
 
   function makeCard(card, handIdx, cardIdx, interactive) {
@@ -648,6 +648,8 @@
       '<span class="vp-payout-caption">' + caption + '</span>' +
       '<strong class="vp-payout-amount">' + amount + '</strong>' +
       '<span class="vp-payout-meta">Побед: ' + wins + ' из ' + handsCount + '</span></div>';
+    var netPnl=totalWin-totalBet;
+    if(netPnl!==0 && window.RCShowResult) window.RCShowResult('VIDEO POKER',netPnl,'Побед: '+wins+' из '+handsCount,netPnl>0?'win':'loss');
     finalResultTimer = setTimeout(function () {
       box.classList.remove('vp-final-payout');
       if (phase === 'result') box.innerHTML = '';

@@ -188,6 +188,8 @@ function updateUI(){
   syncPending();
   document.getElementById('bk-balance').innerHTML=fmtMoney(balance);
   document.getElementById('bk-topbar-balance').innerHTML=fmtMoney(balance);
+  const clearBtn=document.getElementById('bk-clear-table-btn');
+  if(clearBtn){ clearBtn.disabled=gameInProgress; clearBtn.classList.toggle('is-disabled',gameInProgress); }
   saveBalance();
 }
 
@@ -414,6 +416,7 @@ async function deal(){ if (!RC.inPlay()) { return; }
   const bonusLine=bonusResults.length?`<div style="font-size:0.8rem; color:#e8d08a; margin-top:6px;">${bonusResults.join(' &nbsp;|&nbsp; ')}</div>`:'';
 
   document.getElementById('bk-result-msg').innerHTML=`<div><div class="result-text ${r.cls}">${r.label}</div><div style="font-size:0.95rem; margin-top:5px; color:${totalPnl>=0?'#2ecc71':'#e74c3c'}">${pnlStr}</div>${bonusLine}</div>`;
+  if(totalPnl!==0 && window.RCShowResult) window.RCShowResult('BACCARAT',totalPnl,r.label,totalPnl>0?'win':'loss');
 
   updateUI();
   lastBets={...bets};
@@ -431,6 +434,17 @@ async function deal(){ if (!RC.inPlay()) { return; }
   gameInProgress=false;
   document.getElementById('bk-deal-btn').disabled=false;
   document.getElementById('bk-rebet-btn').disabled=false;
+  updateUI();
+}
+
+function clearTable(){
+  if(gameInProgress) return;
+  const p=document.getElementById('bk-player-cards'); if(p) p.innerHTML='';
+  const b=document.getElementById('bk-banker-cards'); if(b) b.innerHTML='';
+  const ps=document.getElementById('bk-player-score'); if(ps) ps.textContent='';
+  const bs=document.getElementById('bk-banker-score'); if(bs) bs.textContent='';
+  const r=document.getElementById('bk-result-msg'); if(r) r.innerHTML='<span class="result-text" style="opacity:.4;font-style:italic;">Сделайте ставку и нажмите «Раздать»</span>';
+  updateUI();
 }
 
 function calcDragonBonus(side,outcome,myTotal,oppTotal,myHand,natural){
@@ -915,7 +929,7 @@ renderRoadMapGame();
 
 window.addEventListener('rc:reset', function(){ stats = loadStats(); txHistory = []; });
 window.RCG = window.RCG || {};
-window.RCG['baccarat'] = { cardValue, handTotal, newDeck, renderCard, fmtMoney, sleep, t, setSpeed, openBalanceModal, closeBalanceModal, closeBalanceModalOnBg, renderBalanceModal, recordTx, saveBalance, openBonusModal, closeBonusModal, closeBonusModalOnBg, showTab, selectZone, selectBonusZone, getInputBet, setQuickBet, setBetMax, placeBet, clearBet, rebet, updateUI, deal, calcDragonBonus, loadStats, saveStats, recordGame, renderRoadMapGame, resetStats, showToast, getAudioCtx, makeNoiseBuf, playNode, playDealSound, playChipSound, playChipSelectSound, playZoneSelectSound, playNaturalSound, playClearBetsSound, playWinSound, playLossSound, startMusic, stopMusic, toggleSfx, toggleMusic };
+window.RCG['baccarat'] = { cardValue, handTotal, newDeck, renderCard, fmtMoney, sleep, t, setSpeed, openBalanceModal, closeBalanceModal, closeBalanceModalOnBg, renderBalanceModal, recordTx, saveBalance, openBonusModal, closeBonusModal, closeBonusModalOnBg, showTab, selectZone, selectBonusZone, getInputBet, setQuickBet, setBetMax, placeBet, clearBet, rebet, updateUI, deal, clearTable, calcDragonBonus, loadStats, saveStats, recordGame, renderRoadMapGame, resetStats, showToast, getAudioCtx, makeNoiseBuf, playNode, playDealSound, playChipSound, playChipSelectSound, playZoneSelectSound, playNaturalSound, playClearBetsSound, playWinSound, playLossSound, startMusic, stopMusic, toggleSfx, toggleMusic };
 window.RCG['baccarat'].__bal = function () { return balance; };
 window.RCG['baccarat'].__bal_set = function (v) { balance = v; };
 window.RCG['baccarat'].destroy = function () {

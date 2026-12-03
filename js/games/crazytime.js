@@ -77,7 +77,7 @@
   function $(id) { return document.getElementById(id); }
   function fmt(n) { return window.RC_FMT(n); }
   function fmtText(n) { return Number(n || 0).toLocaleString('de-DE', { maximumFractionDigits: 0 }); }
-  function fmtCT(n) { return Number(n || 0).toLocaleString('de-DE', { maximumFractionDigits: 0 }) + (window.RC_CUR || ''); }
+  function fmtCT(n) { return window.RC_FMT ? window.RC_FMT(n) : (Number(n || 0).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.') + (window.RC_CUR || '')); }
   function sleep(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
   function rng(n) { return Math.floor(Math.random() * n); }
   function pick(arr) { return arr[rng(arr.length)]; }

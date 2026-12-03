@@ -322,6 +322,11 @@ function setBettingLocked(locked){
     el.setAttribute('aria-disabled', locked?'true':'false');
     el.classList.toggle('is-disabled', locked);
   });
+  const clearBtn=document.getElementById('pk-clear-table-btn');
+  if(clearBtn){
+    clearBtn.disabled=locked;
+    clearBtn.classList.toggle('is-disabled', locked);
+  }
 }
 
 const MAX_BB = 25000, MAX_SIDE = 10000;
@@ -388,8 +393,13 @@ async function playerMove(mult){ if (!RC.inPlay()) { return; }
 
   if(stage==='preflop'){
     if(mult===4){
-      draw(1); flop=draw(3); draw(1); turn=draw(1); draw(1); river=draw(1);
-      await appendCards('tableCards',[...flop,...turn,...river]);
+      // Preflop 4×: reveal the flop, pause two seconds, then reveal turn+river.
+      draw(1); flop=draw(3);
+      await appendCards('tableCards',flop);
+      updateCombo(true);
+      await pokerSleep(2000);
+      draw(1); turn=draw(1); draw(1); river=draw(1);
+      await appendCards('tableCards',[...turn,...river]);
       updateCombo(true);
       stage='showdown';
       await finishGame();
@@ -482,6 +492,8 @@ async function foldGame(){
   updateCombo(true);
   const sideText = sidePayout > 0 ? ' · Боковые ставки: +' + fmtMoney(sidePayout) : '';
   setResult('Вы сбросили карты' + sideText, sidePayout > 0 ? 'result-push' : 'result-loss');
+  const foldNet=sidePayout-totalBet;
+  if(foldNet!==0 && window.RCShowResult) window.RCShowResult('POKER',foldNet,'Фолд',foldNet>0?'win':'loss');
   setTimeout(showNewGameBtn,500);
 }
 
@@ -547,6 +559,7 @@ async function finishGame(){
   pokerStats.rounds.unshift({n:(pokerStats.games||1),pHand:pEv.name,dHand:dEv.name,outcome:playerWins?'win':tie?'push':'loss',payout:totalWin});
   if(pokerStats.rounds.length>80) pokerStats.rounds=pokerStats.rounds.slice(0,80);
   savePokerStats();
+  if(netPnl!==0 && window.RCShowResult) window.RCShowResult('POKER',netPnl,msgs.join(' · '),netPnl>0?'win':'loss');
   setTimeout(showNewGameBtn,700);
 }
 
@@ -569,6 +582,20 @@ function showNewGameBtn(){
       startGame();
     }
   }]);
+}
+
+function clearTable(){
+  if(stage==='dealing'||stage==='preflop'||stage==='flop'||stage==='turn_river'||stage==='showdown') return;
+  renderCards('playerCards',[],'deal');
+  renderCards('botCards',[],'deal');
+  renderCards('tableCards',[],'deal');
+  playerCards=[]; botCards=[]; flop=[]; turn=[]; river=[];
+  document.getElementById('pk-playerCombo').textContent='';
+  document.getElementById('pk-playerCombo').className='combo-display';
+  document.getElementById('pk-dealerCombo').textContent='';
+  document.getElementById('pk-dealerCombo').className='combo-display';
+  setResult('<span style="color:rgba(201,168,76,0.3);font-style:italic;">Сделайте ставку и нажмите «Раздать»</span>','');
+  showNewGameBtn();
 }
 
 // ==================== STATS ====================
@@ -873,7 +900,7 @@ updateUI();
 
 window.addEventListener('rc:reset', function(){ pokerStats = {}; txHistory = []; });
 window.RCG = window.RCG || {};
-window.RCG['poker'] = { openBalanceModal, closeBalanceModal, closeBMOnBg, renderBalanceModal, recordTx, saveBalance, updateUI, fmtMoney, showTab, createDeck, draw, renderCards, revealBotCards, evaluateHand, compareHands, evaluateUltimate, setResult, updateCombo, updateStakeBar, clearActions, lockActions, showActions, appendCards, startGame, playerMove, foldGame, finishGame, showNewGameBtn, savePokerStats, resetStats, showToast, getAudioCtx, playCardSound, playChipSound, playWinSound, startMusic, stopMusic, toggleSfx, toggleMusic };
+window.RCG['poker'] = { openBalanceModal, closeBalanceModal, closeBMOnBg, renderBalanceModal, recordTx, saveBalance, updateUI, fmtMoney, showTab, createDeck, draw, renderCards, revealBotCards, evaluateHand, compareHands, evaluateUltimate, setResult, updateCombo, updateStakeBar, clearActions, lockActions, showActions, appendCards, startGame, playerMove, foldGame, finishGame, showNewGameBtn, clearTable, savePokerStats, resetStats, showToast, getAudioCtx, playCardSound, playChipSound, playWinSound, startMusic, stopMusic, toggleSfx, toggleMusic };
 window.RCG['poker'].__bal = function () { return casinoBalance; };
 window.RCG['poker'].__bal_set = function (v) { casinoBalance = v; };
 window.RCG['poker'].destroy = function () {

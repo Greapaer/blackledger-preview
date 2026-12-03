@@ -470,12 +470,12 @@
   box-sizing: border-box !important;
 }
 #screen-videopoker #vp-tab-game .vp-hand-cards > .playing-card.vp-flip {
-  border-radius: 7px !important;
+  border-radius: 0 !important;
   background: transparent !important;
   box-shadow: 0 3px 10px rgba(0,0,0,.36) !important;
 }
 #screen-videopoker #vp-tab-game .vp-flip .card-face {
-  border-radius: inherit !important;
+  border-radius: 0 !important;
   overflow: hidden !important;
 }
 #screen-videopoker #vp-tab-game .vp-flip .card-front {
@@ -486,7 +486,7 @@
 }
 #screen-videopoker #vp-tab-game .vp-flip .card-back {
   border: 1px solid rgba(228,200,121,.54) !important;
-  border-radius: inherit !important;
+  border-radius: 0 !important;
 }
 #screen-videopoker #vp-tab-game .vp-flip .card-corner-top,
 #screen-videopoker #vp-tab-game .vp-flip .card-corner-bottom {

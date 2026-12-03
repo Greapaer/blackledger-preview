@@ -11,8 +11,18 @@
       return l === 'en' ? 'en-US' : l === 'tr' ? 'tr-TR' : 'ru-RU';
     } catch (e) { return 'ru-RU'; }
   };
+  // Currency amounts are intentionally locale-independent: thousands use a dot
+  // (81.400), and the SVG mark always comes before the number.
+  window.RC_NUM = function (n) {
+    var value = Number(n);
+    if (!isFinite(value)) value = 0;
+    var sign = value < 0 ? '-' : '';
+    var text = String(Math.round(Math.abs(value)));
+    text = text.replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+    return sign + text;
+  };
   window.RC_FMT = function (n) {
-    return Number(n || 0).toLocaleString(window.RC_LOCALE()) + (window.RC_CUR || '');
+    return (window.RC_CUR || '') + ' ' + window.RC_NUM(n);
   };
 
   var BAL_KEY = 'casinoBalance';

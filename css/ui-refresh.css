@@ -532,3 +532,154 @@ button:disabled { cursor: not-allowed; }
     transition-duration: .001ms !important;
   }
 }
+
+/* ===========================================================
+   14. TABLE CLEAR + PLAYING-CARD / RESULT REFINEMENTS
+   =========================================================== */
+#rc-stage .felt-table { position: relative !important; }
+#rc-stage .table-clear-btn {
+  position: absolute !important; top: 9px !important; right: 9px !important; z-index: 24 !important;
+  display: inline-flex !important; align-items: center !important; justify-content: center !important;
+  width: 38px !important; height: 38px !important; min-width: 38px !important; min-height: 38px !important;
+  padding: 0 !important; border: 1px solid rgba(214,179,101,.42) !important; border-radius: 9px !important;
+  background: rgba(4,8,7,.72) !important; color: var(--ui-gold-hi) !important; cursor: pointer !important;
+  box-shadow: 0 4px 14px rgba(0,0,0,.38), inset 0 1px 0 rgba(255,255,255,.08) !important;
+  backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+}
+#rc-stage .table-clear-btn:hover:not(:disabled) { border-color: var(--ui-gold) !important; background: rgba(214,179,101,.14) !important; }
+#rc-stage .table-clear-btn:disabled { opacity: .42 !important; cursor: not-allowed !important; }
+#rc-stage .table-clear-btn svg { width: 20px !important; height: 20px !important; display: block !important; }
+
+/* Blackjack: a readable, intentional empty-hand design instead of hollow boxes. */
+#rc-stage #screen-blackjack #bj-hand-add-right {
+  display: inline-flex !important; flex-direction: column !important; align-items: center !important; justify-content: center !important;
+  width: auto !important; min-width: 82px !important; height: 48px !important; min-height: 48px !important;
+  gap: 1px !important; padding: 5px 10px !important; border-radius: 11px !important;
+}
+#rc-stage #screen-blackjack #bj-hand-add-right .hand-add-plus { font-size: 17px !important; line-height: 1 !important; }
+#rc-stage #screen-blackjack #bj-hand-add-right .hand-add-label { font-size: 10px !important; letter-spacing: .03em !important; text-transform: uppercase !important; line-height: 1.05 !important; white-space: normal !important; }
+#rc-stage #screen-blackjack .hand-stage { grid-template-columns: minmax(0,1fr) 88px !important; align-items: start !important; }
+#rc-stage #screen-blackjack .bj-ghost-card {
+  position: relative !important; flex: 0 0 clamp(40px,4.8vw,58px) !important; width: clamp(40px,4.8vw,58px) !important;
+  aspect-ratio: .69 !important; margin: 2px !important; border: 1.5px dashed rgba(214,179,101,.44) !important;
+  border-radius: 8px !important; background: linear-gradient(145deg,rgba(255,255,255,.045),rgba(214,179,101,.035)) !important;
+  color: rgba(214,179,101,.32) !important; display: inline-flex !important; align-items: center !important; justify-content: center !important;
+  font-size: clamp(15px,1.5vw,22px) !important; box-sizing: border-box !important;
+}
+#rc-stage #screen-blackjack .split-hand .cards-row { overflow: visible !important; }
+#rc-stage #screen-blackjack .bj-idle-single { min-height: 98px !important; padding: 6px !important; }
+#rc-stage #screen-blackjack .split-hand-result {
+  min-height: 1.45em !important; margin-top: 5px !important; padding: 2px 3px !important; border-radius: 6px !important;
+  color: var(--ui-gold-hi) !important; background: rgba(0,0,0,.18) !important; z-index: 8 !important; position: relative !important;
+  text-align: center !important; line-height: 1.2 !important; overflow-wrap: anywhere !important;
+}
+#rc-stage #screen-blackjack .split-hand-label, #rc-stage #screen-blackjack .split-hand-bet { z-index: 8 !important; }
+
+@media (max-width: 760px) {
+  #rc-stage .table-clear-btn { top: 7px !important; right: 7px !important; width: 35px !important; height: 35px !important; min-width: 35px !important; min-height: 35px !important; }
+  #rc-stage .table-clear-btn svg { width: 18px !important; height: 18px !important; }
+  #rc-stage #screen-blackjack #bj-hand-add-right { min-width: 54px !important; height: 46px !important; min-height: 46px !important; padding: 4px 5px !important; border-radius: 10px !important; }
+  #rc-stage #screen-blackjack #bj-hand-add-right .hand-add-plus { font-size: 15px !important; }
+  #rc-stage #screen-blackjack #bj-hand-add-right .hand-add-label { font-size: 8.5px !important; letter-spacing: 0 !important; }
+  #rc-stage #screen-blackjack .hand-stage { grid-template-columns: minmax(0,1fr) 58px !important; gap: 5px !important; }
+  #rc-stage #screen-blackjack #bj-tab-game #bj-player-hands-container > .split-container { grid-template-columns: repeat(3,minmax(0,1fr)) !important; gap: 5px !important; }
+  #rc-stage #screen-blackjack #bj-tab-game #bj-player-hands-container[data-hands="1"] > .split-container,
+  #rc-stage #screen-blackjack #bj-tab-game #bj-player-hands-container[data-hands="2"] > .split-container { grid-template-columns: repeat(2,minmax(0,1fr)) !important; }
+  #rc-stage #screen-blackjack .split-hand { padding: 23px 5px 7px !important; border-radius: 9px !important; overflow: visible !important; }
+  #rc-stage #screen-blackjack .split-hand .split-hand-label { padding-right: 21px !important; font-size: .62rem !important; margin-right: 0 !important; }
+  #rc-stage #screen-blackjack .split-hand .cards-row { gap: 3px !important; min-height: 94px !important; }
+  #rc-stage #screen-blackjack .bj-ghost-card { width: clamp(48px,12.5vw,60px) !important; max-width: none !important; flex-basis: clamp(48px,12.5vw,60px) !important; }
+  #rc-stage #screen-blackjack #bj-tab-game #bj-player-hands-container .split-hand .cards-row > .playing-card {
+    width: 60px !important; max-width: none !important; min-width: 60px !important; flex-basis: 60px !important; flex-shrink: 1 !important;
+  }
+  #rc-stage #screen-blackjack .hand-stage:has(> #bj-hand-add-right[hidden]) { grid-template-columns: minmax(0,1fr) !important; }
+  #rc-stage #screen-blackjack .bj-ghost-card { max-width: none !important; }
+}
+
+/* Baccarat: centered hands, no automatic rule popup. */
+#rc-stage #screen-baccarat .bk-decision-explainer { display: none !important; }
+#rc-stage #screen-baccarat .hand-row {
+  display: grid !important; grid-template-columns: minmax(0,1fr) minmax(0,1fr) !important;
+  justify-content: center !important; align-items: start !important; gap: 12px !important; width: 100% !important;
+}
+#rc-stage #screen-baccarat .hand-row > div[style*="width:1px"] { display: none !important; }
+#rc-stage #screen-baccarat #bk-tab-game .hand-row .hand-area { width: 100% !important; min-width: 100% !important; max-width: none !important; text-align: center !important; display: flex !important; flex-direction: column !important; align-items: center !important; flex: 1 1 0 !important; justify-self: stretch !important; align-self: stretch !important; }
+#rc-stage #screen-baccarat .cards-row { width: 100% !important; margin-inline: auto !important; justify-content: center !important; align-content: center !important; }
+#rc-stage #screen-baccarat .hand-row > div[style*="width:1px"] { min-height: 92px !important; align-self: stretch !important; }
+
+/* Video Poker: same white-card language as Blackjack, square outlines, larger faces. */
+#rc-stage #screen-videopoker .vp-hand-cards { gap: clamp(3px,.55vw,8px) !important; overflow: visible !important; }
+#rc-stage #screen-videopoker .vp-hand.main-hand .vp-hand-cards > .playing-card {
+  width: clamp(58px,6.4vw,82px) !important; flex-basis: clamp(58px,6.4vw,82px) !important;
+  border-radius: 0 !important; max-width: calc((100% - 20px)/5) !important;
+}
+#rc-stage #screen-videopoker .vp-flip, #rc-stage #screen-videopoker .vp-flip .card-face, #rc-stage #screen-videopoker .vp-flip .card-front, #rc-stage #screen-videopoker .vp-flip .card-back { border-radius: 0 !important; }
+#rc-stage #screen-videopoker .vp-flip .card-front { background: #fff !important; border: 1px solid #d8d1c4 !important; color: #141414 !important; }
+#rc-stage #screen-videopoker .vp-flip .card-corner-top, #rc-stage #screen-videopoker .vp-flip .card-corner-bottom {
+  font-size: clamp(12px,.85vw,17px) !important; font-weight: 800 !important; line-height: .95 !important; font-family: 'Golos Text','Segoe UI',system-ui,sans-serif !important;
+}
+#rc-stage #screen-videopoker .vp-flip .card-suit-center { font-size: clamp(20px,2.5vw,34px) !important; line-height: 1 !important; }
+#rc-stage #screen-videopoker .vp-note { display: none !important; }
+@media (max-width: 760px) {
+  #rc-stage #screen-videopoker .vp-hand.main-hand .vp-hand-cards > .playing-card { width: clamp(50px,13.4vw,62px) !important; flex-basis: clamp(50px,13.4vw,62px) !important; }
+  #rc-stage #screen-videopoker .vp-flip .card-corner-top, #rc-stage #screen-videopoker .vp-flip .card-corner-bottom { font-size: clamp(11px,1.5vw,14px) !important; }
+  #rc-stage #screen-videopoker .vp-flip .card-suit-center { font-size: clamp(18px,3vw,26px) !important; }
+}
+
+/* Mobile wordmark: readable without crowding the top-right controls. */
+@media (max-width: 760px) {
+  #rc-stage .rc-screen > .top-bar :is(.top-bar-title,.top-bar-logo),
+  #screen-home > .top-bar :is(.top-bar-title,.top-bar-logo) {
+    display: block !important; font-size: .84rem !important; font-weight: 800 !important; letter-spacing: .075em !important; max-width: 46% !important;
+  }
+}
+
+/* ===========================================================
+   Screenshot-style transient result plaque (win / loss / push)
+   =========================================================== */
+.rc-win-overlay[hidden] { display: none !important; }
+.rc-win-overlay {
+  position: fixed !important; inset: 0 !important; z-index: 25000 !important;
+  display: flex !important; align-items: center !important; justify-content: center !important;
+  width: 100% !important; padding: 0 !important; margin: 0 !important;
+  background: rgba(0,0,0,.16) !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important;
+  opacity: 0 !important; visibility: hidden !important; transition: opacity .22s ease, visibility .22s ease !important;
+  cursor: default !important;
+}
+.rc-win-overlay.show { opacity: 1 !important; visibility: visible !important; }
+#rc-win-overlay .rc-win-card {
+  position: relative !important; left: auto !important; top: auto !important; transform: translateY(18px) !important;
+  width: 100% !important; max-width: none !important; min-height: 142px !important; padding: 27px clamp(18px,4vw,52px) !important;
+  border: 0 !important; border-top: 1px solid rgba(255,255,255,.17) !important; border-bottom: 1px solid rgba(255,255,255,.17) !important;
+  border-radius: 0 !important; text-align: center !important; overflow: hidden !important;
+  background: linear-gradient(90deg,rgba(3,7,10,.62) 0%,rgba(3,7,10,.91) 12%,rgba(3,7,10,.94) 50%,rgba(3,7,10,.91) 88%,rgba(3,7,10,.62) 100%) !important;
+  backdrop-filter: blur(11px) saturate(1.08) !important; -webkit-backdrop-filter: blur(11px) saturate(1.08) !important;
+  box-shadow: 0 12px 45px rgba(0,0,0,.38), inset 0 1px 0 rgba(255,255,255,.08) !important;
+  transition: transform .32s cubic-bezier(.16,1,.3,1) !important;
+}
+#rc-win-overlay.show .rc-win-card { transform: translateY(0) !important; }
+#rc-win-overlay .rc-win-card::before, #rc-win-overlay .rc-win-card::after { content: none !important; animation: none !important; }
+.rc-win-sparkle, .rc-win-game, .rc-win-close, .rc-win-confetti { display: none !important; }
+.rc-win-eyebrow {
+  margin: 0 0 9px !important; color: #fff !important; font-family: 'Golos Text','Segoe UI',system-ui,sans-serif !important;
+  font-size: clamp(21px,3.6vw,32px) !important; font-weight: 900 !important; letter-spacing: .12em !important; line-height: 1.05 !important; text-transform: uppercase !important; text-shadow: 0 2px 10px rgba(0,0,0,.5) !important;
+}
+#rc-win-overlay .rc-win-amount {
+  margin: 0 !important; color: var(--ui-gold-hi,#f3e3b0) !important; -webkit-text-fill-color: currentColor !important;
+  background: none !important; filter: drop-shadow(0 3px 12px rgba(0,0,0,.45)) !important;
+  font-family: 'Golos Text','Segoe UI',system-ui,sans-serif !important; font-size: clamp(32px,5.5vw,52px) !important; font-weight: 900 !important; line-height: 1 !important; letter-spacing: -.015em !important; font-variant-numeric: tabular-nums !important;
+  display: flex !important; align-items: center !important; justify-content: center !important; gap: 8px !important; flex-wrap: nowrap !important;
+}
+#rc-win-overlay .rc-win-amount .rc-cur { width: .7em !important; height: .7em !important; margin-left: 0 !important; margin-right: 0 !important; vertical-align: baseline !important; color: currentColor !important; -webkit-text-fill-color: currentColor !important; }
+#rc-win-overlay.is-loss .rc-win-amount { color: #ff7f68 !important; -webkit-text-fill-color: #ff7f68 !important; }
+#rc-win-overlay.is-push .rc-win-amount { color: var(--ui-gold-hi,#f3e3b0) !important; -webkit-text-fill-color: var(--ui-gold-hi,#f3e3b0) !important; }
+#rc-win-overlay .rc-win-detail { min-height: 0 !important; margin: 8px 0 0 !important; color: rgba(233,228,218,.75) !important; font-size: .86rem !important; line-height: 1.25 !important; }
+@media (max-width: 620px) {
+  #rc-win-overlay .rc-win-card { min-height: 122px !important; padding: 22px 14px !important; }
+  .rc-win-eyebrow { font-size: clamp(18px,5.8vw,26px) !important; letter-spacing: .09em !important; }
+  #rc-win-overlay .rc-win-amount { font-size: clamp(29px,9vw,42px) !important; gap: 6px !important; }
+  #rc-win-overlay .rc-win-detail { font-size: .78rem !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rc-win-card, .rc-win-overlay { transition: none !important; }
+}

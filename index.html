@@ -33,9 +33,9 @@
 <link rel="stylesheet" href="css/ux-final-pass.css?v=4">
 <link rel="stylesheet" href="css/interaction-fixes.css?v=1">
 <link rel="stylesheet" href="css/mobile-overhaul.css?v=2">
-<link rel="stylesheet" href="css/requested-ui-fix.css?v=2">
+<link rel="stylesheet" href="css/requested-ui-fix.css?v=3">
 <link rel="stylesheet" href="css/poker-fixes.css">
-<link rel="stylesheet" href="css/ui-refresh.css?v=2">
+<link rel="stylesheet" href="css/ui-refresh.css?v=4">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="rc-cur-m" viewBox="0 0 24 24"><path d="M4 20V4l8 12 8-12v16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol></svg>
@@ -320,6 +320,9 @@
 
     <!-- Felt Table -->
     <div class="felt-table">
+      <button type="button" class="table-clear-btn" id="bj-clear-table-btn" aria-label="Очистить стол" title="Очистить стол" onclick="RCG['blackjack'].clearTable()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14.5 3.5 6 6M15.5 4.5l-8.2 8.2M6.8 11.8l6 6M4 20c2.4-.5 4.4-1.2 6-2.4l2.1-2.1-3.5-3.5-2.1 2.1C5.2 15.6 4.5 17.6 4 20Z"/></svg>
+      </button>
       <!-- Dealer -->
       <div class="hand-area">
         <div class="hand-label">Дилер</div>
@@ -337,7 +340,7 @@
             <div class="cards-row" id="bj-player-cards"></div>
             <div class="score-display" id="bj-player-score"></div>
           </div>
-          <button type="button" class="hand-add-btn" id="bj-hand-add-right" aria-label="Добавить руку" onclick="RCG['blackjack'].addHand()">+</button>
+          <button type="button" class="hand-add-btn" id="bj-hand-add-right" aria-label="Добавить руку: +1 рука" title="Добавить одну руку" onclick="RCG['blackjack'].addHand()"><span class="hand-add-plus">+</span><span class="hand-add-label">1 рука</span></button>
         </div>
       </div>
 
@@ -356,10 +359,10 @@
       <div class="ultimate-area">
         <div class="ultimate-info">
           <div class="ultimate-title">♦ Ultimate Bonus</div>
-          <div class="ultimate-desc">Одна боковая ставка на весь раунд, независимо от количества рук</div>
+          <div class="ultimate-desc">Боковая ставка за каждую руку, в том числе при выборе 2–3 рук</div>
         </div>
         <div class="ultimate-input-wrap">
-          <span class="bet-input-sublabel">Ultimate · весь раунд (<span class="rc-cur"><svg viewBox="0 0 24 24"><use href="#rc-cur-m"/></svg></span>)</span>
+          <span class="bet-input-sublabel">Ultimate · за руку (<span class="rc-cur"><svg viewBox="0 0 24 24"><use href="#rc-cur-m"/></svg></span>)</span>
           <input class="ultimate-input" type="number" inputmode="numeric" pattern="[0-9]*" id="bj-ultimateInput" min="0" placeholder="0" />
         </div>
         <button class="ultimate-info-btn" onclick="RCG['blackjack'].openBonusModal()">ℹ Таблица выплат</button>
@@ -596,6 +599,9 @@
 
       <!-- Felt table -->
       <div class="felt-table">
+        <button type="button" class="table-clear-btn" id="pk-clear-table-btn" aria-label="Очистить стол" title="Очистить стол" onclick="RCG['poker'].clearTable()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14.5 3.5 6 6M15.5 4.5l-8.2 8.2M6.8 11.8l6 6M4 20c2.4-.5 4.4-1.2 6-2.4l2.1-2.1-3.5-3.5-2.1 2.1C5.2 15.6 4.5 17.6 4 20Z"/></svg>
+        </button>
         <div class="hand-section">
           <div class="hand-label">Дилер</div>
           <div class="cards-row" id="pk-botCards"></div>
@@ -1087,6 +1093,9 @@
   <div class="game-wrapper">
 
     <div class="felt-table">
+      <button type="button" class="table-clear-btn" id="bk-clear-table-btn" aria-label="Очистить стол" title="Очистить стол" onclick="RCG['baccarat'].clearTable()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14.5 3.5 6 6M15.5 4.5l-8.2 8.2M6.8 11.8l6 6M4 20c2.4-.5 4.4-1.2 6-2.4l2.1-2.1-3.5-3.5-2.1 2.1C5.2 15.6 4.5 17.6 4 20Z"/></svg>
+      </button>
       <div class="hand-row">
         <div class="hand-area">
           <div class="hand-label">Игрок</div>
@@ -1099,11 +1108,6 @@
           <div class="cards-row" id="bk-banker-cards"></div>
           <div class="score-display" id="bk-banker-score"></div>
         </div>
-      </div>
-      <div class="bk-decision-explainer" aria-live="polite">
-        <div class="bk-decision-heading">Почему берётся карта</div>
-        <div class="bk-decision-line" id="bk-player-decision"></div>
-        <div class="bk-decision-line" id="bk-banker-decision"></div>
       </div>
       <div class="result-msg" id="bk-result-msg" aria-live="polite"></div>
     </div>
@@ -1345,7 +1349,6 @@
           <tr><td>Пара J+</td><td>1×</td></tr>
         </table>
       </div>
-      <div class="vp-note">Выплаты указаны за ставку на руку в режиме максимальной ставки (5 кредитов).</div>
     </aside>
   </div>
 </div>
@@ -1647,14 +1650,7 @@
 
 <div class="pf-lang"><span>Язык</span><button class="pf-lang-btn" data-lang="ru" onclick="RCI18N.set('ru')">RU</button><button class="pf-lang-btn" data-lang="en" onclick="RCI18N.set('en')">EN</button><button class="pf-lang-btn" data-lang="tr" onclick="RCI18N.set('tr')">TR</button></div>
 
-<div class="pf-settings">
-  <div class="section-label">Настройки</div>
-  <button class="pf-settings-row" id="rc-cardflip-btn" aria-pressed="true" onclick="RC_CARDFLIP.toggle(); RC_CARDFLIP.updateUI();">
-    <span class="pf-settings-label">Переворачивать карты при раздаче</span>
-    <span class="pf-settings-switch" id="rc-cardflip-state">Вкл</span>
-  </button>
-</div>
-
+    <!-- Settings removed from profile. -->
     <!-- Табы -->
     <nav class="pf-tabs">
       <button class="pf-tab active" onclick="RCG.profile.showTab('stats', this)">Статистика</button>
@@ -1738,27 +1734,23 @@
 
 <div id="rc-toast"></div>
 
-<div id="rc-win-overlay" class="rc-win-overlay" hidden role="dialog" aria-modal="true" aria-live="polite">
+<div id="rc-win-overlay" class="rc-win-overlay" hidden role="status" aria-live="polite">
   <div class="rc-win-card">
-    <div class="rc-win-sparkle" aria-hidden="true">✦</div>
     <div class="rc-win-eyebrow" id="rc-win-eyebrow">ВЫ ВЫИГРАЛИ</div>
-    <div class="rc-win-game" id="rc-win-game">BLACK LEDGER</div>
     <div class="rc-win-amount" id="rc-win-amount">+0</div>
     <div class="rc-win-detail" id="rc-win-detail"></div>
-    <button type="button" class="rc-win-close" id="rc-win-close">ПРОДОЛЖИТЬ</button>
   </div>
-  <div class="rc-win-confetti" aria-hidden="true"></div>
 </div>
 
 <!-- Yandex Games SDK (relative path: required when the archive is uploaded to the Developer Console) -->
 <script src="/sdk.js"></script>
 <script src="js/wallet.js"></script>
 <script src="js/profile.js"></script>
-<script src="js/i18n-tr.js?v=3"></script>
-<script src="js/i18n.js?v=3"></script>
+<script src="js/i18n-tr.js?v=4"></script>
+<script src="js/i18n.js?v=4"></script>
 <script src="js/bonus.js"></script>
-<script src="js/app.js?v=13"></script>
-<script src="js/win-overlay.js?v=2"></script>
+<script src="js/app.js?v=14"></script>
+<script src="js/win-overlay.js?v=3"></script>
 <script src="js/sfx.js"></script>
 <script src="js/cardflip.js"></script>
 <script src="js/final-ui-fixes.js?v=1"></script>

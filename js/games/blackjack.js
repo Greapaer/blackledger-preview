@@ -29,7 +29,8 @@ let currentHandIndex = 0;
 let lastBet = 0;
 let lastUltimateBet = 0;
 let roundBet = 0;
-let roundUltimateBet = 0;
+let roundUltimateBet = 0; // per original hand, not per round
+let roundHandCount = 0;
 let isSplit = false;
 let isAceSplit = false;
 let plannedHands = 1;        // 1..3 hands chosen before the deal
@@ -143,7 +144,8 @@ function setQuickBet(val) { document.getElementById('bj-betInput').value = val; 
 function setBetMax() {
   const ubet = Math.max(0, parseInt(document.getElementById('bj-ultimateInput').value) || 0);
   const hands = Math.max(1, plannedHands);
-  document.getElementById('bj-betInput').value = Math.max(0, Math.floor((balance - ubet) / hands));
+  // Main bet and Ultimate are charged separately for every original hand.
+  document.getElementById('bj-betInput').value = Math.max(0, Math.floor(balance / hands - ubet));
 }
 
 function updateHandControls() {
@@ -158,6 +160,11 @@ function updateHandControls() {
     btn.disabled = !show || full;
     btn.classList.toggle('is-disabled', !show || full);
   });
+  const clearBtn = document.getElementById('bj-clear-table-btn');
+  if (clearBtn) {
+    clearBtn.disabled = gameInProgress;
+    clearBtn.classList.toggle('is-disabled', gameInProgress);
+  }
 }
 
 function clearFinishedRound(resetPlan) {
@@ -170,6 +177,7 @@ function clearFinishedRound(resetPlan) {
   isAceSplit = false;
   roundBet = 0;
   roundUltimateBet = 0;
+  roundHandCount = 0;
   roundOpened = false;
   originalPreSplitCards = [];
   splitCounts = Object.create(null);
@@ -191,6 +199,12 @@ function flushRoundClearTimer() {
   if (!gameInProgress) clearFinishedRound(false);
 }
 
+function clearTable() {
+  if (gameInProgress) return;
+  if (roundClearTimer) { clearTimeout(roundClearTimer); roundClearTimer = null; }
+  clearFinishedRound(false);
+}
+
 function addHand() {
   if (gameInProgress) return;
   flushRoundClearTimer();
@@ -198,6 +212,7 @@ function addHand() {
   plannedHands += 1;
   renderIdleHands();
   sfx('chip');
+  showToast('Добавлена одна рука');
 }
 
 function resetHands() {
@@ -231,7 +246,7 @@ function renderIdleHands() {
   if (isSplit) {
     rebuildSplitUI();
   } else {
-    container.innerHTML = '<div class="cards-row" id="bj-player-cards"></div><div class="score-display" id="bj-player-score"></div>';
+    container.innerHTML = '<div class="cards-row bj-idle-single" id="bj-player-cards"><span class="bj-ghost-card" aria-hidden="true">♠</span><span class="bj-ghost-card" aria-hidden="true">♦</span></div><div class="score-display" id="bj-player-score"></div>';
   }
   updateHandControls();
 }
@@ -345,6 +360,7 @@ function setActions(html) { document.getElementById('bj-action-row').innerHTML =
 function rebuildSplitUI() {
   const container = document.getElementById('bj-player-hands-container');
   container.dataset.hands = String(playerHands.length);
+  container.dataset.idle = gameInProgress ? '0' : '1';
   let html = '<div class="split-container">';
   for (let i = 0; i < playerHands.length; i++) {
     const active = gameInProgress && i === currentHandIndex;
@@ -355,7 +371,7 @@ function rebuildSplitUI() {
         ${!gameInProgress ? `<button type="button" class="split-hand-remove" aria-label="Убрать руку ${i + 1}" title="Убрать руку" onclick="RCG['blackjack'].removeHand(${i})">×</button>` : ''}
         <div class="split-hand-label">Рука ${i + 1}</div>
         <div class="split-hand-bet" id="bj-hand-bet-${i}">${betLabel}</div>
-        <div class="cards-row" id="bj-hand-cards-${i}"></div>
+        <div class="cards-row" id="bj-hand-cards-${i}">${!gameInProgress ? '<span class="bj-ghost-card" aria-hidden="true">♠</span><span class="bj-ghost-card" aria-hidden="true">♦</span>' : ''}</div>
         <div class="score-display" id="bj-hand-score-${i}"></div>
         <div id="bj-hand-result-${i}" class="split-hand-result"></div>
       </div>`;
@@ -415,8 +431,9 @@ async function startGame() { if (!RC.inPlay()) { return; }
   const ubet = Math.max(0, parseInt(document.getElementById('bj-ultimateInput').value) || 0);
   const handCount = Math.max(1, Math.min(MAX_PLANNED_HANDS, plannedHands));
 
-  if (bet < 10) { showToast('Минимальная ставка: 10' + (window.RC_CUR || '')); return; }
-  if (bet * handCount + ubet > balance) { showToast('Недостаточно средств'); return; }
+  if (bet < 10) { showToast('Минимальная ставка: ' + (window.RC_FMT ? window.RC_FMT(10) : '10' + (window.RC_CUR || ''))); return; }
+  // Ultimate Bonus is a separate stake on every selected hand.
+  if (bet * handCount + ubet * handCount > balance) { showToast('Недостаточно средств'); return; }
   if (gameInProgress) return;
   if (roundClearTimer) { clearTimeout(roundClearTimer); roundClearTimer = null; }
 
@@ -432,12 +449,13 @@ async function startGame() { if (!RC.inPlay()) { return; }
   originalPreSplitCards = [];
   roundBet = bet * handCount;
   roundUltimateBet = ubet;
+  roundHandCount = handCount;
   roundOpened = false;
-  balance -= roundBet + ubet;
+  balance -= roundBet + roundUltimateBet * handCount;
   updateUI();
   sfx('chip');
 
-  if (ubet > 0) recordTx('Блэкджек — Ultimate Bonus ставка', -ubet);
+  if (ubet > 0) recordTx('Блэкджек — Ultimate Bonus ставка' + (handCount > 1 ? ' (' + handCount + ' руки)' : ''), -ubet * handCount);
   recordTx('Блэкджек — ставка' + (handCount > 1 ? ' (' + handCount + ' руки)' : ''), -roundBet);
 
   // Reset board
@@ -496,11 +514,12 @@ async function startGame() { if (!RC.inPlay()) { return; }
   await waitForPlayerCardFlips(playerContainer);
 
   updateSplitScores();
-  // Capture the original hand once per round for the single Ultimate Bonus side bet.
-  // A 2–3 hand deal is still one round, so this must never be repeated per hand.
-  if (!originalPreSplitCards.length && playerHands[0]) {
-    originalPreSplitCards = [...playerHands[0].cards];
+  // Every original hand has its own Ultimate Bonus. Store the original two
+  // cards before any split changes the hand, and never count split children twice.
+  for (let i = 0; i < playerHands.length; i++) {
+    playerHands[i].ultimateCards = [...playerHands[i].cards];
   }
+  if (playerHands[0]) originalPreSplitCards = [...playerHands[0].cards];
 
   if (isSplit) {
     for (let i = 0; i < handCount; i++) {
@@ -716,11 +735,7 @@ async function doSplit() { if (!RC.inPlay()) { return; }
     return;
   }
 
-  if (!originalPreSplitCards.length || !isSplit) {
-    // This is the single original two-card hand used for the round's
-    // Ultimate Bonus evaluation; split hands never create side-bets.
-    originalPreSplitCards = [...hand.cards];
-  }
+  // Split children inherit no separate Ultimate Bonus; only original hands pay.
   isSplit = true;
   splitCounts[splitGroupId] = groupSplitCount + 1;
   hand.splitGroupId = splitGroupId;
@@ -876,16 +891,28 @@ async function finishSplitGame() {
   updateUI();
   updateScores(true);
 
-  // Ultimate Bonus is evaluated on the original 2 cards (before split)
-  if (roundUltimateBet > 0 && originalPreSplitCards.length >= 2) {
-    const bonusPayout = calcUltimateBonus(originalPreSplitCards, dealerHand, roundUltimateBet);
-    totalPnl -= roundUltimateBet;            // the side bet stake is always part of the result
-    if (bonusPayout > 0) {
-      balance += bonusPayout;
-      const net = bonusPayout - roundUltimateBet;
-      recordTx('Блэкджек — Ultimate Bonus выплата (сплит)', bonusPayout);
-      totalPnl += bonusPayout;
-      showToast(`♦ Ultimate Bonus: +${fmtMoney(net)}`);
+  // Ultimate Bonus is evaluated once per original hand, before any split.
+  // Split children share that original hand's side bet and never add another stake.
+  if (roundUltimateBet > 0) {
+    const seenGroups = new Set();
+    let ultimatePayout = 0;
+    playerHands.forEach(function (h) {
+      const cards = Array.isArray(h.ultimateCards) ? h.ultimateCards : null;
+      if (!cards || cards.length < 2) return;
+      const groupId = Number.isInteger(h.splitGroupId) ? h.splitGroupId : 0;
+      if (seenGroups.has(groupId)) return;
+      seenGroups.add(groupId);
+      const payout = calcUltimateBonus(cards, dealerHand, roundUltimateBet);
+      totalPnl -= roundUltimateBet;
+      if (payout > 0) {
+        balance += payout;
+        totalPnl += payout;
+        ultimatePayout += payout;
+        recordTx('Блэкджек — Ultimate Bonus выплата', payout);
+      }
+    });
+    if (ultimatePayout > 0) {
+      showToast(`♦ Ultimate Bonus: +${fmtMoney(ultimatePayout - roundUltimateBet * seenGroups.size)}`);
       updateUI();
     }
   }
@@ -894,6 +921,7 @@ async function finishSplitGame() {
   const cls = totalPnl > 0 ? 'result-win' : totalPnl < 0 ? 'result-loss' : 'result-push';
   sfx(totalPnl > 0 ? 'win' : totalPnl < 0 ? 'lose' : 'push');
   setResult(`<div><div class="result-text ${cls}">Раунд завершён</div><div style="font-size:0.95rem;margin-top:4px;color:${totalPnl>=0?'var(--green-win)':'var(--red)'}">${pnlStr}</div></div>`);
+  if (totalPnl !== 0 && window.RCShowResult) window.RCShowResult('BLACKJACK', totalPnl, `${wins} побед · ${losses} проигрышей · ${pushes} ничьих`, totalPnl > 0 ? 'win' : 'loss');
 
   recordGame({ type: 'split', wins, losses, pushes, pnl: totalPnl });
   endRound();
@@ -952,7 +980,8 @@ async function finishGame() {
 
   let bonusPnl = 0;
   if (ubet > 0) {
-    bonusPnl = calcUltimateBonus(playerHands[0].cards, dealerHand, ubet);
+    const originalCards = Array.isArray(playerHands[0].ultimateCards) ? playerHands[0].ultimateCards : playerHands[0].cards;
+    bonusPnl = calcUltimateBonus(originalCards, dealerHand, ubet);
     if (bonusPnl > 0) {
       balance += bonusPnl;
       recordTx('Блэкджек — Ultimate Bonus выплата', bonusPnl);
@@ -965,6 +994,7 @@ async function finishGame() {
   const pnlStr = totalPnl >= 0 ? `+${fmtMoney(totalPnl)}` : fmtMoney(totalPnl);
   const bonusLine = bonusPnl > 0 ? `<div style="font-size:0.8rem;color:var(--gold);margin-top:5px;">♦ Ultimate: +${fmtMoney(bonusPnl - ubet)}</div>` : '';
   setResult(`<div><div class="result-text ${resultCls}">${resultLabel}</div><div style="font-size:0.95rem;margin-top:4px;color:${totalPnl>=0?'var(--green-win)':'var(--red)'}">${pnlStr}</div>${bonusLine}</div>`);
+  if (totalPnl !== 0 && window.RCShowResult) window.RCShowResult('BLACKJACK', totalPnl, resultLabel, totalPnl > 0 ? 'win' : 'loss');
 
   const outcome = pnl < 0 ? 'loss' : (pnl === 0 ? 'push' : (isBlackjack ? 'blackjack' : 'win'));
   if (outcome === 'blackjack') sfx('blackjack');
@@ -978,7 +1008,10 @@ async function finishGame() {
 
 function syncPending() {
   var amt = 0;
-  if (gameInProgress) { playerHands.forEach(function (h) { amt += h.bet; }); amt += roundUltimateBet; }
+  if (gameInProgress) {
+    playerHands.forEach(function (h) { amt += h.bet; });
+    amt += roundUltimateBet * (roundHandCount || (roundUltimateBet > 0 ? 1 : 0));
+  }
   RCWallet.setPending('blackjack', amt, roundOpened, balance);
 }
 
@@ -989,12 +1022,8 @@ function endRound() {
   syncPending();
   updateHandControls();
   setActions(`<button class="btn-primary" onclick="RCG['blackjack'].startGame()">Играть снова</button>`);
-  if (roundClearTimer) clearTimeout(roundClearTimer);
-  // Keep the result visible briefly, then clear the finished deal automatically.
-  roundClearTimer = setTimeout(function () {
-    roundClearTimer = null;
-    if (!gameInProgress) clearFinishedRound(false);
-  }, 2000);
+  // No automatic clearing: the table stays until the player uses the broom.
+  if (roundClearTimer) { clearTimeout(roundClearTimer); roundClearTimer = null; }
 }
 
 // ==================== ULTIMATE BONUS ====================
@@ -1288,7 +1317,7 @@ renderIdleHands();
 
 window.addEventListener('rc:reset', function(){ stats = loadStats(); txHistory = []; });
 window.RCG = window.RCG || {};
-window.RCG['blackjack'] = { cardVal, handTotal, newDeck, drawCard, isRed, fmtMoney, sleep, t, setSpeed, openBalanceModal, closeBalanceModal, closeBalanceModalOnBg, renderBalanceModal, recordTx, saveBalance, openBonusModal, closeBonusModal, closeBonusModalOnBg, showTab, setQuickBet, setBetMax, addHand, removeHand, resetHands, renderIdleHands, updateHandControls, handCardsContainer, makeCardEl, renderCardAnimated, revealHiddenCard, updateUI, setResult, setActions, rebuildSplitUI, markSplitHandDone, updateSplitScores, startGame, beginSplitPlay, updateScores, canSplit, canDouble, showPlayerActions, hit, stand, doubleDown, doSplit, advanceSplitHand, advanceHand, finishSplitGame, revealDealer, dealerPlay, finishGame, endRound, calcUltimateBonus, loadStats, saveStats, recordGame, resetStats, showToast, getAudioCtx, _loadCardSound, playCardSound, playChipSound, playWinSound, startMusic, stopMusic, toggleSfx, toggleMusic };
+window.RCG['blackjack'] = { cardVal, handTotal, newDeck, drawCard, isRed, fmtMoney, sleep, t, setSpeed, openBalanceModal, closeBalanceModal, closeBalanceModalOnBg, renderBalanceModal, recordTx, saveBalance, openBonusModal, closeBonusModal, closeBonusModalOnBg, showTab, setQuickBet, setBetMax, addHand, removeHand, resetHands, renderIdleHands, updateHandControls, clearTable, handCardsContainer, makeCardEl, renderCardAnimated, revealHiddenCard, updateUI, setResult, setActions, rebuildSplitUI, markSplitHandDone, updateSplitScores, startGame, beginSplitPlay, updateScores, canSplit, canDouble, showPlayerActions, hit, stand, doubleDown, doSplit, advanceSplitHand, advanceHand, finishSplitGame, revealDealer, dealerPlay, finishGame, endRound, calcUltimateBonus, loadStats, saveStats, recordGame, resetStats, showToast, getAudioCtx, _loadCardSound, playCardSound, playChipSound, playWinSound, startMusic, stopMusic, toggleSfx, toggleMusic };
 window.RCG['blackjack'].__bal = function () { return balance; };
 window.RCG['blackjack'].__bal_set = function (v) { balance = v; };
 window.RCG['blackjack'].destroy = function () {
