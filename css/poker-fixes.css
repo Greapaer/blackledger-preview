@@ -4,22 +4,24 @@
    Everything here intentionally wins over the earlier !important layers.
    ===================================================================== */
 
-/* ---------- BUG #1: balance plaque must not overlay anything ---------- */
+/* ---------- balance plaque: left-bottom corner ----------
+   User override: restore balance to fixed bottom-left (was temporarily static). */
 :is(#screen-blackjack,#screen-poker,#screen-roulette,#screen-baccarat,#screen-videopoker) > .top-bar-balance {
-  position: static !important;
-  inset: auto !important;
-  z-index: auto !important;
-  display: flex !important;
-  width: fit-content !important;
-  max-width: 100% !important;
-  margin: 12px auto !important;
+  position: fixed !important;
+  inset: auto auto max(12px, env(safe-area-inset-bottom, 0px)) max(12px, env(safe-area-inset-left, 0px)) !important;
+  z-index: 99999 !important;
+  display: inline-flex !important;
+  max-width: min(220px, calc(100vw - 24px)) !important;
+  margin: 0 !important;
   box-sizing: border-box !important;
 }
-/* and it is never a fixed overlay on poker either */
 #screen-poker > .top-bar-balance {
-  position: static !important;
-  inset: auto !important;
-  z-index: auto !important;
+  position: fixed !important;
+  bottom: max(12px, env(safe-area-inset-bottom, 0px)) !important;
+  left: max(12px, env(safe-area-inset-left, 0px)) !important;
+  right: auto !important;
+  top: auto !important;
+  z-index: 99999 !important;
 }
 
 /* ---------- BUG #2: stable table height ----------
