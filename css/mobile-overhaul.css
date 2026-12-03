@@ -172,7 +172,14 @@
     touch-action: manipulation;
   }
   :is(#screen-blackjack,#screen-poker,#screen-roulette,#screen-baccarat,#screen-videopoker,#screen-crazytime) button {
+    min-height: 42px !important;
     max-width: 100%;
+  }
+  :is(#screen-blackjack,#screen-poker,#screen-roulette,#screen-baccarat,#screen-videopoker,#screen-crazytime) > .top-bar .rc-ava-btn {
+    width: 40px !important;
+    height: 40px !important;
+    min-width: 40px !important;
+    min-height: 40px !important;
   }
   :is(#screen-blackjack,#screen-poker,#screen-roulette,#screen-baccarat,#screen-videopoker,#screen-crazytime) .result-msg,
   :is(#screen-blackjack,#screen-poker,#screen-roulette,#screen-baccarat,#screen-videopoker,#screen-crazytime) .result-box {
@@ -253,7 +260,7 @@
   #screen-blackjack #bj-tab-game .felt-divider { flex: 0 0 1px !important; width: 100% !important; height: 1px !important; }
   #screen-blackjack #bj-tab-game .hand-stage {
     display: grid !important;
-    grid-template-columns: minmax(0,1fr) 36px !important;
+    grid-template-columns: minmax(0,1fr) 44px !important;
     align-items: center !important;
     gap: 5px !important;
     width: 100% !important;
@@ -305,11 +312,11 @@
     width: clamp(22px, 6.2vw, 28px) !important;
   }
   #screen-blackjack #bj-tab-game .hand-add-btn {
-    width: 34px !important;
-    height: 34px !important;
-    min-width: 34px !important;
-    min-height: 34px !important;
-    font-size: 1.15rem !important;
+    width: 42px !important;
+    height: 42px !important;
+    min-width: 42px !important;
+    min-height: 42px !important;
+    font-size: 1.2rem !important;
   }
   #screen-blackjack #bj-tab-game #bj-result-msg {
     position: static !important;
