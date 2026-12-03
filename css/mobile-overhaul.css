@@ -1286,3 +1286,154 @@
   }
   #screen-crazytime #ct-tab-game .ct-layout { grid-template-columns: minmax(0,1fr) !important; }
 }
+
+
+/* Blackjack mobile card bounds: give the felt a larger card bay and keep
+   every hand row inside its own responsive width, including after split. */
+@media (max-width: 760px) {
+  #screen-blackjack #bj-tab-game .felt-table {
+    box-sizing: border-box !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-height: clamp(440px, 66svh, 560px) !important;
+    height: auto !important;
+    max-height: none !important;
+    padding: 18px 10px 20px !important;
+    gap: 16px !important;
+    overflow: visible !important;
+  }
+  #screen-blackjack #bj-tab-game .felt-table > .hand-area,
+  #screen-blackjack #bj-tab-game .hand-area-player {
+    display: flex !important;
+    flex: 0 0 auto !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+  }
+  #screen-blackjack #bj-tab-game .felt-table .cards-row {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: wrap !important;
+    justify-content: center !important;
+    align-content: center !important;
+    align-items: center !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    min-height: 104px !important;
+    height: auto !important;
+    box-sizing: border-box !important;
+    gap: 6px !important;
+    padding: 8px 4px !important;
+    overflow: visible !important;
+  }
+  #screen-blackjack #bj-tab-game .felt-table .cards-row > .playing-card {
+    box-sizing: border-box !important;
+    width: clamp(32px, 10.5vw, 46px) !important;
+    max-width: calc((100% - 20px) / 5) !important;
+    min-width: 0 !important;
+    height: auto !important;
+    aspect-ratio: .72 !important;
+    flex: 0 1 clamp(32px, 10.5vw, 46px) !important;
+    margin: 0 !important;
+  }
+
+  /* Reserve a little more height for the split grid so two (or more) player
+     hands never push card faces beyond the felt/table frame. */
+  #screen-blackjack #bj-tab-game .hand-stage {
+    display: grid !important;
+    grid-template-columns: minmax(0,1fr) 44px !important;
+    align-items: start !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+    gap: 6px !important;
+  }
+  #screen-blackjack #bj-tab-game #bj-player-hands-container {
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+    overflow: visible !important;
+  }
+  #screen-blackjack #bj-tab-game #bj-player-hands-container > .cards-row {
+    min-height: 104px !important;
+  }
+  #screen-blackjack #bj-tab-game #bj-player-hands-container > .split-container {
+    display: grid !important;
+    grid-template-columns: repeat(2,minmax(0,1fr)) !important;
+    align-items: stretch !important;
+    align-content: start !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+    gap: 9px !important;
+    overflow: visible !important;
+  }
+  #screen-blackjack #bj-tab-game #bj-player-hands-container .split-hand {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+    padding: 12px 5px 10px !important;
+    overflow: visible !important;
+  }
+  #screen-blackjack #bj-tab-game #bj-player-hands-container .split-hand .cards-row {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: wrap !important;
+    justify-content: center !important;
+    align-content: center !important;
+    align-items: center !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    min-height: 88px !important;
+    height: auto !important;
+    box-sizing: border-box !important;
+    gap: 4px !important;
+    padding: 6px 2px !important;
+    overflow: visible !important;
+  }
+  #screen-blackjack #bj-tab-game #bj-player-hands-container .split-hand .cards-row > .playing-card {
+    box-sizing: border-box !important;
+    width: clamp(23px, 6.4vw, 29px) !important;
+    max-width: calc((100% - 12px) / 4) !important;
+    min-width: 0 !important;
+    height: auto !important;
+    aspect-ratio: .72 !important;
+    flex: 0 1 clamp(23px, 6.4vw, 29px) !important;
+    margin: 0 !important;
+  }
+  #screen-blackjack #bj-tab-game #bj-player-hands-container[data-hands="2"] ~ * { min-width: 0 !important; }
+  #screen-blackjack #bj-tab-game .felt-table:has(#bj-player-hands-container[data-hands="2"]) {
+    min-height: clamp(480px, 72svh, 600px) !important;
+  }
+  #screen-blackjack #bj-tab-game .felt-table:has(#bj-player-hands-container[data-hands="3"]),
+  #screen-blackjack #bj-tab-game .felt-table:has(#bj-player-hands-container[data-hands="4"]) {
+    min-height: clamp(560px, 82svh, 700px) !important;
+  }
+}
+@media (max-width: 390px) {
+  #screen-blackjack #bj-tab-game .felt-table { padding-inline: 8px !important; }
+  #screen-blackjack #bj-tab-game .felt-table .cards-row > .playing-card {
+    width: clamp(30px, 9.5vw, 38px) !important;
+    flex-basis: clamp(30px, 9.5vw, 38px) !important;
+  }
+  #screen-blackjack #bj-tab-game #bj-player-hands-container .split-hand {
+    padding-inline: 3px !important;
+  }
+  #screen-blackjack #bj-tab-game #bj-player-hands-container .split-hand .cards-row > .playing-card {
+    width: clamp(21px, 6vw, 25px) !important;
+    flex-basis: clamp(21px, 6vw, 25px) !important;
+  }
+}
