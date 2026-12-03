@@ -231,6 +231,10 @@ async function deal(){ if (!RC.inPlay()) { return; }
   document.getElementById('bk-player-score').textContent='';
   document.getElementById('bk-banker-score').textContent='';
   document.getElementById('bk-result-msg').innerHTML='<span class="result-text" style="color:rgba(201,168,76,0.3); font-style:italic;">Раздача...</span>';
+  const playerDecisionEl=document.getElementById('bk-player-decision');
+  const bankerDecisionEl=document.getElementById('bk-banker-decision');
+  if(playerDecisionEl) playerDecisionEl.textContent='';
+  if(bankerDecisionEl) bankerDecisionEl.textContent='';
 
   const deck=newDeck(); let di=0;
   const draw=()=>deck[di++];
@@ -270,8 +274,13 @@ async function deal(){ if (!RC.inPlay()) { return; }
 
   let playerThird=null, bankerThird=null;
 
-  if(!natural){
+  if(natural){
+    if(playerDecisionEl) playerDecisionEl.textContent='Игрок: добор не нужен — одна из рук уже набрала 8 или 9 очков.';
+    if(bankerDecisionEl) bankerDecisionEl.textContent='Банкир: добор не нужен — при натуральных 8 или 9 раздача сразу завершается.';
+  } else {
+    const playerStartTotal=pTotal;
     if(pTotal<=5){
+      if(playerDecisionEl) playerDecisionEl.textContent='Игрок добирает карту: сумма первых двух карт — '+playerStartTotal+' (0–5 очков).';
       playerThird=draw(); playerHand.push(playerThird);
       playDealSound('player', 2);
       renderCard(playerThird,pContainer);
@@ -279,18 +288,42 @@ async function deal(){ if (!RC.inPlay()) { return; }
       document.getElementById('bk-player-score').textContent=pTotal;
       await sleep(t(350));
       await sleep(t(150));
+    } else {
+      if(playerDecisionEl) playerDecisionEl.textContent='Игрок остаётся: сумма первых двух карт — '+playerStartTotal+' (6–7 очков).';
     }
 
     let bankerDraws=false;
-    if(playerThird===null){ bankerDraws=bTotal<=5; }
-    else{
+    let bankerReason='';
+    if(playerThird===null){
+      bankerDraws=bTotal<=5;
+      bankerReason=bankerDraws
+        ? 'сумма Банкира '+bTotal+' — правило требует добор при 0–5 очках.'
+        : 'сумма Банкира '+bTotal+' — при 6–7 очках Банкир остаётся.';
+    } else {
       const p3=cardValue(playerThird.rank);
-      if(bTotal<=2) bankerDraws=true;
-      else if(bTotal===3) bankerDraws=p3!==8;
-      else if(bTotal===4) bankerDraws=p3>=2&&p3<=7;
-      else if(bTotal===5) bankerDraws=p3>=4&&p3<=7;
-      else if(bTotal===6) bankerDraws=p3===6||p3===7;
+      if(bTotal<=2){
+        bankerDraws=true;
+        bankerReason='при сумме '+bTotal+' Банкир всегда добирает, независимо от третьей карты Игрока.';
+      } else if(bTotal===3){
+        bankerDraws=p3!==8;
+        bankerReason=bankerDraws
+          ? 'при сумме 3 Банкир добирает, кроме случая, когда третья карта Игрока — 8.'
+          : 'при сумме 3 третья карта Игрока — 8, поэтому Банкир остаётся.';
+      } else if(bTotal===4){
+        bankerDraws=p3>=2&&p3<=7;
+        bankerReason='при сумме 4 добор нужен, только если третья карта Игрока — от 2 до 7.';
+      } else if(bTotal===5){
+        bankerDraws=p3>=4&&p3<=7;
+        bankerReason='при сумме 5 добор нужен, только если третья карта Игрока — от 4 до 7.';
+      } else if(bTotal===6){
+        bankerDraws=p3===6||p3===7;
+        bankerReason='при сумме 6 добор нужен, только если третья карта Игрока — 6 или 7.';
+      } else {
+        bankerReason='при сумме 7 Банкир всегда остаётся.';
+      }
+      bankerReason+=' Карта Игрока: '+playerThird.rank+' ('+p3+').';
     }
+    if(bankerDecisionEl) bankerDecisionEl.textContent=(bankerDraws?'Банкир добирает: ':'Банкир остаётся: ')+bankerReason;
 
     if(bankerDraws){
       bankerThird=draw(); bankerHand.push(bankerThird);
