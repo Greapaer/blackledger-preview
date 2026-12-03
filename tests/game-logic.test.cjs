@@ -94,7 +94,7 @@ test('legacy CSS patches are served as one ordered bundle and stay reproducible'
   const refs = [...html.matchAll(/<link[^>]+href=["']([^"']+\.css(?:\?[^"']*)?)["'][^>]*>/gi)].map((m) => m[1]);
 
   assert.equal(refs.filter((ref) => ref.includes('overrides-bundle.css')).length, 1);
-  assert.equal(refs.length, 12, 'Expected 11 base/theme styles plus one cascade bundle');
+  assert.equal(refs.length, 13, 'Expected 11 base/theme styles plus the legacy bundle and final polish sheet');
 
   const sourceOrder = [
     'crazytime-refinement.css','type-refresh.css','crazytime-v4.css','crazytime-showfloor.css',
@@ -258,3 +258,58 @@ test('Crazy Time enforces per-zone max and blocks betting during a spin or bonus
   bonus.placeBet('1');
   assert.equal(bonus.totalBet(), 0);
 });
+
+
+test('Blackjack action buttons cannot operate on a hand out of sequence', async () => {
+  const calls = [];
+  const context = {
+    RC: { inPlay: () => true },
+    gameInProgress: true,
+    handActionBusy: false,
+    currentHandIndex: 0,
+    playerHands: [
+      { cards: [{rank:'9'},{rank:'7'}], done: false },
+      { cards: [{rank:'K'},{rank:'4'}], done: false }
+    ],
+    canSplit: () => true,
+    renderHandActionControls() {},
+    hit: async () => { calls.push('hit'); },
+    stand: async () => { calls.push('stand'); },
+    doSplit: async () => { calls.push('split'); }
+  };
+  compileFunctions(read('js/games/blackjack.js'), ['actOnHand'], context);
+
+  assert.equal(await context.actOnHand(1, 'hit'), false, 'A future hand cannot be played early');
+  assert.deepEqual(calls, []);
+  assert.equal(await context.actOnHand(0, 'hit'), true);
+  assert.deepEqual(calls, ['hit']);
+  assert.equal(context.handActionBusy, false, 'Action lock must always be released');
+  context.currentHandIndex = 1;
+  assert.equal(await context.actOnHand(1, 'stand'), true);
+  assert.deepEqual(calls, ['hit','stand']);
+});
+
+test('Crazy Time reveals Top Slot fully before starting the main wheel', () => {
+  const source = read('js/games/crazytime.js');
+  const topSlot = source.indexOf('var topSlot = await spinTopSlotWheel();');
+  const mainWheel = source.indexOf('await spinWheelTo(segment);', topSlot);
+  const pause = source.indexOf('await sleep(2400);', topSlot);
+  assert.ok(topSlot >= 0);
+  assert.ok(pause > topSlot && pause < mainWheel, 'Top Slot result must stay visible before main spin');
+  const tickerStart = source.indexOf('function spinTopSlotWheel');
+  const tickerEnd = source.indexOf('function setMultiplier', tickerStart);
+  const ticker = source.slice(tickerStart, tickerEnd);
+  assert.doesNotMatch(ticker, /await sleep\(110\)/, 'Rapidly flickering text updates must stay removed');
+  assert.match(ticker, /await sleep\(TOP_SLOT_SPIN_MS\)/);
+});
+
+test('Poker action transitions lock buttons without clearing their container', () => {
+  const source = read('js/games/poker.js');
+  const playerMoveStart = source.indexOf('function playerMove');
+  const foldStart = source.indexOf('async function foldGame');
+  const actionFlow = source.slice(playerMoveStart, foldStart);
+  assert.match(actionFlow, /lockActions\(\);/);
+  assert.doesNotMatch(actionFlow, /clearActions\(\);/);
+  assert.match(source.slice(foldStart, foldStart + 180), /lockActions\(\);/);
+});
+
