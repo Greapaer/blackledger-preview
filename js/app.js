@@ -537,19 +537,61 @@ var ADS_ENABLED = !/[?&]noads=1/.test(location.search);
     if (ysdk && ysdk.features && ysdk.features.GameplayAPI) ysdk.features.GameplayAPI.stop();
   }
 
-  function initSdk() {
-    if (typeof YaGames === 'undefined') return Promise.resolve(null);
-    return YaGames.init().then(function (sdk) {
-      ysdk = sdk;
-      sdkReady = true;
-      try { if (window.RCI18N) RCI18N.useSdk(sdk); } catch (e) {}
-      RCWallet.setSdk(sdk);
+  // Yandex serves /sdk.js for games hosted on its platform. GitHub Pages
+  // and other custom hosts must load the official SDK distribution URL.
+  function sdkUrlForHost(hostname) {
+    var host = String(hostname || '').toLowerCase();
+    var localHost = host === 'localhost' || host === '127.0.0.1' || host.endsWith('.localhost');
+    var yandexHost = host === 'yandex.ru' || host.endsWith('.yandex.ru') ||
+      host === 'yandex.com' || host.endsWith('.yandex.com') ||
+      host === 'yandex.net' || host.endsWith('.yandex.net');
+    return (localHost || yandexHost)
+      ? '/sdk.js'
+      : 'https://sdk.games.s3.yandex.net/sdk.js';
+  }
 
-      return sdk.getPlayer().then(function (p) {
-        player = p;
-        renderAvatars();
-        return p;
-      }).catch(function () { return null; });
+  function loadYandexSdk() {
+    if (typeof YaGames !== 'undefined') return Promise.resolve(true);
+    if (window.__rcYandexSdkPromise) return window.__rcYandexSdkPromise;
+
+    var url = sdkUrlForHost(window.location && window.location.hostname);
+    window.__rcYandexSdkPromise = new Promise(function (resolve) {
+      var script = document.createElement('script');
+      var settled = false;
+      var timeout = window.setTimeout(function () { finish(false); }, 8000);
+
+      function finish(ok) {
+        if (settled) return;
+        settled = true;
+        window.clearTimeout(timeout);
+        if (!ok) console.warn('Yandex Games SDK unavailable at ' + url + '; continuing in preview mode.');
+        resolve(!!ok && typeof YaGames !== 'undefined');
+      }
+
+      script.src = url;
+      script.async = true;
+      script.onload = function () { finish(true); };
+      script.onerror = function () { finish(false); };
+      document.head.appendChild(script);
+    });
+    return window.__rcYandexSdkPromise;
+  }
+
+  function initSdk() {
+    return loadYandexSdk().then(function (loaded) {
+      if (!loaded || typeof YaGames === 'undefined') return null;
+      return YaGames.init().then(function (sdk) {
+        ysdk = sdk;
+        sdkReady = true;
+        try { if (window.RCI18N) RCI18N.useSdk(sdk); } catch (e) {}
+        RCWallet.setSdk(sdk);
+
+        return sdk.getPlayer().then(function (p) {
+          player = p;
+          renderAvatars();
+          return p;
+        }).catch(function () { return null; });
+      });
     }).catch(function (err) {
       console.warn('SDK init failed', err);
       return null;
