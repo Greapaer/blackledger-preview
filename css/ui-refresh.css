@@ -405,6 +405,26 @@ button:disabled { cursor: not-allowed; }
     padding-bottom: 94px !important;
     scroll-padding-bottom: 94px !important;
   }
+  /* On phones the two group labels cost ~64px and push the bonus row under
+     the fixed wallet. The zone labels already say what they are, so drop
+     the redundant headings and let the whole bet grid sit above the wallet. */
+  #rc-stage #screen-crazytime .ct-bet-grid > .ct-group-heading { display: none !important; }
+  #rc-stage #screen-crazytime .ct-bet-grid > .ct-zone-grid + .ct-zone-grid {
+    margin-top: 10px !important;
+  }
+  /* Compact the fixed wallet so it clears the bonus-row label while staying
+     anchored to the bottom-left corner. */
+  #rc-stage #screen-crazytime .ct-bottom-wallet {
+    bottom: max(4px, env(safe-area-inset-bottom)) !important;
+    height: 46px !important;
+    min-height: 0 !important;
+    padding: 2px 9px !important;
+  }
+  #rc-stage #screen-crazytime .ct-wallet-stat {
+    height: 40px !important;
+    min-height: 0 !important;
+    padding: 2px 6px !important;
+  }
 }
 
 /* ==========================================================================
