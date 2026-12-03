@@ -952,3 +952,26 @@
 @media (prefers-reduced-motion: reduce) {
   #screen-crazytime:not([hidden]) { animation: none !important; }
 }
+
+
+/* Three- and five-hand phone games: give each extra hand a full-width card row. */
+@media (max-width: 760px) {
+  #screen-videopoker #vp-tab-game #vp-handsGrid[data-count="3"] > .vp-attached,
+  #screen-videopoker #vp-tab-game #vp-handsGrid[data-count="5"] > .vp-attached {
+    display: grid !important;
+    grid-template-columns: minmax(0,1fr) !important;
+    gap: 7px !important;
+    width: 100% !important;
+    min-width: 0 !important;
+  }
+  #screen-videopoker #vp-tab-game #vp-handsGrid[data-count="3"] .vp-hand.attached-hand .vp-hand-cards > .playing-card,
+  #screen-videopoker #vp-tab-game #vp-handsGrid[data-count="5"] .vp-hand.attached-hand .vp-hand-cards > .playing-card {
+    width: clamp(48px,14vw,62px) !important;
+    max-width: calc((100% - 12px) / 5) !important;
+    flex: 0 1 clamp(48px,14vw,62px) !important;
+  }
+  #screen-videopoker #vp-tab-game #vp-handsGrid[data-count="3"] .vp-hand.attached-hand .vp-flip .card-suit-center,
+  #screen-videopoker #vp-tab-game #vp-handsGrid[data-count="5"] .vp-hand.attached-hand .vp-flip .card-suit-center {
+    font-size: .62rem !important;
+  }
+}
