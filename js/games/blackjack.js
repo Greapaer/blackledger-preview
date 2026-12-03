@@ -20,6 +20,7 @@ window.addEventListener('rc:balance', function (e) {
 });
 let gameSpeed = 'fast';
 let gameInProgress = false;
+let handActionBusy = false;
 let deck = [];
 
 // Game state
@@ -165,6 +166,7 @@ function updateHandControls() {
     clearBtn.disabled = gameInProgress;
     clearBtn.classList.toggle('is-disabled', gameInProgress);
   }
+  renderHandActionControls();
 }
 
 function clearFinishedRound(resetPlan) {
@@ -373,6 +375,7 @@ function rebuildSplitUI() {
         <div class="split-hand-bet" id="bj-hand-bet-${i}">${betLabel}</div>
         <div class="cards-row" id="bj-hand-cards-${i}">${!gameInProgress ? '<span class="bj-ghost-card" aria-hidden="true">♠</span><span class="bj-ghost-card" aria-hidden="true">♦</span>' : ''}</div>
         <div class="score-display" id="bj-hand-score-${i}"></div>
+        <div class="bj-hand-actions" id="bj-hand-actions-${i}" aria-label="Действия руки ${i + 1}"></div>
         <div id="bj-hand-result-${i}" class="split-hand-result"></div>
       </div>`;
   }
@@ -478,7 +481,7 @@ async function startGame() { if (!RC.inPlay()) { return; }
   if (isSplit) {
     rebuildSplitUI();
   } else {
-    playerContainer.innerHTML = '<div class="cards-row" id="bj-player-cards"></div><div class="score-display" id="bj-player-score"></div>';
+    playerContainer.innerHTML = '<div class="cards-row" id="bj-player-cards"></div><div class="score-display" id="bj-player-score"></div><div class="bj-hand-actions" id="bj-single-hand-actions" aria-label="Действия руки 1"></div>';
   }
 
   setResult('<span class="result-text">Раздача...</span>');
@@ -618,19 +621,60 @@ function canDouble() {
   return !h.doubled && h.cards.length <= maxCards && balance >= h.bet;
 }
 
+function handActionIcon(action) {
+  if (action === 'hit') return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg>';
+  if (action === 'stand') return '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="2"/></svg>';
+  return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M5 19L19 5"/></svg>';
+}
+
+function renderHandActionControls() {
+  if (!gameInProgress || !playerHands.length) return;
+  playerHands.forEach(function (hand, index) {
+    const host = document.getElementById(isSplit ? 'bj-hand-actions-' + index : 'bj-single-hand-actions');
+    if (!host) return;
+    const active = index === currentHandIndex && !hand.done && !handActionBusy;
+    const canStand = active && hand.cards.length >= 2;
+    const canSplitNow = active && canSplit();
+    const button = function (action, label, enabled) {
+      return '<button type="button" class="bj-hand-action bj-hand-action-' + action + '"' +
+        (enabled ? '' : ' disabled') +
+        ' aria-label="' + label + '" title="' + label + '"' +
+        ' onclick="RCG[\'blackjack\'].actOnHand(' + index + ',\'' + action + '\')">' +
+        handActionIcon(action) + '<span>' + label + '</span></button>';
+    };
+    host.innerHTML = button('stand', 'Стоп', canStand) +
+      button('hit', 'Взять карту', active) +
+      button('split', 'Сплит', canSplitNow);
+    host.classList.toggle('is-current', index === currentHandIndex && !hand.done);
+    host.classList.toggle('is-locked', !active);
+  });
+}
+
+async function actOnHand(index, action) {
+  if (!RC.inPlay() || !gameInProgress || handActionBusy) return false;
+  if (index !== currentHandIndex) return false;
+  const hand = playerHands[index];
+  if (!hand || hand.done) return false;
+  if (action === 'stand' && hand.cards.length < 2) return false;
+  if (action === 'split' && !canSplit()) return false;
+  if (['stand','hit','split'].indexOf(action) === -1) return false;
+
+  handActionBusy = true;
+  renderHandActionControls();
+  try {
+    if (action === 'stand') await stand();
+    else if (action === 'hit') await hit();
+    else await doSplit();
+    return true;
+  } finally {
+    handActionBusy = false;
+    renderHandActionControls();
+  }
+}
+
 function showPlayerActions() {
-  const dbl = canDouble();
-  const sp = canSplit();
-  const activeHand = playerHands[currentHandIndex];
-  const canStand = !!activeHand && activeHand.cards.length >= 2;
-  const actions = [
-    `<button class="btn-primary" onclick="RCG['blackjack'].hit()">Взять</button>`,
-    `<button class="btn-secondary" ${canStand ? '' : 'disabled title="Сначала возьмите карту"'} onclick="RCG['blackjack'].stand()">Стоп</button>`,
-    dbl ? `<button class="btn-secondary" onclick="RCG['blackjack'].doubleDown()">Удвоить</button>` : '',
-    sp ? `<button class="btn-split" onclick="RCG['blackjack'].doSplit()">Сплит</button>` : '',
-  ].filter(Boolean).join('');
-  setActions(actions);
-  // Action buttons already indicate whose turn it is; keep the felt clear.
+  setActions('');
+  renderHandActionControls();
   setResult('');
 }
 
@@ -755,8 +799,7 @@ async function doSplit() { if (!RC.inPlay()) { return; }
   playerHands.splice(currentHandIndex + 1, 0, newHand);
   syncPending();
   rebuildSplitUI();
-  // A split creates two one-card hands. The player chooses how to continue
-  // each hand; do not auto-draw a replacement card here.
+  // Both split hands receive their replacement card automatically before the player's turn.
   updateSplitScores();
   updateUI();
 
@@ -779,6 +822,17 @@ async function doSplit() { if (!RC.inPlay()) { return; }
     return;
   }
 
+  // Standard split: deal one replacement card to each new hand automatically.
+  const firstReplacement = drawCard();
+  const secondReplacement = drawCard();
+  hand.cards.push(firstReplacement);
+  newHand.cards.push(secondReplacement);
+  const firstEl = await renderCardAnimated(firstReplacement, document.getElementById('bj-hand-cards-' + currentHandIndex));
+  await waitForCardFlip(firstEl);
+  const secondEl = await renderCardAnimated(secondReplacement, document.getElementById('bj-hand-cards-' + (currentHandIndex + 1)), false, t(120));
+  await waitForCardFlip(secondEl);
+  updateSplitScores();
+
   const total = handTotal(hand.cards);
   if (total >= 21) {
     hand.done = true;
@@ -790,7 +844,7 @@ async function doSplit() { if (!RC.inPlay()) { return; }
   showPlayerActions();
 }
 
-// Advance to next open split hand — no auto-draw, player acts on whatever cards hand has
+// Advance to next open split hand strictly in table order; completed hands cannot be revisited.
 async function advanceSplitHand() {
   const curEl = document.getElementById('bj-split-hand-' + currentHandIndex);
   if (curEl) { curEl.classList.remove('active-hand'); curEl.classList.add('done-hand'); }
@@ -1317,7 +1371,7 @@ renderIdleHands();
 
 window.addEventListener('rc:reset', function(){ stats = loadStats(); txHistory = []; });
 window.RCG = window.RCG || {};
-window.RCG['blackjack'] = { cardVal, handTotal, newDeck, drawCard, isRed, fmtMoney, sleep, t, setSpeed, openBalanceModal, closeBalanceModal, closeBalanceModalOnBg, renderBalanceModal, recordTx, saveBalance, openBonusModal, closeBonusModal, closeBonusModalOnBg, showTab, setQuickBet, setBetMax, addHand, removeHand, resetHands, renderIdleHands, updateHandControls, clearTable, handCardsContainer, makeCardEl, renderCardAnimated, revealHiddenCard, updateUI, setResult, setActions, rebuildSplitUI, markSplitHandDone, updateSplitScores, startGame, beginSplitPlay, updateScores, canSplit, canDouble, showPlayerActions, hit, stand, doubleDown, doSplit, advanceSplitHand, advanceHand, finishSplitGame, revealDealer, dealerPlay, finishGame, endRound, calcUltimateBonus, loadStats, saveStats, recordGame, resetStats, showToast, getAudioCtx, _loadCardSound, playCardSound, playChipSound, playWinSound, startMusic, stopMusic, toggleSfx, toggleMusic };
+window.RCG['blackjack'] = { cardVal, handTotal, newDeck, drawCard, isRed, fmtMoney, sleep, t, setSpeed, openBalanceModal, closeBalanceModal, closeBalanceModalOnBg, renderBalanceModal, recordTx, saveBalance, openBonusModal, closeBonusModal, closeBonusModalOnBg, showTab, setQuickBet, setBetMax, addHand, removeHand, resetHands, renderIdleHands, updateHandControls, clearTable, handCardsContainer, makeCardEl, renderCardAnimated, revealHiddenCard, updateUI, setResult, setActions, rebuildSplitUI, markSplitHandDone, updateSplitScores, startGame, beginSplitPlay, updateScores, canSplit, canDouble, showPlayerActions, actOnHand, renderHandActionControls, hit, stand, doubleDown, doSplit, advanceSplitHand, advanceHand, finishSplitGame, revealDealer, dealerPlay, finishGame, endRound, calcUltimateBonus, loadStats, saveStats, recordGame, resetStats, showToast, getAudioCtx, _loadCardSound, playCardSound, playChipSound, playWinSound, startMusic, stopMusic, toggleSfx, toggleMusic };
 window.RCG['blackjack'].__bal = function () { return balance; };
 window.RCG['blackjack'].__bal_set = function (v) { balance = v; };
 window.RCG['blackjack'].destroy = function () {

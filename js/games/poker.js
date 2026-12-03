@@ -389,7 +389,7 @@ async function playerMove(mult){ if (!RC.inPlay()) { return; }
     updateStakeBar();
     playChipSound();
   }
-  clearActions();
+  lockActions();
 
   if(stage==='preflop'){
     if(mult===4){
@@ -440,7 +440,7 @@ async function playerMove(mult){ if (!RC.inPlay()) { return; }
 async function foldGame(){
   if(stage==='showdown'||stage==='done'||stage==='dealing') return;
   stage='showdown';
-  clearActions();
+  lockActions();
 
   if(!flop.length){draw(1);flop=draw(3);}
   if(!turn.length){draw(1);turn=draw(1);draw(1);river=draw(1);}
