@@ -78,12 +78,12 @@
     overflow: visible !important;
   }
   #screen-blackjack #bj-tab-game .felt-table .cards-row > .playing-card {
-    width: clamp(54px, 15vw, 70px) !important;
+    width: clamp(62px, 17.5vw, 76px) !important;
     max-width: calc((100% - 18px) / 4) !important;
     min-width: 0 !important;
     height: auto !important;
     aspect-ratio: .69 !important;
-    flex: 0 1 clamp(54px, 15vw, 70px) !important;
+    flex: 0 1 clamp(62px, 17.5vw, 76px) !important;
     margin: 0 !important;
   }
   #screen-blackjack #bj-tab-game #bj-player-hands-container {
@@ -114,12 +114,12 @@
     padding: 5px 1px !important;
   }
   #screen-blackjack #bj-tab-game #bj-player-hands-container .split-hand .cards-row > .playing-card {
-    width: clamp(39px, 11vw, 52px) !important;
+    width: clamp(46px, 13vw, 56px) !important;
     max-width: calc((100% - 8px) / 2) !important;
     min-width: 0 !important;
     height: auto !important;
     aspect-ratio: .69 !important;
-    flex: 0 1 clamp(39px, 11vw, 52px) !important;
+    flex: 0 1 clamp(46px, 13vw, 56px) !important;
     margin: 0 !important;
   }
   #screen-blackjack .playing-card .card-suit-center {
@@ -141,12 +141,12 @@
 }
 @media (max-width: 390px) {
   #screen-blackjack #bj-tab-game .felt-table .cards-row > .playing-card {
-    width: clamp(50px, 14.5vw, 62px) !important;
-    flex-basis: clamp(50px, 14.5vw, 62px) !important;
+    width: clamp(60px, 17vw, 68px) !important;
+    flex-basis: clamp(60px, 17vw, 68px) !important;
   }
   #screen-blackjack #bj-tab-game #bj-player-hands-container .split-hand .cards-row > .playing-card {
-    width: clamp(36px, 10.2vw, 44px) !important;
-    flex-basis: clamp(36px, 10.2vw, 44px) !important;
+    width: clamp(44px, 12.5vw, 50px) !important;
+    flex-basis: clamp(44px, 12.5vw, 50px) !important;
   }
 }
 
@@ -363,7 +363,7 @@
 @media (max-width: 760px) {
   #screen-roulette #rl-tab-game .spin-area {
     display: grid !important;
-    grid-template-columns: 38px 38px 38px minmax(78px,1fr) minmax(96px,1.15fr) !important;
+    grid-template-columns: 42px 42px 42px 42px minmax(88px,1.15fr) !important;
     align-items: stretch !important;
     justify-content: stretch !important;
     gap: 5px !important;
@@ -411,7 +411,7 @@
 }
 @media (max-width: 360px) {
   #screen-roulette #rl-tab-game .spin-area {
-    grid-template-columns: 34px 34px 34px minmax(68px,1fr) minmax(86px,1.15fr) !important;
+    grid-template-columns: 36px 36px 36px 36px minmax(80px,1.15fr) !important;
     gap: 4px !important;
   }
 }
