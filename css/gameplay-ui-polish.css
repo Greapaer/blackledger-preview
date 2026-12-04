@@ -536,3 +536,114 @@
     margin-left: -14px !important;
   }
 }
+
+/* Final home lobby: compact, game-styled buttons with game names only.
+   No card descriptions, CTAs or badges — just the playable game identity. */
+#rc-stage #screen-home .section-label { display: none !important; }
+#rc-stage #screen-home .games-grid {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 14px !important;
+  align-items: stretch !important;
+}
+#rc-stage #screen-home .game-card {
+  position: relative;
+  display: flex !important;
+  align-items: stretch !important;
+  min-height: 0 !important;
+  height: 100% !important;
+  padding: 12px !important;
+  border: 1px solid rgba(214, 179, 101, 0.16) !important;
+  border-left: 4px solid var(--accent) !important;
+  border-radius: 14px !important;
+  background:
+    radial-gradient(120% 140% at 50% 120%, var(--felt, #123d2d), transparent 65%),
+    linear-gradient(160deg, #101014, #08090c) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04), 0 12px 30px rgba(0, 0, 0, 0.38) !important;
+  overflow: hidden;
+  transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+}
+#rc-stage #screen-home .card-inner {
+  position: relative;
+  z-index: 1;
+  display: grid !important;
+  place-items: center !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  min-height: 0 !important;
+  height: 100% !important;
+  padding: 0 !important;
+}
+#rc-stage #screen-home .game-card .card-art {
+  position: absolute !important;
+  left: 50% !important;
+  top: 50% !important;
+  width: clamp(22px, 6.6vw, 34px) !important;
+  height: auto !important;
+  transform: translate(-50%, -50%) !important;
+  color: var(--accent) !important;
+  opacity: 0.42 !important;
+  transition: opacity 0.25s, transform 0.35s;
+}
+#rc-stage #screen-home .game-card:hover .card-art,
+#rc-stage #screen-home .game-card:focus-visible .card-art {
+  opacity: 0.62 !important;
+  transform: translate(-50%, -50%) scale(1.06) !important;
+}
+#rc-stage #screen-home .game-card .card-title {
+  position: relative !important;
+  z-index: 2;
+  display: block !important;
+  margin: 0 !important;
+  font-family: var(--ds-display) !important;
+  font-size: clamp(0.78rem, 2.3vw, 0.98rem) !important;
+  font-weight: 700 !important;
+  line-height: 1.15 !important;
+  letter-spacing: 0.01em !important;
+  text-align: center;
+  color: var(--ds-ivory) !important;
+}
+#rc-stage #screen-home .game-card:hover .card-title,
+#rc-stage #screen-home .game-card:focus-visible .card-title { color: var(--ds-gold-hi) !important; }
+#rc-stage #screen-home .game-card .card-desc,
+#rc-stage #screen-home .game-card .card-cta,
+#rc-stage #screen-home .game-card .card-badge { display: none !important; }
+
+#rc-stage #screen-home .game-card:hover,
+#rc-stage #screen-home .game-card:focus-visible {
+  border-color: var(--accent) !important;
+  transform: translateY(-3px) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 16px 36px rgba(0, 0, 0, 0.5) !important;
+}
+#rc-stage #screen-home .game-card:focus-visible {
+  box-shadow: 0 0 0 2px var(--gold), inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 16px 36px rgba(0, 0, 0, 0.5) !important;
+}
+#rc-stage #screen-home .game-card:not(:disabled):active { transform: translateY(0) scale(0.985) !important; }
+
+@keyframes homeGameButtonIn {
+  from { opacity: 0; transform: translateY(10px) scale(0.96); }
+  to { opacity: 1; transform: none; }
+}
+#rc-stage #screen-home .games-grid > .game-card {
+  animation: homeGameButtonIn 0.45s cubic-bezier(0.175, 0.885, 0.32, 1.275) both;
+}
+@media (prefers-reduced-motion: reduce) {
+  #rc-stage #screen-home .games-grid > .game-card { animation: none !important; }
+  #rc-stage #screen-home .game-card,
+  #rc-stage #screen-home .game-card .card-art { transition: none !important; }
+}
+
+@media (max-width: 760px) {
+  #rc-stage #screen-home .games-section { padding: 12px 10px 16px !important; }
+  #rc-stage #screen-home .games-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 10px !important;
+  }
+  #rc-stage #screen-home .game-card {
+    min-height: 54px !important;
+    padding: 8px !important;
+    border-radius: 12px !important;
+  }
+  #rc-stage #screen-home .game-card .card-art { width: clamp(18px, 5.8vw, 24px) !important; opacity: 0.34 !important; }
+  #rc-stage #screen-home .game-card .card-title { font-size: clamp(0.66rem, 3.2vw, 0.76rem) !important; }
+}
