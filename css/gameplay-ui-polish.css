@@ -437,6 +437,16 @@
     line-height: 1 !important;
     opacity: 1 !important;
   }
+  #rc-stage #screen-videopoker #vp-tab-game #vp-handsGrid .vp-hand.attached-hand .vp-flip .card-face.card-front .card-suit-center {
+    position: absolute !important;
+    top: 38% !important;
+    left: 48% !important;
+    transform: translate(-50%, -50%) !important;
+  }
+  #rc-stage #screen-videopoker #vp-tab-game #vp-handsGrid .vp-hand.attached-hand .vp-flip .card-face.card-front .card-corner-top {
+    top: 2px !important;
+    left: 2px !important;
+  }
   #rc-stage #screen-videopoker #vp-tab-game #vp-handsGrid .vp-hand.attached-hand .vp-flip .vp-hold-badge {
     min-width: 0 !important;
     padding: 2px 3px !important;
