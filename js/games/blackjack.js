@@ -160,7 +160,19 @@ function updateHandControls() {
     const full = gameInProgress || plannedHands >= MAX_PLANNED_HANDS;
     btn.disabled = !show || full;
     btn.classList.toggle('is-disabled', !show || full);
+    const stage = btn.closest('.hand-stage');
+    if (stage) stage.classList.toggle('is-playing', gameInProgress);
   });
+  const screen = document.getElementById('screen-blackjack');
+  if (screen) {
+    const wasLive = screen.classList.contains('bj-live');
+    screen.classList.toggle('bj-live', gameInProgress);
+    if (!wasLive && gameInProgress) {
+      const liveToast = document.getElementById('bj-toast');
+      if (liveToast) liveToast.classList.remove('show');
+      if (window.matchMedia('(max-width: 760px)').matches) window.scrollTo(0, 0);
+    }
+  }
   const clearBtn = document.getElementById('bj-clear-table-btn');
   if (clearBtn) {
     clearBtn.disabled = gameInProgress;
@@ -624,30 +636,34 @@ function canDouble() {
 function handActionIcon(action) {
   if (action === 'hit') return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg>';
   if (action === 'stand') return '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="2"/></svg>';
+  if (action === 'double') return '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="1.5"/><path d="M4 15V5.5A1.5 1.5 0 0 1 5.5 4H15"/></svg>';
   return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M5 19L19 5"/></svg>';
 }
 
 function renderHandActionControls() {
-  if (!gameInProgress || !playerHands.length) return;
-  playerHands.forEach(function (hand, index) {
-    const host = document.getElementById(isSplit ? 'bj-hand-actions-' + index : 'bj-single-hand-actions');
-    if (!host) return;
-    const active = index === currentHandIndex && !hand.done && !handActionBusy;
-    const canStand = active && hand.cards.length >= 2;
-    const canSplitNow = active && canSplit();
-    const button = function (action, label, enabled) {
-      return '<button type="button" class="bj-hand-action bj-hand-action-' + action + '"' +
-        (enabled ? '' : ' disabled') +
-        ' aria-label="' + label + '" title="' + label + '"' +
-        ' onclick="RCG[\'blackjack\'].actOnHand(' + index + ',\'' + action + '\')">' +
-        handActionIcon(action) + '<span>' + label + '</span></button>';
-    };
-    host.innerHTML = button('stand', 'Стоп', canStand) +
-      button('hit', 'Взять карту', active) +
-      button('split', 'Сплит', canSplitNow);
-    host.classList.toggle('is-current', index === currentHandIndex && !hand.done);
-    host.classList.toggle('is-locked', !active);
-  });
+  const row = document.getElementById('bj-action-row');
+  if (!row || !gameInProgress || !playerHands.length) return;
+  const index = currentHandIndex;
+  const hand = playerHands[index];
+  if (!hand) return;
+  const active = !hand.done && !handActionBusy;
+  const canStand = active && hand.cards.length >= 2;
+  const canHit = active;
+  const canDoubleNow = active && canDouble();
+  const canSplitNow = active && canSplit();
+  const button = function (action, label, enabled, className) {
+    return '<button type="button" class="' + className + ' bj-action bj-action-' + action + '"' +
+      (enabled ? '' : ' disabled') +
+      ' aria-label="' + label + '" title="' + label + '"' +
+      ' onclick="RCG[\'blackjack\'].actOnHand(' + index + ',\'' + action + '\')">' +
+      handActionIcon(action) + '<span>' + label + '</span></button>';
+  };
+  row.innerHTML =
+    button('stand', 'Стоп', canStand, 'btn-secondary btn-stand') +
+    button('hit', 'Взять', canHit, 'btn-primary btn-hit') +
+    button('double', 'Удвоить', canDoubleNow, 'btn-double') +
+    button('split', 'Сплит', canSplitNow, 'btn-split');
+  row.dataset.activeHand = String(index);
 }
 
 async function actOnHand(index, action) {
@@ -656,14 +672,16 @@ async function actOnHand(index, action) {
   const hand = playerHands[index];
   if (!hand || hand.done) return false;
   if (action === 'stand' && hand.cards.length < 2) return false;
+  if (action === 'double' && !canDouble()) return false;
   if (action === 'split' && !canSplit()) return false;
-  if (['stand','hit','split'].indexOf(action) === -1) return false;
+  if (['stand', 'hit', 'double', 'split'].indexOf(action) === -1) return false;
 
   handActionBusy = true;
   renderHandActionControls();
   try {
     if (action === 'stand') await stand();
     else if (action === 'hit') await hit();
+    else if (action === 'double') await doubleDown();
     else await doSplit();
     return true;
   } finally {
@@ -673,7 +691,6 @@ async function actOnHand(index, action) {
 }
 
 function showPlayerActions() {
-  setActions('');
   renderHandActionControls();
   setResult('');
 }

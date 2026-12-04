@@ -102,3 +102,245 @@
 #rc-stage #screen-crazytime .ct-flapper-choice.selected{border-color:#efd18d!important;box-shadow:0 0 0 2px rgba(239,209,141,.18),0 0 20px rgba(228,187,101,.2)!important;background:linear-gradient(145deg,rgba(71,57,38,.96),rgba(21,22,32,.98))!important}
 @media(max-width:640px){#rc-stage #screen-crazytime .ct-bonus-modal{width:calc(100vw - 20px)!important;max-height:calc(100dvh - 20px)!important;padding:14px!important;border-radius:18px!important}#rc-stage #screen-crazytime .ct-bonus-content{padding:12px 0 6px!important}#rc-stage #screen-crazytime .ct-cash-grid{grid-template-columns:repeat(9,minmax(0,1fr))!important;gap:4px!important;padding:7px!important}#rc-stage #screen-crazytime .ct-cash-cell{border-radius:5px!important}#rc-stage #screen-crazytime .ct-world-wheel-wrap{width:min(70vw,300px)!important}#rc-stage #screen-crazytime .ct-flapper-grid{gap:6px!important}#rc-stage #screen-crazytime .ct-flapper-choice{padding:10px 5px!important;min-height:72px!important}}
 @media(prefers-reduced-motion:reduce){#rc-stage #screen-crazytime .ct-cash-cell,#rc-stage #screen-crazytime .ct-flapper-choice,#rc-stage #screen-blackjack .bj-hand-action{transition:none!important}}
+
+/* Final phone game mode — loaded after the override bundle so the Blackjack
+   table can fit the viewport even when the card-recovery file asks for one
+   oversized hand per row. */
+#rc-stage #screen-blackjack .bj-hand-actions { display: none !important; }
+
+#rc-stage #screen-blackjack #bj-action-row > button {
+  display: inline-flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 2px !important;
+}
+#rc-stage #screen-blackjack #bj-action-row > button svg {
+  display: block !important;
+  width: 17px !important;
+  height: 17px !important;
+  fill: none !important;
+  stroke: currentColor !important;
+  stroke-width: 2.1 !important;
+  stroke-linecap: round !important;
+  stroke-linejoin: round !important;
+  pointer-events: none !important;
+}
+#rc-stage #screen-blackjack #bj-action-row > button span {
+  display: block !important;
+  font-size: inherit !important;
+  line-height: 1 !important;
+  white-space: nowrap !important;
+}
+
+@media (max-width: 760px) {
+  #rc-stage #screen-blackjack.bj-live #bj-tab-game .hand-add-row { display: none !important; }
+  #rc-stage #screen-blackjack #bj-action-row > button svg { width: 15px !important; height: 15px !important; }
+
+  #rc-stage #screen-blackjack.bj-live #bj-tab-game #bj-player-hands-container > .split-container {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    grid-auto-flow: row !important;
+    align-items: stretch !important;
+    gap: 6px !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    overflow: visible !important;
+  }
+  #rc-stage #screen-blackjack.bj-live #bj-tab-game #bj-player-hands-container .split-hand {
+    display: flex !important;
+    flex-direction: column !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    min-height: 0 !important;
+    padding: 23px 4px 4px !important;
+    overflow: visible !important;
+    box-sizing: border-box !important;
+  }
+  #rc-stage #screen-blackjack.bj-live #bj-tab-game #bj-player-hands-container .split-hand .cards-row {
+    display: flex !important;
+    flex-flow: row nowrap !important;
+    align-items: center !important;
+    justify-content: center !important;
+    align-content: center !important;
+    gap: 4px !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    min-height: 0 !important;
+    height: auto !important;
+    padding: 0 !important;
+    overflow: visible !important;
+    box-sizing: border-box !important;
+  }
+  #rc-stage #screen-blackjack.bj-live #bj-tab-game #bj-player-hands-container .split-hand .cards-row > .playing-card {
+    display: block !important;
+    flex: 0 0 min(64px, calc(50% - 2px)) !important;
+    width: min(64px, calc(50% - 2px)) !important;
+    max-width: none !important;
+    min-width: 0 !important;
+    height: auto !important;
+    aspect-ratio: .70 !important;
+    margin: 0 !important;
+    box-sizing: border-box !important;
+  }
+  #rc-stage #screen-blackjack.bj-live #bj-tab-game #bj-player-hands-container .split-hand .playing-card .card-corner-top,
+  #rc-stage #screen-blackjack.bj-live #bj-tab-game #bj-player-hands-container .split-hand .playing-card .card-corner-bottom {
+    font-size: clamp(14px, 3.8vw, 18px) !important;
+    line-height: .96 !important;
+    font-weight: 950 !important;
+  }
+  #rc-stage #screen-blackjack.bj-live #bj-tab-game #bj-player-hands-container .split-hand .playing-card .card-suit-center {
+    font-size: clamp(28px, 7.2vw, 36px) !important;
+    line-height: 1 !important;
+    opacity: 1 !important;
+  }
+
+  /* Three or more cards fan inside one row instead of making the hand taller. */
+  #rc-stage #screen-blackjack.bj-live #bj-tab-game #bj-player-hands-container .split-hand .cards-row:has(> .playing-card:nth-child(3)) {
+    gap: 0 !important;
+  }
+  #rc-stage #screen-blackjack.bj-live #bj-tab-game #bj-player-hands-container .split-hand .cards-row:has(> .playing-card:nth-child(3)) > .playing-card {
+    flex-basis: 50px !important;
+    width: 50px !important;
+  }
+  #rc-stage #screen-blackjack.bj-live #bj-tab-game #bj-player-hands-container .split-hand .cards-row:has(> .playing-card:nth-child(3)) > .playing-card + .playing-card {
+    margin-left: -16px !important;
+  }
+  #rc-stage #screen-blackjack.bj-live #bj-tab-game #bj-player-hands-container .split-hand .cards-row:has(> .playing-card:nth-child(4)) > .playing-card {
+    flex-basis: 46px !important;
+    width: 46px !important;
+  }
+  #rc-stage #screen-blackjack.bj-live #bj-tab-game #bj-player-hands-container .split-hand .cards-row:has(> .playing-card:nth-child(4)) > .playing-card + .playing-card {
+    margin-left: -20px !important;
+  }
+  #rc-stage #screen-blackjack.bj-live #bj-tab-game #bj-player-hands-container .split-hand .cards-row:has(> .playing-card:nth-child(3)) .playing-card .card-corner-top,
+  #rc-stage #screen-blackjack.bj-live #bj-tab-game #bj-player-hands-container .split-hand .cards-row:has(> .playing-card:nth-child(3)) .playing-card .card-corner-bottom {
+    font-size: clamp(12px, 3.2vw, 15px) !important;
+  }
+  #rc-stage #screen-blackjack.bj-live #bj-tab-game #bj-player-hands-container .split-hand .cards-row:has(> .playing-card:nth-child(3)) .playing-card .card-suit-center {
+    font-size: clamp(24px, 6vw, 30px) !important;
+  }
+}
+
+/* On short phones the two-column hand grid would eat the viewport. Use three
+   compact hand columns there; cards stay readable and the dealer never scrolls away. */
+@media (max-width: 760px) and (max-height: 679px) {
+  #rc-stage #screen-blackjack.bj-live #bj-tab-game #bj-player-hands-container > .split-container {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 4px !important;
+  }
+  #rc-stage #screen-blackjack.bj-live #bj-tab-game #bj-player-hands-container .split-hand {
+    padding: 21px 3px 3px !important;
+  }
+  #rc-stage #screen-blackjack.bj-live #bj-tab-game #bj-player-hands-container .split-hand .cards-row {
+    gap: 2px !important;
+  }
+  #rc-stage #screen-blackjack.bj-live #bj-tab-game #bj-player-hands-container .split-hand .cards-row > .playing-card {
+    flex-basis: min(52px, calc(50% - 1px)) !important;
+    width: min(52px, calc(50% - 1px)) !important;
+  }
+  #rc-stage #screen-blackjack.bj-live #bj-tab-game #bj-player-hands-container .split-hand .playing-card .card-corner-top,
+  #rc-stage #screen-blackjack.bj-live #bj-tab-game #bj-player-hands-container .split-hand .playing-card .card-corner-bottom {
+    font-size: clamp(11px, 3.4vw, 13px) !important;
+  }
+  #rc-stage #screen-blackjack.bj-live #bj-tab-game #bj-player-hands-container .split-hand .playing-card .card-suit-center {
+    font-size: clamp(21px, 6.4vw, 26px) !important;
+  }
+}
+
+/* Desktop split hands were falling back to 40px cards. Keep them readable and
+   consistent with the dealer/single-hand card geometry. */
+@media (min-width: 761px) {
+  #rc-stage #screen-blackjack.bj-live #bj-tab-game #bj-player-hands-container .split-hand .cards-row > .playing-card {
+    flex: 0 0 clamp(56px, 5.2vw, 72px) !important;
+    width: clamp(56px, 5.2vw, 72px) !important;
+    max-width: none !important;
+    height: auto !important;
+    aspect-ratio: .70 !important;
+  }
+  #rc-stage #screen-blackjack.bj-live #bj-tab-game #bj-player-hands-container .split-hand .playing-card .card-corner-top,
+  #rc-stage #screen-blackjack.bj-live #bj-tab-game #bj-player-hands-container .split-hand .playing-card .card-corner-bottom {
+    font-size: clamp(13px, 1.25vw, 16px) !important;
+    line-height: .98 !important;
+    font-weight: 950 !important;
+  }
+  #rc-stage #screen-blackjack.bj-live #bj-tab-game #bj-player-hands-container .split-hand .playing-card .card-suit-center {
+    font-size: clamp(26px, 2.5vw, 34px) !important;
+    line-height: 1 !important;
+    opacity: 1 !important;
+  }
+}
+
+/* On desktop the floating balance chip sat on top of the first split hand.
+   Return it to its natural top-bar slot; phones keep the bottom-left overlay. */
+@media (min-width: 761px) {
+  #rc-stage #screen-blackjack > .top-bar .top-bar-balance {
+    position: static !important;
+    inset: auto !important;
+    top: auto !important;
+    right: auto !important;
+    bottom: auto !important;
+    left: auto !important;
+    z-index: 1 !important;
+    min-height: 40px !important;
+    max-width: none !important;
+    margin: 0 !important;
+    transform: none !important;
+  }
+}
+
+/* The balance is docked to the screen root by final-ui-fixes.js, so give the
+   desktop Blackjack chip a fixed top-right seat instead of a static flow box. */
+@media (min-width: 761px) {
+  #rc-stage #screen-blackjack > .top-bar-balance {
+    position: fixed !important;
+    top: max(12px, env(safe-area-inset-top, 0px)) !important;
+    right: max(170px, calc(env(safe-area-inset-right, 0px) + 164px)) !important;
+    bottom: auto !important;
+    left: auto !important;
+    z-index: 1200 !important;
+    min-height: 40px !important;
+    max-width: none !important;
+    margin: 0 !important;
+    transform: none !important;
+  }
+}
+
+/* Five-card hands stay inside their panel on regular phones. */
+@media (max-width: 760px) {
+  #rc-stage #screen-blackjack.bj-live #bj-tab-game #bj-player-hands-container .split-hand .cards-row:has(> .playing-card:nth-child(5)) > .playing-card {
+    flex-basis: 40px !important;
+    width: 40px !important;
+  }
+  #rc-stage #screen-blackjack.bj-live #bj-tab-game #bj-player-hands-container .split-hand .cards-row:has(> .playing-card:nth-child(5)) > .playing-card + .playing-card {
+    margin-left: -24px !important;
+  }
+}
+
+/* On short phones the three-column hand grid needs a tighter card fan. */
+@media (max-width: 760px) and (max-height: 679px) {
+  #rc-stage #screen-blackjack.bj-live #bj-tab-game #bj-player-hands-container .split-hand .cards-row:has(> .playing-card:nth-child(3)) > .playing-card {
+    flex-basis: 36px !important;
+    width: 36px !important;
+  }
+  #rc-stage #screen-blackjack.bj-live #bj-tab-game #bj-player-hands-container .split-hand .cards-row:has(> .playing-card:nth-child(3)) > .playing-card + .playing-card {
+    margin-left: -12px !important;
+  }
+  #rc-stage #screen-blackjack.bj-live #bj-tab-game #bj-player-hands-container .split-hand .cards-row:has(> .playing-card:nth-child(4)) > .playing-card {
+    flex-basis: 32px !important;
+    width: 32px !important;
+  }
+  #rc-stage #screen-blackjack.bj-live #bj-tab-game #bj-player-hands-container .split-hand .cards-row:has(> .playing-card:nth-child(4)) > .playing-card + .playing-card {
+    margin-left: -18px !important;
+  }
+  #rc-stage #screen-blackjack.bj-live #bj-tab-game #bj-player-hands-container .split-hand .cards-row:has(> .playing-card:nth-child(5)) > .playing-card {
+    flex-basis: 28px !important;
+    width: 28px !important;
+  }
+  #rc-stage #screen-blackjack.bj-live #bj-tab-game #bj-player-hands-container .split-hand .cards-row:has(> .playing-card:nth-child(5)) > .playing-card + .playing-card {
+    margin-left: -14px !important;
+  }
+}

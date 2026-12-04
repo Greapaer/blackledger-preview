@@ -683,3 +683,458 @@ button:disabled { cursor: not-allowed; }
 @media (prefers-reduced-motion: reduce) {
   .rc-win-card, .rc-win-overlay { transition: none !important; }
 }
+
+/* ===========================================================
+   15. FINAL PHONE CARD + BLACKJACK CONTROL LAYER
+   Kept at the end of the last stylesheet: legacy mobile sheets use
+   very specific !important card sizes, so this is the single override.
+   =========================================================== */
+@media (max-width: 760px) {
+  /* ---- shared card geometry: never let a phone squeeze a face ---- */
+  #rc-stage :is(#screen-blackjack,#screen-poker,#screen-baccarat) .playing-card {
+    box-sizing: border-box !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    aspect-ratio: .69 !important;
+    border-radius: 8px !important;
+  }
+  #rc-stage :is(#screen-blackjack,#screen-poker,#screen-baccarat) .cards-row > .playing-card {
+    flex-shrink: 0 !important;
+  }
+  #rc-stage :is(#screen-blackjack,#screen-poker,#screen-baccarat) .playing-card .card-corner-top,
+  #rc-stage :is(#screen-blackjack,#screen-poker,#screen-baccarat) .playing-card .card-corner-bottom {
+    font-family: 'Golos Text','Segoe UI',system-ui,sans-serif !important;
+    font-size: clamp(11.5px, 3.3vw, 14px) !important;
+    font-weight: 800 !important;
+    line-height: .98 !important;
+    letter-spacing: 0 !important;
+  }
+  #rc-stage :is(#screen-blackjack,#screen-poker,#screen-baccarat) .playing-card .card-suit-center {
+    font-size: clamp(19px, 5.4vw, 26px) !important;
+    line-height: 1 !important;
+  }
+
+  /* ---- Blackjack: controls live inside the felt, never outside it ---- */
+  #rc-stage #screen-blackjack #bj-tab-game .felt-table,
+  #rc-stage #screen-blackjack #bj-tab-game .felt-table:has(#bj-player-hands-container[data-hands="2"]),
+  #rc-stage #screen-blackjack #bj-tab-game .felt-table:has(#bj-player-hands-container[data-hands="3"]),
+  #rc-stage #screen-blackjack #bj-tab-game .felt-table:has(#bj-player-hands-container[data-hands="4"]) {
+    box-sizing: border-box !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: clamp(470px, 60svh, 545px) !important;
+    max-height: none !important;
+    padding: 14px 9px 10px !important;
+    gap: 8px !important;
+    justify-content: flex-start !important;
+    overflow: visible !important;
+  }
+  #rc-stage #screen-blackjack #bj-tab-game #bj-result-msg {
+    flex: 0 0 auto !important;
+    min-height: 34px !important;
+    margin: 0 !important;
+    padding: 4px 6px !important;
+  }
+  #rc-stage #screen-blackjack #bj-tab-game .hand-stage.is-playing {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+  #rc-stage #screen-blackjack #bj-hand-add-right[hidden] {
+    display: none !important;
+  }
+  #rc-stage #screen-blackjack #bj-action-row {
+    position: relative !important;
+    inset: auto !important;
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 8px !important;
+    flex: 0 0 auto !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    margin: auto 0 0 !important;
+    padding: 10px 0 0 !important;
+    border-top: 1px solid rgba(214,179,101,.16) !important;
+    box-sizing: border-box !important;
+  }
+  #rc-stage #screen-blackjack #bj-action-row > button {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+  }
+  #rc-stage #screen-blackjack #bj-action-row > button:last-child:nth-child(odd) {
+    grid-column: 1 / -1 !important;
+  }
+
+  /* Split hands: two readable cards side by side instead of a tall stack. */
+  #rc-stage #screen-blackjack #bj-tab-game #bj-player-hands-container > .split-container {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 4px !important;
+    width: 100% !important;
+    min-width: 0 !important;
+  }
+  #rc-stage #screen-blackjack #bj-tab-game #bj-player-hands-container .split-hand {
+    min-width: 0 !important;
+    padding: 22px 3px 6px !important;
+    border-radius: 9px !important;
+    overflow: visible !important;
+  }
+  #rc-stage #screen-blackjack #bj-tab-game #bj-player-hands-container .split-hand .split-hand-label {
+    padding-right: 16px !important;
+    font-size: .6rem !important;
+  }
+  #rc-stage #screen-blackjack #bj-tab-game #bj-player-hands-container .split-hand .cards-row {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    align-content: center !important;
+    justify-content: center !important;
+    gap: 3px !important;
+    min-height: 0 !important;
+    width: 100% !important;
+  }
+  #rc-stage #screen-blackjack #bj-tab-game #bj-player-hands-container .split-hand .cards-row > .playing-card {
+    flex: 0 0 calc((100% - 3px) / 2) !important;
+    width: calc((100% - 3px) / 2) !important;
+    min-width: 0 !important;
+    max-width: 58px !important;
+    height: auto !important;
+    aspect-ratio: .69 !important;
+  }
+
+  /* ---- Baccarat: three cards per hand stay inside their half ---- */
+  #rc-stage #screen-baccarat #bk-tab-game .hand-row .hand-area .cards-row {
+    width: 100% !important;
+    gap: 4px !important;
+    flex-wrap: nowrap !important;
+  }
+  #rc-stage #screen-baccarat #bk-tab-game .hand-row .hand-area .cards-row > .playing-card {
+    flex: 0 0 auto !important;
+    width: clamp(38px, calc((100% - 8px) / 3), 50px) !important;
+    min-width: 0 !important;
+    max-width: 50px !important;
+    height: auto !important;
+    aspect-ratio: .69 !important;
+  }
+
+  /* ---- Video Poker: readable main cards and larger multi-hand previews ---- */
+  #rc-stage #screen-videopoker #vp-tab-game #vp-handsGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 8px !important;
+    width: 100% !important;
+    min-width: 0 !important;
+  }
+  #rc-stage #screen-videopoker #vp-tab-game #vp-handsGrid > .vp-hand {
+    min-width: 0 !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+  #rc-stage #screen-videopoker #vp-tab-game #vp-handsGrid > .vp-hand.main-hand {
+    grid-column: 1 / -1 !important;
+  }
+  #rc-stage #screen-videopoker #vp-tab-game #vp-handsGrid .vp-hand-cards {
+    gap: 2px !important;
+    width: 100% !important;
+    min-width: 0 !important;
+  }
+  #rc-stage #screen-videopoker #vp-tab-game #vp-handsGrid .vp-hand.main-hand .vp-hand-cards > .playing-card {
+    flex: 0 0 auto !important;
+    width: clamp(50px, 14vw, 60px) !important;
+    max-width: calc((100% - 8px) / 5) !important;
+    height: auto !important;
+    aspect-ratio: .69 !important;
+  }
+  #rc-stage #screen-videopoker #vp-tab-game #vp-handsGrid .vp-hand.attached-hand .vp-hand-cards > .playing-card {
+    flex: 0 0 auto !important;
+    width: min(30px, calc((100% - 8px) / 5)) !important;
+    max-width: none !important;
+    height: auto !important;
+    aspect-ratio: .69 !important;
+    border-radius: 4px !important;
+  }
+  #rc-stage #screen-videopoker #vp-tab-game #vp-handsGrid .vp-hand.main-hand .card-corner-top,
+  #rc-stage #screen-videopoker #vp-tab-game #vp-handsGrid .vp-hand.main-hand .card-corner-bottom {
+    font-size: clamp(12.5px, 3.4vw, 15px) !important;
+    line-height: .98 !important;
+  }
+  #rc-stage #screen-videopoker #vp-tab-game #vp-handsGrid .vp-hand.main-hand .card-suit-center {
+    font-size: clamp(20px, 5.8vw, 28px) !important;
+  }
+  #rc-stage #screen-videopoker #vp-tab-game #vp-handsGrid .vp-hand.attached-hand .card-corner-top,
+  #rc-stage #screen-videopoker #vp-tab-game #vp-handsGrid .vp-hand.attached-hand .card-corner-bottom {
+    font-size: clamp(7.5px, 2vw, 9px) !important;
+    line-height: .96 !important;
+  }
+  #rc-stage #screen-videopoker #vp-tab-game #vp-handsGrid .vp-hand.attached-hand .card-suit-center {
+    font-size: clamp(11px, 3vw, 13.5px) !important;
+  }
+}
+
+/* ---- Shared action-button finish (Blackjack, Poker, Baccarat, VP) ---- */
+#rc-stage #screen-blackjack #bj-action-row > button,
+#rc-stage #screen-poker #pk-actionBtns > button,
+#rc-stage #screen-poker #pk-tab-game #pk-startBtn,
+#rc-stage #screen-baccarat #bk-tab-game .action-row > button,
+#rc-stage #screen-videopoker #vp-tab-game .vp-actions > button {
+  position: relative !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 7px !important;
+  min-width: 0 !important;
+  min-height: 46px !important;
+  padding: 0 14px !important;
+  border: 1px solid rgba(214,179,101,.42) !important;
+  border-radius: 12px !important;
+  font-family: 'Golos Text','Segoe UI',system-ui,sans-serif !important;
+  font-size: clamp(11.5px, 3.25vw, 13.5px) !important;
+  font-weight: 800 !important;
+  line-height: 1 !important;
+  letter-spacing: .045em !important;
+  text-transform: uppercase !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  cursor: pointer !important;
+  text-shadow: none !important;
+  transition: transform .16s ease, box-shadow .16s ease, filter .16s ease, border-color .16s ease !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.13), 0 7px 18px rgba(0,0,0,.28) !important;
+}
+#rc-stage #screen-blackjack #bj-action-row > button::after,
+#rc-stage #screen-poker #pk-actionBtns > button::after,
+#rc-stage #screen-baccarat #bk-tab-game .action-row > button::after,
+#rc-stage #screen-videopoker #vp-tab-game .vp-actions > button::after {
+  content: '' !important;
+  position: absolute !important;
+  inset: 0 !important;
+  pointer-events: none !important;
+  background: linear-gradient(180deg, rgba(255,255,255,.18), transparent 58%) !important;
+  opacity: .55 !important;
+}
+#rc-stage #screen-blackjack #bj-action-row > .btn-primary,
+#rc-stage #screen-poker #pk-actionBtns > .btn-primary,
+#rc-stage #screen-poker #pk-tab-game #pk-startBtn,
+#rc-stage #screen-baccarat #bk-tab-game .action-row > .btn-primary,
+#rc-stage #screen-videopoker #vp-tab-game .vp-actions > .btn-primary {
+  border-color: rgba(255,236,179,.72) !important;
+  background: linear-gradient(180deg, #f7e2a5 0%, #dfbd68 46%, #b98a2d 100%) !important;
+  color: #1a1207 !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.56), 0 8px 20px rgba(171,126,31,.3) !important;
+}
+#rc-stage #screen-blackjack #bj-action-row > .btn-secondary,
+#rc-stage #screen-poker #pk-actionBtns > .btn-secondary,
+#rc-stage #screen-baccarat #bk-tab-game .action-row > .btn-secondary,
+#rc-stage #screen-videopoker #vp-tab-game .vp-actions > .btn-secondary {
+  border-color: rgba(214,179,101,.4) !important;
+  background: linear-gradient(180deg, #173b2d 0%, #0a251b 100%) !important;
+  color: #f0da9d !important;
+}
+#rc-stage #screen-blackjack #bj-action-row > .btn-double {
+  border-color: rgba(239,204,121,.64) !important;
+  background: linear-gradient(180deg, #392b18 0%, #171009 100%) !important;
+  color: #f5d888 !important;
+}
+#rc-stage #screen-blackjack #bj-action-row > .btn-split,
+#rc-stage #screen-poker #pk-actionBtns > .btn-split {
+  border-color: rgba(105,198,157,.48) !important;
+  background: linear-gradient(180deg, #123b30 0%, #08251c 100%) !important;
+  color: #b5efd5 !important;
+}
+#rc-stage #screen-poker #pk-actionBtns > .btn-danger {
+  border-color: rgba(255,129,109,.5) !important;
+  background: linear-gradient(180deg, #4b1d18 0%, #26100d 100%) !important;
+  color: #ffc3b8 !important;
+}
+#rc-stage #screen-blackjack #bj-action-row > button:hover:not(:disabled),
+#rc-stage #screen-poker #pk-actionBtns > button:hover:not(:disabled),
+#rc-stage #screen-poker #pk-tab-game #pk-startBtn:hover:not(:disabled),
+#rc-stage #screen-baccarat #bk-tab-game .action-row > button:hover:not(:disabled),
+#rc-stage #screen-videopoker #vp-tab-game .vp-actions > button:hover:not(:disabled) {
+  transform: translateY(-1px) !important;
+  filter: brightness(1.06) !important;
+  border-color: rgba(247,224,157,.78) !important;
+}
+#rc-stage #screen-blackjack #bj-action-row > button:active:not(:disabled),
+#rc-stage #screen-poker #pk-actionBtns > button:active:not(:disabled),
+#rc-stage #screen-poker #pk-tab-game #pk-startBtn:active:not(:disabled),
+#rc-stage #screen-baccarat #bk-tab-game .action-row > button:active:not(:disabled),
+#rc-stage #screen-videopoker #vp-tab-game .vp-actions > button:active:not(:disabled) {
+  transform: translateY(0) scale(.985) !important;
+}
+#rc-stage #screen-blackjack #bj-action-row > button:disabled,
+#rc-stage #screen-poker #pk-actionBtns > button:disabled,
+#rc-stage #screen-poker #pk-tab-game #pk-startBtn:disabled,
+#rc-stage #screen-baccarat #bk-tab-game .action-row > button:disabled,
+#rc-stage #screen-videopoker #vp-tab-game .vp-actions > button:disabled {
+  opacity: .38 !important;
+  filter: saturate(.45) !important;
+  box-shadow: none !important;
+  cursor: not-allowed !important;
+  transform: none !important;
+}
+
+/* ===========================================================
+   16. BLACKJACK GAME MODE
+   - desktop: the action deck always stays inside the felt
+   - phone: an active hand locks to the viewport, so dealer, all
+     hands and buttons are visible together without page scrolling
+   =========================================================== */
+@media (min-width: 761px) {
+  #rc-stage #screen-blackjack #bj-tab-game .felt-table {
+    height: auto !important;
+    max-height: none !important;
+    min-height: clamp(470px, 58vh, 580px) !important;
+    padding: 18px 14px 14px !important;
+    overflow: visible !important;
+  }
+  #rc-stage #screen-blackjack #bj-action-row {
+    display: flex !important;
+    flex-flow: row wrap !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 10px !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    margin: auto 0 0 !important;
+    padding: 12px 0 0 !important;
+    border-top: 1px solid rgba(214,179,101,.16) !important;
+    box-sizing: border-box !important;
+  }
+  #rc-stage #screen-blackjack #bj-action-row > button {
+    flex: 0 1 190px !important;
+    width: auto !important;
+    min-width: 140px !important;
+    max-width: 220px !important;
+  }
+}
+
+@media (max-width: 760px) {
+  /* Video Poker wraps attached hands in .vp-attached; make that wrapper full width. */
+  #rc-stage #screen-videopoker #vp-tab-game #vp-handsGrid > .vp-attached {
+    display: grid !important;
+    grid-column: 1 / -1 !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 8px !important;
+    width: 100% !important;
+    min-width: 0 !important;
+  }
+  #rc-stage #screen-videopoker #vp-tab-game #vp-handsGrid > .vp-attached > .vp-hand {
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+  }
+
+  /* Compact split-hand chrome: labels/bet share one row, result sits under cards. */
+  #rc-stage #screen-blackjack.bj-live #bj-tab-game #bj-dealer-cards,
+  #rc-stage #screen-blackjack.bj-live #bj-tab-game #bj-player-cards,
+  #rc-stage #screen-blackjack.bj-live #bj-tab-game #bj-player-hands-container .split-hand .cards-row {
+    min-height: 0 !important;
+  }
+  #rc-stage #screen-blackjack.bj-live #bj-tab-game #bj-player-hands-container .split-hand {
+    padding: 24px 4px 5px !important;
+  }
+  #rc-stage #screen-blackjack.bj-live #bj-tab-game #bj-player-hands-container .split-hand .split-hand-label,
+  #rc-stage #screen-blackjack.bj-live #bj-tab-game #bj-player-hands-container .split-hand .split-hand-bet {
+    position: absolute !important;
+    top: 6px !important;
+    z-index: 9 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    line-height: 1 !important;
+  }
+  #rc-stage #screen-blackjack.bj-live #bj-tab-game #bj-player-hands-container .split-hand .split-hand-label {
+    left: 7px !important;
+    font-size: .58rem !important;
+    letter-spacing: .07em !important;
+  }
+  #rc-stage #screen-blackjack.bj-live #bj-tab-game #bj-player-hands-container .split-hand .split-hand-bet {
+    right: 7px !important;
+    font-size: .6rem !important;
+  }
+  #rc-stage #screen-blackjack.bj-live #bj-tab-game #bj-player-hands-container .split-hand .score-display {
+    min-height: 0 !important;
+    margin: 2px 0 0 !important;
+    padding: 0 !important;
+    font-size: .72rem !important;
+    line-height: 1.1 !important;
+  }
+  #rc-stage #screen-blackjack.bj-live #bj-tab-game #bj-player-hands-container .split-hand .split-hand-result {
+    min-height: 0 !important;
+    margin: 2px 0 0 !important;
+    padding: 0 !important;
+    background: transparent !important;
+    font-size: .58rem !important;
+    line-height: 1.15 !important;
+  }
+
+  /* One compact action bar inside the felt. Four eligible actions fit on one row. */
+  #rc-stage #screen-blackjack.bj-live #bj-action-row {
+    display: grid !important;
+    grid-auto-flow: column !important;
+    grid-auto-columns: minmax(0, 1fr) !important;
+    grid-template-columns: none !important;
+    gap: 6px !important;
+    margin: 0 !important;
+    padding: 8px 0 0 !important;
+  }
+  #rc-stage #screen-blackjack.bj-live #bj-action-row > button,
+  #rc-stage #screen-blackjack.bj-live #bj-action-row > button:last-child:nth-child(odd) {
+    grid-column: auto !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    height: 44px !important;
+    min-height: 44px !important;
+    padding: 0 5px !important;
+    border-radius: 10px !important;
+    font-size: clamp(10px, 2.85vw, 12px) !important;
+    letter-spacing: .025em !important;
+  }
+
+  /* Active hand: exact viewport height; bet controls return after the round. */
+  #rc-stage #screen-blackjack.bj-live {
+    display: flex !important;
+    flex-direction: column !important;
+    height: 100dvh !important;
+    min-height: 0 !important;
+    max-height: 100dvh !important;
+    overflow: hidden !important;
+  }
+  #rc-stage #screen-blackjack.bj-live > header,
+  #rc-stage #screen-blackjack.bj-live .speed-toggle {
+    display: none !important;
+  }
+  #rc-stage #screen-blackjack.bj-live > nav {
+    flex: 0 0 auto !important;
+  }
+  #rc-stage #screen-blackjack.bj-live #bj-tab-game.section {
+    display: flex !important;
+    flex: 1 1 auto !important;
+    min-height: 0 !important;
+    padding: 0 9px 8px !important;
+  }
+  #rc-stage #screen-blackjack.bj-live #bj-tab-game .game-wrapper {
+    display: flex !important;
+    flex: 1 1 auto !important;
+    flex-direction: column !important;
+    gap: 0 !important;
+    width: 100% !important;
+    min-height: 0 !important;
+  }
+  #rc-stage #screen-blackjack.bj-live #bj-tab-game .felt-table,
+  #rc-stage #screen-blackjack.bj-live #bj-tab-game .felt-table:has(#bj-player-hands-container[data-hands="2"]),
+  #rc-stage #screen-blackjack.bj-live #bj-tab-game .felt-table:has(#bj-player-hands-container[data-hands="3"]),
+  #rc-stage #screen-blackjack.bj-live #bj-tab-game .felt-table:has(#bj-player-hands-container[data-hands="4"]) {
+    flex: 1 1 auto !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    padding: 12px 9px 52px !important;
+    justify-content: space-between !important;
+    gap: 8px !important;
+  }
+  #rc-stage #screen-blackjack.bj-live .deck-indicator,
+  #rc-stage #screen-blackjack.bj-live .bet-area {
+    display: none !important;
+  }
+}
