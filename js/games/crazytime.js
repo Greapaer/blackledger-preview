@@ -306,6 +306,7 @@
       var hiddenChipCount = Math.max(0, chips.length - visibleChips.length);
       card.innerHTML =
         '<span class="ct-zone-label">' + esc(z.label) + '</span>' +
+        '<span class="ct-zone-sub">' + esc(z.sub) + '</span>' +
         (amount ? '<span class="ct-zone-amount" id="ct-bet-' + z.id.replace(/\s+/g, '-').toLowerCase() + '">' + fmt(amount) + '</span>' : '') +
         (amount ? '<span class="ct-zone-chip-stack" aria-hidden="true">' + chipStackHTML + (hiddenChipCount ? '<b>+' + hiddenChipCount + '</b>' : '') + '</span>' : '') +
         '<span class="ct-zone-sheen" aria-hidden="true"></span>';

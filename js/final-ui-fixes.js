@@ -2,7 +2,7 @@
 (function () {
   'use strict';
 
-  var gameIds = ['blackjack', 'poker', 'baccarat', 'videopoker'];
+  var gameIds = ['blackjack', 'poker', 'roulette', 'baccarat', 'videopoker'];
   gameIds.forEach(function (gameId) {
     var screen = document.getElementById('screen-' + gameId);
     if (!screen) return;
