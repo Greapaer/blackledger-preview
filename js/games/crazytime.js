@@ -91,6 +91,29 @@
   }
   function stackCount(stack) { return Object.keys(stack || {}).reduce(function (sum, key) { return sum + (Number(stack[key]) || 0); }, 0); }
 
+  var CHIP_COLORS = { 10:'#aab8ca', 50:'#da485c', 100:'#328fd0', 500:'#28a36e', 1000:'#8954bf', 5000:'#d6a52e' };
+  var ZONE_MARKS = { 'Coin Flip': '◉', 'Cash Hunt': '◎', 'Pachinko': '✺', 'Crazy Time': '★' };
+
+  function zoneCardMarkup(z, amount, stack) {
+    var chips = [];
+    Object.keys(stack || {}).map(Number).sort(function (a, b) { return a - b; }).forEach(function (value) {
+      for (var n = 0; n < (stack[value] || 0); n++) chips.push(value);
+    });
+    var visibleChips = chips.slice(-3);
+    var chipStackHTML = visibleChips.map(function (value) {
+      return '<i style="--chip-color:' + (CHIP_COLORS[value] || '#d6a52e') + '" title="Фишка ' + value + '">' + (value >= 1000 ? (value / 1000) + 'k' : value) + '</i>';
+    }).join('');
+    var hiddenChipCount = Math.max(0, chips.length - visibleChips.length);
+    var mark = /^\d+$/.test(z.id) ? '' : '<span class="ct-zone-mark" aria-hidden="true">' + esc(ZONE_MARKS[z.id] || '✦') + '</span>';
+    var slug = z.id.replace(/\s+/g, '-').toLowerCase();
+    return mark +
+      '<span class="ct-zone-label">' + esc(z.label) + '</span>' +
+      '<span class="ct-zone-sub">' + esc(z.sub) + '</span>' +
+      (amount ? '<span class="ct-zone-amount" id="ct-bet-' + slug + '">' + fmt(amount) + '</span>' : '') +
+      (amount ? '<span class="ct-zone-chip-stack" aria-hidden="true">' + chipStackHTML + (hiddenChipCount ? '<b>+' + hiddenChipCount + '</b>' : '') + '</span>' : '') +
+      '<span class="ct-zone-sheen" aria-hidden="true"></span>';
+  }
+
   function loadStats() {
     try { return JSON.parse(localStorage.getItem(STATS_KEY) || '{}'); } catch (e) { return {}; }
   }
@@ -279,8 +302,6 @@
 
     var numberOrder = ['1', '2', '5', '10'];
     var bonusOrder = ['Coin Flip', 'Pachinko', 'Cash Hunt', 'Crazy Time'];
-    var zoneMarks = { '1': '1', '2': '2', '5': '5', '10': '10', 'Coin Flip': '◉', 'Cash Hunt': '◎', 'Pachinko': '✺', 'Crazy Time': '★' };
-    var chipColors = { 10:'#aab8ca', 50:'#da485c', 100:'#328fd0', 500:'#28a36e', 1000:'#8954bf', 5000:'#d6a52e' };
 
     function addZoneCard(zoneId, target) {
       var z = ZONES.find(function (zone) { return zone.id === zoneId; });
@@ -294,22 +315,7 @@
       card.setAttribute('aria-pressed', selectedZone === z.id ? 'true' : 'false');
       card.setAttribute('aria-label', z.label + (amount ? ' · ставка ' + fmtText(amount) : ' · поставить фишку ' + selectedChip));
       card.style.setProperty('--zone-color', z.color);
-      var stack = betStacks[z.id] || {};
-      var chips = [];
-      Object.keys(stack).map(Number).sort(function (a, b) { return a - b; }).forEach(function (value) {
-        for (var n = 0; n < (stack[value] || 0); n++) chips.push(value);
-      });
-      var visibleChips = chips.slice(-3);
-      var chipStackHTML = visibleChips.map(function (value) {
-        return '<i style="--chip-color:' + (chipColors[value] || '#d6a52e') + '" title="Фишка ' + value + '">' + (value >= 1000 ? (value / 1000) + 'k' : value) + '</i>';
-      }).join('');
-      var hiddenChipCount = Math.max(0, chips.length - visibleChips.length);
-      card.innerHTML =
-        '<span class="ct-zone-label">' + esc(z.label) + '</span>' +
-        '<span class="ct-zone-sub">' + esc(z.sub) + '</span>' +
-        (amount ? '<span class="ct-zone-amount" id="ct-bet-' + z.id.replace(/\s+/g, '-').toLowerCase() + '">' + fmt(amount) + '</span>' : '') +
-        (amount ? '<span class="ct-zone-chip-stack" aria-hidden="true">' + chipStackHTML + (hiddenChipCount ? '<b>+' + hiddenChipCount + '</b>' : '') + '</span>' : '') +
-        '<span class="ct-zone-sheen" aria-hidden="true"></span>';
+      card.innerHTML = zoneCardMarkup(z, amount, betStacks[z.id] || {});
       card.dataset.action = 'place-chip';
       card.disabled = spinning || inBonus;
       target.appendChild(card);
@@ -322,13 +328,42 @@
   }
 
 
+  function findZoneCard(zone) {
+    var cards = ROOT.querySelectorAll('.ct-zone[data-zone]');
+    for (var i = 0; i < cards.length; i++) {
+      if (cards[i].dataset.zone === zone) return cards[i];
+    }
+    return null;
+  }
+
+  // Update the tapped card in place. Rebuilding the whole grid on every chip
+  // removed the element under the finger and made rapid taps feel dead.
+  function refreshBetCard(zone) {
+    var card = findZoneCard(zone);
+    var z = ZONES.find(function (item) { return item.id === zone; });
+    if (!card || !z) return;
+    var amount = bets[zone] || 0;
+    card.classList.toggle('selected', selectedZone === zone);
+    card.classList.toggle('has-bet', amount > 0);
+    card.setAttribute('aria-pressed', selectedZone === zone ? 'true' : 'false');
+    card.setAttribute('aria-label', z.label + (amount ? ' · ставка ' + fmtText(amount) : ' · поставить фишку ' + selectedChip));
+    card.innerHTML = zoneCardMarkup(z, amount, betStacks[zone] || {});
+
+    var all = ROOT.querySelectorAll('.ct-zone.selected');
+    for (var i = 0; i < all.length; i++) {
+      if (all[i] === card) continue;
+      all[i].classList.remove('selected');
+      all[i].setAttribute('aria-pressed', 'false');
+    }
+  }
+
   function handleBetGridClick(event) {
     var card = event.target && event.target.closest ? event.target.closest('button.ct-zone[data-zone]') : null;
     if (!card || !event.currentTarget.contains(card) || card.disabled) return;
     event.preventDefault();
     // Do not debounce real taps: each distinct click/touch is one chip placement.
     var zone = card.dataset.zone;
-    // Immediate press feedback before the card list is refreshed.
+    // Immediate press feedback before the card values are refreshed.
     card.classList.add('tap-confirm');
     placeBet(zone);
   }
@@ -394,9 +429,10 @@
     betStacks[zone] = betStacks[zone] || {};
     betStacks[zone][amt] = (betStacks[zone][amt] || 0) + 1;
     selectedZone = zone;
-    renderBets();
+    refreshBetCard(zone);
+    renderChipTray();
     updateUI();
-    var landed = ROOT.querySelector('.ct-zone[data-zone="' + zone.replace(/\"/g, '') + '"]');
+    var landed = findZoneCard(zone);
     if (landed) { landed.classList.remove('chip-landed'); void landed.offsetWidth; landed.classList.add('chip-landed'); }
     var sel = $('ct-selectedZone');
     if (sel) sel.textContent = 'Ставка на ' + zone + ' · всего ' + fmtText(bets[zone]);

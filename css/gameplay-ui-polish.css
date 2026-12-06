@@ -1752,3 +1752,349 @@
   line-height: 1;
   letter-spacing: 0.035em;
 }
+
+/* ========================================================================== */
+/* Final pass: live balance placement, readable phone cards, centered          */
+/* Baccarat hands, compact Video Poker mini-cards and a richer Crazy Time.     */
+/* ========================================================================== */
+
+/* Desktop wallets belong in the top bar. Phones keep the bottom-left dock. */
+@media (min-width: 761px) {
+  #rc-stage #screen-roulette .top-bar-right > .top-bar-balance {
+    position: static !important;
+    inset: auto !important;
+    top: auto !important;
+    right: auto !important;
+    bottom: auto !important;
+    left: auto !important;
+    min-width: 0 !important;
+    min-height: 40px !important;
+    padding: 6px 12px !important;
+    border-radius: 999px !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    gap: 7px !important;
+    z-index: 1 !important;
+    transform: none !important;
+  }
+  #rc-stage #screen-roulette .top-bar-right > .top-bar-balance .tbl-label {
+    display: block !important;
+    font-size: .56rem !important;
+    letter-spacing: .08em !important;
+  }
+  #rc-stage #screen-roulette .top-bar-right > .top-bar-balance .tbl-amount {
+    font-size: .92rem !important;
+  }
+
+  /* The same top-bar placement for every other table. Several legacy patches
+     hard-coded a fixed bottom-left chip, so reset it here for desktop only. */
+  #rc-stage :is(#screen-blackjack, #screen-poker, #screen-baccarat, #screen-videopoker) > .top-bar .top-bar-right > .top-bar-balance {
+    position: static !important;
+    inset: auto !important;
+    top: auto !important;
+    right: auto !important;
+    bottom: auto !important;
+    left: auto !important;
+    z-index: 1 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 7px !important;
+    width: auto !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    min-height: 40px !important;
+    height: auto !important;
+    margin: 0 !important;
+    padding: 6px 12px !important;
+    border: 1px solid rgba(201,168,76,.25) !important;
+    border-radius: 999px !important;
+    background: rgba(201,168,76,.08) !important;
+    box-shadow: none !important;
+    transform: none !important;
+    white-space: nowrap !important;
+  }
+  #rc-stage :is(#screen-blackjack, #screen-poker, #screen-baccarat, #screen-videopoker) > .top-bar .top-bar-right > .top-bar-balance .tbl-label {
+    display: inline !important;
+    color: rgba(201,168,76,.75) !important;
+    font-size: .58rem !important;
+    letter-spacing: .08em !important;
+  }
+  #rc-stage :is(#screen-blackjack, #screen-poker, #screen-baccarat, #screen-videopoker) > .top-bar .top-bar-right > .top-bar-balance .tbl-amount {
+    color: #f3dd9c !important;
+    font-size: .92rem !important;
+    line-height: 1.1 !important;
+  }
+}
+
+/* Blackjack cards on phones: the centre pip no longer has to shout. */
+@media (max-width: 760px) {
+  #rc-stage #screen-blackjack #bj-tab-game .felt-table .cards-row > .playing-card .card-suit-center {
+    font-size: clamp(17px, 4.9vw, 23px) !important;
+    line-height: 1 !important;
+  }
+  #rc-stage #screen-blackjack #bj-tab-game #bj-player-hands-container[data-hands] .split-hand .playing-card .card-suit-center {
+    font-size: clamp(13px, 3.9vw, 17px) !important;
+    line-height: 1 !important;
+  }
+  #rc-stage #screen-blackjack #bj-tab-game #bj-player-hands-container[data-hands] .split-hand .cards-row:has(> .playing-card:nth-child(3)) .playing-card .card-suit-center {
+    font-size: clamp(11px, 3.3vw, 15px) !important;
+  }
+}
+
+/* Baccarat: make the two hands share the full felt width and centre each
+   card group on its own label, regardless of the divider or scrollbar. */
+#rc-stage #screen-baccarat #bk-tab-game .hand-row {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin-inline: auto !important;
+  justify-content: center !important;
+  gap: 0 !important;
+}
+#rc-stage #screen-baccarat #bk-tab-game .hand-row .hand-area {
+  flex: 1 1 0 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  min-width: 0 !important;
+  text-align: center !important;
+}
+#rc-stage #screen-baccarat #bk-tab-game .hand-row .cards-row {
+  width: 100% !important;
+  margin-inline: auto !important;
+  justify-content: center !important;
+}
+#rc-stage #screen-baccarat #bk-tab-game .hand-row > div[style*="width:1px"] {
+  flex: 0 0 1px !important;
+  align-self: stretch !important;
+}
+
+/* Video Poker: AUTO was covering the card face; the gold outline is enough. */
+#rc-stage #screen-videopoker #vp-tab-game #vp-handsGrid .vp-flip .vp-hold-badge.vp-auto,
+#rc-stage #screen-videopoker #vp-tab-game #vp-handsGrid .vp-hand.attached-hand .vp-flip .vp-hold-badge.vp-auto {
+  display: none !important;
+}
+
+/* Video Poker desktop mini hands: rank top-left, suit beneath, tiny centre pip. */
+@media (min-width: 761px) {
+  #rc-stage #screen-videopoker #vp-tab-game #vp-handsGrid .vp-hand.attached-hand .playing-card {
+    width: 40px !important;
+    min-width: 40px !important;
+    max-width: 40px !important;
+    height: 58px !important;
+    flex: 0 0 40px !important;
+    aspect-ratio: auto !important;
+  }
+  #rc-stage #screen-videopoker #vp-tab-game #vp-handsGrid .vp-hand.attached-hand .vp-flip .card-front .card-corner-top,
+  #rc-stage #screen-videopoker #vp-tab-game #vp-handsGrid .vp-hand.attached-hand .vp-flip .card-front .card-corner-bottom {
+    display: flex !important;
+    position: absolute !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    justify-content: flex-start !important;
+    gap: 0 !important;
+    width: auto !important;
+    height: auto !important;
+    padding: 0 !important;
+    font-size: 10px !important;
+    line-height: .92 !important;
+    text-align: left !important;
+  }
+  #rc-stage #screen-videopoker #vp-tab-game #vp-handsGrid .vp-hand.attached-hand .vp-flip .card-front .card-corner-top {
+    top: 3px !important;
+    left: 4px !important;
+    right: auto !important;
+    bottom: auto !important;
+    transform: none !important;
+  }
+  #rc-stage #screen-videopoker #vp-tab-game #vp-handsGrid .vp-hand.attached-hand .vp-flip .card-front .card-corner-bottom {
+    display: none !important;
+  }
+  #rc-stage #screen-videopoker #vp-tab-game #vp-handsGrid .vp-hand.attached-hand .vp-flip .card-front .card-corner-top .suit {
+    display: block !important;
+    margin: 0 !important;
+    font-size: .8em !important;
+    line-height: .9 !important;
+  }
+  #rc-stage #screen-videopoker #vp-tab-game #vp-handsGrid .vp-hand.attached-hand .vp-flip .card-front .card-suit-center {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    font-size: 10px !important;
+    line-height: 1 !important;
+    opacity: .42 !important;
+    filter: none !important;
+  }
+  #rc-stage #screen-videopoker #vp-tab-game #vp-handsGrid .vp-hand.attached-hand .vp-flip .vp-hold-badge:not(.vp-auto) {
+    top: 3px !important;
+    right: 3px !important;
+    left: auto !important;
+    bottom: auto !important;
+    min-width: 0 !important;
+    padding: 1px 3px !important;
+    transform: none !important;
+    font-size: 6px !important;
+    letter-spacing: 0 !important;
+  }
+}
+
+/* Phone Video Poker: paint attached hands in one pass and keep their boxes
+   isolated so a 21-hand game does not trigger page-wide layout work. */
+@media (max-width: 760px) {
+  #rc-stage #screen-videopoker #vp-tab-game #vp-handsGrid > .vp-attached > .vp-hand {
+    contain: layout style paint;
+  }
+  #rc-stage #screen-videopoker #vp-tab-game #vp-handsGrid .vp-hand.attached-hand .vp-flip-inner,
+  #rc-stage #screen-videopoker #vp-tab-game #vp-handsGrid .vp-hand.attached-hand .vp-flip,
+  #rc-stage #screen-videopoker #vp-tab-game #vp-handsGrid .vp-hand.attached-hand {
+    transition: none !important;
+    animation: none !important;
+  }
+  #rc-stage #screen-videopoker #vp-tab-game #vp-handsGrid .vp-hand.attached-hand .vp-flip .vp-hold-badge.vp-auto {
+    display: none !important;
+  }
+}
+
+/* Crazy Time header: compact show banner instead of a half-screen title. */
+@media (min-width: 761px) {
+  #rc-stage #screen-crazytime > .top-bar {
+    min-height: 54px !important;
+    padding: 7px 2px !important;
+  }
+  #rc-stage #screen-crazytime > header {
+    margin: 10px auto 8px !important;
+    padding: 14px 20px 15px !important;
+    border-radius: 18px !important;
+  }
+  #rc-stage #screen-crazytime > header .header-ornament {
+    margin-bottom: 4px !important;
+    font-size: .56rem !important;
+  }
+  #rc-stage #screen-crazytime > header h1 {
+    font-size: clamp(1.55rem, 2.6vw, 2.35rem) !important;
+    letter-spacing: .06em !important;
+  }
+  #rc-stage #screen-crazytime > header h1 > span {
+    margin-top: 5px !important;
+    font-size: clamp(.56rem, .9vw, .7rem) !important;
+    letter-spacing: .14em !important;
+  }
+  #rc-stage #screen-crazytime > header .gold-line {
+    width: min(220px, 32%) !important;
+    margin-top: 10px !important;
+  }
+  #rc-stage #screen-crazytime > nav {
+    margin-bottom: 10px !important;
+  }
+  #rc-stage #screen-crazytime > nav .tab-btn {
+    min-height: 36px !important;
+    padding: 7px 16px !important;
+    font-size: .68rem !important;
+  }
+  #rc-stage #screen-crazytime #ct-tab-game .ct-wheel-wrap {
+    width: min(100%, 540px, 52dvh, 38vw) !important;
+    max-width: 540px !important;
+  }
+}
+@media (max-width: 760px) {
+  #rc-stage #screen-crazytime > header {
+    margin: 6px auto 5px !important;
+    padding: 5px 8px 6px !important;
+    border-radius: 14px !important;
+  }
+  #rc-stage #screen-crazytime > header .header-ornament {
+    margin-bottom: 2px !important;
+    font-size: .46rem !important;
+  }
+  #rc-stage #screen-crazytime > header h1 {
+    font-size: clamp(1.15rem, 5.6vw, 1.42rem) !important;
+  }
+}
+
+/* Crazy Time bet spots: colour-coded capsules with a lit top rail. */
+#rc-stage #screen-crazytime #ct-tab-game .ct-zone {
+  border-color: color-mix(in srgb, var(--zone-color) 52%, rgba(255,255,255,.14)) !important;
+  background:
+    radial-gradient(ellipse at 50% 0%, color-mix(in srgb, var(--zone-color) 34%, transparent), transparent 66%),
+    linear-gradient(158deg, color-mix(in srgb, var(--zone-color) 19%, #10172a), #070b16 76%) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.16),
+    inset 0 -22px 30px rgba(0,0,0,.18),
+    0 8px 20px rgba(0,0,0,.32),
+    0 0 0 1px color-mix(in srgb, var(--zone-color) 20%, transparent) !important;
+  touch-action: manipulation;
+}
+#rc-stage #screen-crazytime #ct-tab-game .ct-zone::before {
+  inset: 0 0 auto 0 !important;
+  width: auto !important;
+  height: 3px !important;
+  border-radius: 13px 13px 0 0 !important;
+  background: linear-gradient(90deg, transparent, var(--zone-color) 16%, #fff6cf 50%, var(--zone-color) 84%, transparent) !important;
+  box-shadow: 0 0 14px color-mix(in srgb, var(--zone-color) 68%, transparent) !important;
+  opacity: .95 !important;
+}
+#rc-stage #screen-crazytime #ct-tab-game .ct-zone::after {
+  z-index: -1 !important;
+  inset: auto -22px -42px auto !important;
+  width: 110px !important;
+  height: 110px !important;
+  border-radius: 50% !important;
+  background: radial-gradient(circle, color-mix(in srgb, var(--zone-color) 36%, transparent), transparent 70%) !important;
+  filter: blur(16px) !important;
+  opacity: .55 !important;
+}
+#rc-stage #screen-crazytime #ct-tab-game .ct-zone:not(:disabled):hover {
+  transform: translateY(-3px) scale(1.01) !important;
+  border-color: color-mix(in srgb, var(--zone-color) 78%, #fff) !important;
+  filter: brightness(1.13) !important;
+}
+#rc-stage #screen-crazytime #ct-tab-game .ct-zone:not(:disabled):active {
+  transform: translateY(0) scale(.985) !important;
+}
+#rc-stage #screen-crazytime #ct-tab-game .ct-zone.selected,
+#rc-stage #screen-crazytime #ct-tab-game .ct-zone.has-bet {
+  border-color: color-mix(in srgb, var(--zone-color) 88%, #fff) !important;
+  filter: brightness(1.1) !important;
+  box-shadow:
+    0 0 0 2px color-mix(in srgb, var(--zone-color) 30%, transparent),
+    0 0 24px color-mix(in srgb, var(--zone-color) 36%, transparent),
+    inset 0 1px 0 rgba(255,255,255,.2),
+    0 8px 20px rgba(0,0,0,.32) !important;
+}
+#rc-stage #screen-crazytime #ct-tab-game .ct-zone-label {
+  color: #fffaf0 !important;
+  text-shadow: 0 2px 10px rgba(0,0,0,.62), 0 0 18px color-mix(in srgb, var(--zone-color) 18%, transparent) !important;
+}
+#rc-stage #screen-crazytime #ct-tab-game .ct-zone-mark {
+  position: relative !important;
+  z-index: 2 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  border: 1px solid color-mix(in srgb, var(--zone-color) 62%, rgba(255,255,255,.3)) !important;
+  border-radius: 8px !important;
+  background: color-mix(in srgb, var(--zone-color) 24%, rgba(5,9,20,.72)) !important;
+  color: #fff5d6 !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.22), 0 0 12px color-mix(in srgb, var(--zone-color) 26%, transparent) !important;
+  text-shadow: 0 1px 3px rgba(0,0,0,.6) !important;
+}
+@media (max-width: 760px) {
+  #rc-stage #screen-crazytime #ct-tab-game .ct-zone-mark {
+    display: none !important;
+  }
+  #rc-stage #screen-crazytime #ct-tab-game .ct-zone::after {
+    display: none !important;
+  }
+  /* The wheel keeps rotating, but the expensive glow filters and 54 sheen
+     layers are dropped on phones. */
+  #rc-stage #screen-crazytime #ct-wheelSvg [filter] {
+    filter: none !important;
+  }
+  #rc-stage #screen-crazytime #ct-wheelSvg .ct-wheel-sector-sheen {
+    display: none !important;
+  }
+  #rc-stage #screen-crazytime #ct-wheelSvg {
+    will-change: transform;
+  }
+}

@@ -1,16 +1,44 @@
-/* Keep the one intended Crazy Time wallet dock; remove retired duplicate balance chips. */
+/* Keep one wallet dock per game. Phones use the screen-root dock; desktop
+   returns the same chip to its natural top-bar slot so it does not float. */
 (function () {
   'use strict';
 
+  var phoneQuery = window.matchMedia('(max-width: 760px)');
   var gameIds = ['blackjack', 'poker', 'roulette', 'baccarat', 'videopoker'];
+  var docks = [];
+
   gameIds.forEach(function (gameId) {
     var screen = document.getElementById('screen-' + gameId);
     if (!screen) return;
-    var balanceDock = screen.querySelector('.top-bar-balance');
-    if (balanceDock && balanceDock.parentElement !== screen) {
-      screen.appendChild(balanceDock);
-    }
+    var dock = screen.querySelector('.top-bar-balance');
+    if (!dock) return;
+    docks.push({
+      screen: screen,
+      dock: dock,
+      home: dock.parentElement,
+      next: dock.nextElementSibling
+    });
   });
+
+  function placeDocks() {
+    var mobile = phoneQuery.matches;
+    docks.forEach(function (item) {
+      if (mobile) {
+        if (item.dock.parentElement !== item.screen) item.screen.appendChild(item.dock);
+        return;
+      }
+      // Reinsert before the profile button (or as the first top-bar item).
+      if (!item.home) return;
+      var before = item.next && item.next.parentElement === item.home ? item.next : null;
+      if (item.dock.parentElement !== item.home || item.dock.nextElementSibling !== before) {
+        item.home.insertBefore(item.dock, before);
+      }
+    });
+  }
+
+  placeDocks();
+  if (phoneQuery.addEventListener) phoneQuery.addEventListener('change', placeDocks);
+  else if (phoneQuery.addListener) phoneQuery.addListener(placeDocks);
 
   var crazyTimeScreen = document.getElementById('screen-crazytime');
   if (crazyTimeScreen) {

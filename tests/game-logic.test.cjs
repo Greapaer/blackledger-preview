@@ -141,7 +141,7 @@ test('every JavaScript source file parses with the current Node runtime', () => 
 
 test('Blackjack totals correctly handle face cards, soft aces and busts', () => {
   const source = read('js/games/blackjack.js');
-  const context = compileFunctions(source, ['cardVal','handTotal'], {});
+  const context = compileFunctions(source, ['cardVal','handTotal','dealerHasNatural'], {});
   assert.equal(context.cardVal('K'), 10);
   assert.equal(context.cardVal('10'), 10);
   assert.equal(context.handTotal([{rank:'10'},{rank:'9'}]), 19);
@@ -149,6 +149,76 @@ test('Blackjack totals correctly handle face cards, soft aces and busts', () => 
   assert.equal(context.handTotal([{rank:'A'},{rank:'A'},{rank:'9'}]), 21);
   assert.equal(context.handTotal([{rank:'A'},{rank:'K'},{rank:'9'}]), 20);
   assert.equal(context.handTotal([{rank:'K'},{rank:'9'},{rank:'5'}]), 24);
+});
+
+test('Blackjack dealer natural ends the round immediately on an Ace plus ten', () => {
+  const source = read('js/games/blackjack.js');
+  const context = compileFunctions(source, ['cardVal','handTotal','dealerHasNatural'], {});
+  assert.equal(context.dealerHasNatural([{rank:'A'},{rank:'10'}]), true);
+  assert.equal(context.dealerHasNatural([{rank:'A'},{rank:'K'}]), true);
+  assert.equal(context.dealerHasNatural([{rank:'A'},{rank:'Q'}]), true);
+  assert.equal(context.dealerHasNatural([{rank:'10'},{rank:'A'}]), true);
+  assert.equal(context.dealerHasNatural([{rank:'A'},{rank:'9'}]), false);
+  assert.equal(context.dealerHasNatural([{rank:'A'},{rank:'A'}]), false);
+  assert.equal(context.dealerHasNatural([{rank:'K'},{rank:'9'}]), false);
+  assert.equal(context.dealerHasNatural([{rank:'A'},{rank:'10'},{rank:'5'}]), false);
+});
+
+test('Blackjack split aces stay playable below 21 and stop at 21', async () => {
+  const source = read('js/games/blackjack.js');
+
+  function harness(cards) {
+    let showActions = 0;
+    let advances = 0;
+    const hand = { cards: [{rank:'A',suit:'♠'},{rank:'A',suit:'♦'}], bet: 100, doubled: false, done: false, natural: false, splitGroupId: 0, splitDepth: 0 };
+    const context = {
+      RC: { inPlay: () => true },
+      gameInProgress: true,
+      currentHandIndex: 0,
+      balance: 1000,
+      playerHands: [hand],
+      isSplit: false,
+      splitCounts: {},
+      stats: {},
+      MAX_SPLITS_PER_GROUP: 4,
+      canSplit: () => true,
+      document: { getElementById: () => ({}) },
+      drawCard: () => cards.shift(),
+      renderCardAnimated: async () => ({}),
+      waitForCardFlip: async () => {},
+      t: (ms) => ms,
+      setActions() {},
+      setResult() {},
+      sfx() {},
+      recordTx() {},
+      updateUI() {},
+      syncPending() {},
+      rebuildSplitUI() {},
+      updateSplitScores() {},
+      markSplitHandDone() {},
+      advanceSplitHand() { advances++; },
+      showPlayerActions() { showActions++; },
+      showToast() {}
+    };
+    compileFunctions(source, ['cardVal', 'handTotal', 'doSplit'], context);
+    return { context, hand, counters: () => ({ showActions, advances }) };
+  }
+
+  const playable = harness([{rank:'5',suit:'♠'},{rank:'6',suit:'♥'}]);
+  await playable.context.doSplit();
+  assert.equal(playable.counters().showActions, 1);
+  assert.equal(playable.counters().advances, 0);
+  assert.equal(playable.hand.done, false);
+  assert.equal(playable.hand.cards.length, 2);
+  assert.equal(playable.context.playerHands[1].cards.length, 2);
+  assert.equal(playable.context.playerHands[1].done, false);
+
+  const stops = harness([{rank:'10',suit:'♠'},{rank:'6',suit:'♥'}]);
+  await stops.context.doSplit();
+  assert.equal(stops.counters().showActions, 0);
+  assert.equal(stops.counters().advances, 1);
+  assert.equal(stops.hand.done, true);
+  assert.equal(stops.hand.cards.length, 2);
 });
 
 test('Video Poker recognizes all core Jacks-or-Better hand classes', () => {
@@ -200,6 +270,9 @@ function makeCrazyTimeHarness(overrides) {
     $() { return selectedLabel; },
     fmtText: String,
     renderBets() {},
+    renderChipTray() {},
+    refreshBetCard() {},
+    findZoneCard() { return null; },
     updateUI() {},
     showToast(message) { messages.push(message); },
     playChip() {},

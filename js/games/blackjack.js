@@ -60,6 +60,13 @@ function handTotal(cards) {
   return total;
 }
 
+// A dealer natural is exactly two cards totalling 21. With an Ace showing,
+// the hole card is checked before the player acts; any ten-value card ends
+// the round immediately.
+function dealerHasNatural(cards) {
+  return Array.isArray(cards) && cards.length === 2 && handTotal(cards) === 21;
+}
+
 const NUM_DECKS = 6; // 6-deck shoe like in real casinos
 
 function newDeck() {
@@ -545,6 +552,21 @@ async function startGame() { if (!RC.inPlay()) { return; }
         markSplitHandDone(i, 'Blackjack!');
       }
     }
+  }
+
+  // Dealer peeks for a natural blackjack before the player acts. If the up
+  // card is an Ace (or a ten) and the hole card completes 21, the round is
+  // over immediately; a player natural can only push.
+  const dealerNatural = dealerHasNatural(dealerHand);
+  if (dealerNatural) {
+    showToast('У дилера блэкджек');
+    await revealDealer(dCards);
+    if (isSplit) await finishSplitGame();
+    else await finishGame();
+    return;
+  }
+
+  if (isSplit) {
     await beginSplitPlay();
     return;
   }
@@ -822,7 +844,8 @@ async function doSplit() { if (!RC.inPlay()) { return; }
 
   if (splitAces) {
     // Split aces are a special case: one mandatory card is dealt to each
-    // ace, after which both hands stand (standard split-aces rule).
+    // ace, after which the player may still take/continue the hand unless it
+    // completes to 21 (or the hand is otherwise finished).
     const aceCardA = drawCard();
     const aceCardB = drawCard();
     hand.cards.push(aceCardA);
@@ -831,11 +854,23 @@ async function doSplit() { if (!RC.inPlay()) { return; }
     const aceElB = await renderCardAnimated(aceCardB, document.getElementById('bj-hand-cards-' + (currentHandIndex + 1)), false, t(120));
     await Promise.all([waitForCardFlip(aceElA), waitForCardFlip(aceElB)]);
     updateSplitScores();
-    hand.done = true;
-    newHand.done = true;
-    markSplitHandDone(currentHandIndex, 'Тузы разделены');
-    markSplitHandDone(currentHandIndex + 1, 'Тузы разделены');
-    await advanceSplitHand();
+
+    const splitAceTotal = handTotal(hand.cards);
+    if (splitAceTotal > 21) {
+      hand.done = true;
+      markSplitHandDone(currentHandIndex, 'Перебор');
+      await advanceSplitHand();
+      return;
+    }
+    if (splitAceTotal === 21) {
+      hand.done = true;
+      markSplitHandDone(currentHandIndex, '21');
+      await advanceSplitHand();
+      return;
+    }
+
+    setResult('');
+    showPlayerActions();
     return;
   }
 

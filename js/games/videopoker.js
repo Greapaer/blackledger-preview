@@ -85,6 +85,10 @@
     try { return window.matchMedia('(prefers-reduced-motion: reduce)').matches; }
     catch (e) { return false; }
   }
+  function isPhoneLayout() {
+    try { return window.matchMedia('(max-width: 760px)').matches; }
+    catch (e) { return false; }
+  }
   function flipDelay(h, i) { return Math.min(600, h * 25 + i * 70); }
 
   function showToast(msg) {
@@ -306,6 +310,7 @@
     grid.setAttribute('data-count', String(handsCount));
     cardEls = [];
     var reduce = reducedMotion();
+    var phone = isPhoneLayout();
     var boxes = [];
 
     handsState.forEach(function (hand, h) {
@@ -326,7 +331,9 @@
         if (phase === 'result' && hand.winCards && hand.winCards[i]) el.classList.add('vp-win-card');
         row.appendChild(el);
         cardEls[h][i] = el;
-        if (animate && hand.cards[i] && !reduce) {
+        // Attached mini-hands appear instantly on phones: 20 hands × 5 cards
+        // of staggered flips was the main source of touch lag.
+        if (animate && hand.cards[i] && !reduce && (!phone || h === 0)) {
           el.classList.add('is-back');
           later(function (node) { return function () { node.classList.remove('is-back'); }; }(el), 540 + flipDelay(h, i));
         }
@@ -575,12 +582,16 @@
     });
 
     var reduce = reducedMotion();
+    var phone = isPhoneLayout();
     handsState.forEach(function (st, h) {
+      // On phones only the main hand flips; attached hands are painted in one
+      // pass, which keeps large 19/21-hand games responsive to touch.
+      var animatedHand = !reduce && (!phone || h === 0);
       for (var i = 0; i < 5; i++) {
         var el = cardEls[h] && cardEls[h][i];
         if (!el) continue;
         if (st.held[i]) {
-          if (!reduce) {
+          if (animatedHand) {
             el.classList.add('is-drawing');
             later(function (node) {
               return function () { node.classList.remove('is-drawing'); };
@@ -589,7 +600,7 @@
           continue;
         }
         var d = flipDelay(h, i);
-        if (reduce) {
+        if (!animatedHand) {
           setCard(el, st.cards[i]);
           continue;
         }
@@ -605,8 +616,9 @@
       }
     });
 
-    var lastDelay = flipDelay(handsCount - 1, 4);
-    var totalMs = reduce ? 0 : lastDelay + 620;
+    var lastAnimatedHand = phone ? 0 : handsCount - 1;
+    var lastDelay = reduce ? 0 : flipDelay(lastAnimatedHand, 4);
+    var totalMs = lastDelay + 620;
     later(function () {
       isDrawing = false;
       phase = 'result';
