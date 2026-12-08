@@ -6,7 +6,7 @@ const path = require('node:path');
 const ROOT = path.resolve(__dirname, '..');
 const read = (file) => fs.readFileSync(path.join(ROOT, file), 'utf8');
 
-test('Dragon Wild uses the reference payout table and the tuned 92.9% model', () => {
+test('Dragon Wild uses the reference payout table and the tuned approximately 93.0% model', () => {
   const game = read('js/games/dragonwild.js');
   const weights = [...game.matchAll(/weight:\s*(\d+),\s*tier:/g)].map((m) => Number(m[1]));
   assert.equal(weights.length, 12, 'Expected 12 weighted reel symbols');
@@ -15,7 +15,7 @@ test('Dragon Wild uses the reference payout table and the tuned 92.9% model', ()
   assert.equal(weights.filter((weight) => weight === 157).length, 5, 'Five regular symbols should each have 15.7% weight');
   assert.ok(game.includes("weight: 20, tier: 'wild'"), 'Dragon Wild weight should be 2.0%');
   assert.ok(game.includes("weight: 30, tier: 'scatter'"), 'Scatter weight should be 3.0%');
-  assert.match(game, /RTP_ESTIMATE\s*=\s*92\.9/);
+  assert.match(game, /RTP_ESTIMATE\s*=\s*93\.0/);
 
   const paylines = game.match(/var PAYLINES = \[([\s\S]*?)\n  \];/);
   assert.ok(paylines, 'Expected production paylines');
@@ -35,6 +35,8 @@ test('Dragon Wild has raster symbols, reel-stop animation and no inline SVG art'
   const atlas = path.join(ROOT, 'assets', 'dragonwild-symbols.webp');
   assert.ok(fs.existsSync(atlas), 'Generated raster symbol atlas must be committed');
   assert.ok(fs.statSync(atlas).size > 10000, 'Raster atlas should contain actual image data');
+  const backdrop = path.join(ROOT, 'assets', 'dragonwild-backdrop.webp');
+  assert.ok(fs.existsSync(backdrop), 'Generated fantasy scene backdrop must be committed');
 
   const css = read('css/dragonwild.css');
   assert.match(css, /dragonwild-symbols\.webp/);
@@ -44,7 +46,7 @@ test('Dragon Wild has raster symbols, reel-stop animation and no inline SVG art'
   const app = read('js/app.js');
   assert.match(app, /dragonwild: 'js\/games\/dragonwild\.js'/);
   assert.match(app, /GAME_JS\[key\] \+ '\?v=21'/);
-  assert.match(html, /js\/app\.js\?v=21/);
+  assert.match(html, /js\/app\.js\?v=22/);
 });
 
 // Keep the slot's weighted reel model and raster artwork under regression coverage.
