@@ -66,3 +66,14 @@ test('Dragon Wild layout keeps the cabinet proportional, full-height and visuall
   assert.match(css, /background-size:cover/);
   assert.match(css, /prefers-reduced-motion:reduce/);
 });
+
+test('Dragon Wild cabinet keeps reference proportions and uses layered motion', () => {
+  const css = read('css/dragonwild.css');
+  assert.match(css, /height:min\(61vh,650px\)/);
+  assert.match(css, /grid-template-columns:repeat\(5,minmax\(0,1fr\)\)/);
+  assert.match(css, /brightness\(\.72\) saturate\(\.84\)/);
+  ['dw-backdrop-breathe','dw-cabinet-spin','dw-spin-orbit','dw-symbol-glint','dw-dragon-flare','dw-plaque-glow'].forEach((name) => {
+    assert.match(css, new RegExp('@keyframes ' + name));
+  });
+  assert.match(css, /prefers-reduced-motion:reduce/);
+});
