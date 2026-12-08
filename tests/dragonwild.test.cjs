@@ -45,7 +45,7 @@ test('Dragon Wild has raster symbols, reel-stop animation and no inline SVG art'
 
   const app = read('js/app.js');
   assert.match(app, /dragonwild: 'js\/games\/dragonwild\.js'/);
-  assert.match(app, /GAME_JS\[key\] \+ '\?v=21'/);
+  assert.match(app, /GAME_JS\[key\] \+ '\?v=22'/);
   assert.match(html, /js\/app\.js\?v=22/);
 });
 
