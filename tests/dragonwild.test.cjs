@@ -46,3 +46,5 @@ test('Dragon Wild has raster symbols, reel-stop animation and no inline SVG art'
   assert.match(app, /GAME_JS\[key\] \+ '\?v=21'/);
   assert.match(html, /js\/app\.js\?v=21/);
 });
+
+// Keep the slot's weighted reel model and raster artwork under regression coverage.
