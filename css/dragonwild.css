@@ -1591,8 +1591,8 @@
 }
 #screen-dragonwild .dw-reel-track {gap:var(--dw-cell-gap);}
 #screen-dragonwild .dw-symbol-cell {
-  flex:0 0 calc((100% - var(--dw-cell-gap) * 2) / 3);
-  height:calc((100% - var(--dw-cell-gap) * 2) / 3);
+  flex:0 0 var(--dw-cell-h);
+  height:var(--dw-cell-h);
   min-height:0;
   border:1px solid rgba(255,204,115,.32);
   border-radius:5px;
@@ -1750,4 +1750,9 @@
 }
 @media(prefers-reduced-motion:reduce) {
   #screen-dragonwild .dw-spin-button {animation:none;}
+}
+
+#screen-dragonwild .dw-reel-viewport {container-type:size;}
+@supports (height: 1cqh) {
+  #screen-dragonwild .dw-symbol-cell {flex:0 0 calc(33.333cqh - 4px);height:calc(33.333cqh - 4px);}
 }
