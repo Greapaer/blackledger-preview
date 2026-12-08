@@ -291,11 +291,13 @@
     var column = host.children[index];
     var track = column.querySelector('.dw-reel-track');
     if (!track || !track.children.length) return;
+    var animatedTransform = window.getComputedStyle(track).transform;
     track.style.animation = 'none';
+    track.style.transform = animatedTransform;
     var first = track.children[0];
     var gap = parseFloat(window.getComputedStyle(track).rowGap || '0') || 0;
     var step = first.getBoundingClientRect().height + gap;
-    // Force the animation's current transform to become the transition start.
+    // Preserve the live reel position, then ease into the final three cells.
     track.getBoundingClientRect();
     track.style.transform = 'translate3d(0,' + (-40 * step) + 'px,0)';
     column.classList.remove('is-spinning');
