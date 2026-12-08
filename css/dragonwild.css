@@ -1607,10 +1607,10 @@
   background-image:url('../assets/dragonwild-symbols-restored.jpg');
   background-size:400% 300%;
   background-repeat:no-repeat;
-  filter:drop-shadow(0 5px 5px rgba(0,0,0,.65));
+  filter:drop-shadow(0 4px 3px rgba(0,0,0,.5)) saturate(1.18) contrast(1.08);
 }
 #screen-dragonwild .dw-symbol-label {display:none!important;}
-#screen-dragonwild .dw-symbol-cell.is-dimmed {filter:brightness(.34) saturate(.55);opacity:.72;}
+#screen-dragonwild .dw-symbol-cell.is-dimmed {filter:brightness(.72) saturate(.84);opacity:.82;}
 #screen-dragonwild .dw-symbol-cell.is-winning {
   z-index:2;
   filter:brightness(1.25) saturate(1.16);
