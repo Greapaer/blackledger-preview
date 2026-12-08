@@ -1476,6 +1476,7 @@
 #screen-dragonwild .dw-stage {
   position:relative;
   flex:1 1 auto;
+  height:min(61vh,650px);
   min-height:0;
   grid-template-columns:minmax(76px,9%) minmax(0,1fr) minmax(100px,10%);
   gap:clamp(7px,1vw,17px);
@@ -2219,4 +2220,50 @@
     flex:0 0 calc(33.333cqh - 1.35px);
     height:calc(33.333cqh - 1.35px);
   }
+}
+
+/* Ambient motion: breathing volcanic light, jeweled cabinet and reel symbols. */
+#screen-dragonwild .dw-backdrop-glow:after {animation:dw-backdrop-breathe 8s ease-in-out infinite alternate;}
+#screen-dragonwild .dw-machine-rim {animation:dw-cabinet-spin 12s ease-in-out infinite;}
+#screen-dragonwild .dw-spin-button .dw-spin-arrow {display:inline-block;transform-origin:50% 50%;animation:dw-spin-orbit 8s linear infinite;}
+#screen-dragonwild .dw-symbol-premium .dw-symbol-image {animation:dw-symbol-glint 6s ease-in-out infinite;}
+#screen-dragonwild .dw-symbol-dragon .dw-symbol-image {animation:dw-dragon-flare 3.2s ease-in-out infinite;}
+#screen-dragonwild .dw-jackpot-card {animation:dw-plaque-glow 4.5s ease-in-out infinite;}
+#screen-dragonwild .dw-jackpot-card.major {animation-delay:-1.5s;}
+#screen-dragonwild .dw-jackpot-card.minor {animation-delay:-3s;}
+@keyframes dw-backdrop-breathe {
+  0% {opacity:.48;filter:brightness(.94) saturate(1.02);}
+  100% {opacity:.9;filter:brightness(1.16) saturate(1.22);}
+}
+@keyframes dw-cabinet-spin {
+  0%,100% {filter:brightness(1) drop-shadow(0 0 0 rgba(255,145,35,0));}
+  50% {filter:brightness(1.06) drop-shadow(0 0 11px rgba(255,145,35,.25));}
+}
+@keyframes dw-spin-orbit {
+  from {transform:rotate(0deg);}
+  to {transform:rotate(360deg);}
+}
+@keyframes dw-symbol-glint {
+  0%,72%,100% {filter:drop-shadow(0 5px 5px rgba(0,0,0,.65)) brightness(1) saturate(1.06);}
+  82% {filter:drop-shadow(0 0 12px rgba(255,214,119,.7)) brightness(1.28) saturate(1.3);}
+}
+@keyframes dw-dragon-flare {
+  0%,100% {filter:drop-shadow(0 0 10px rgba(255,132,27,.56)) brightness(1);}
+  50% {filter:drop-shadow(0 0 19px rgba(255,194,61,.96)) brightness(1.18);}
+}
+@keyframes dw-plaque-glow {
+  0%,100% {filter:brightness(1);}
+  50% {filter:brightness(1.1);}
+}
+@media(max-width:760px) {
+  #screen-dragonwild .dw-stage {height:auto;}
+  #screen-dragonwild .dw-machine-rim {animation:none;}
+}
+@media(prefers-reduced-motion:reduce) {
+  #screen-dragonwild .dw-backdrop-glow:after,
+  #screen-dragonwild .dw-machine-rim,
+  #screen-dragonwild .dw-spin-button .dw-spin-arrow,
+  #screen-dragonwild .dw-symbol-premium .dw-symbol-image,
+  #screen-dragonwild .dw-symbol-dragon .dw-symbol-image,
+  #screen-dragonwild .dw-jackpot-card {animation:none!important;}
 }
