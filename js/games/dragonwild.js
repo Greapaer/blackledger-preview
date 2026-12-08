@@ -213,6 +213,7 @@
         if (winning[reel + '-' + row]) cell.classList.add('is-winning');
         if (cellData.jackpot) cell.classList.add('has-jackpot-frame');
         if (symbol.id === 'dragon') cell.classList.add('is-wild');
+        if (symbol.tier === 'premium') cell.classList.add('dw-symbol-premium');
         if (symbol.id === 'scatter') cell.classList.add('is-scatter');
         var icon = document.createElement('span');
         icon.className = 'dw-symbol-icon';
@@ -260,6 +261,8 @@
       row.appendChild(values);
       host.appendChild(row);
     });
+    var full = $('dw-paytable-list-full');
+    if (full) full.innerHTML = host.innerHTML;
   }
   function renderPaylines() {
     var host = $('dw-paylines');
@@ -297,6 +300,8 @@
       empty.className = 'dw-empty-history';
       empty.textContent = 'История пока пуста. Сделайте первый спин!';
       host.appendChild(empty);
+      var fullEmpty = $('dw-history-full');
+      if (fullEmpty) fullEmpty.innerHTML = host.innerHTML;
       return;
     }
     rows.forEach(function (r, index) {
@@ -314,6 +319,8 @@
       row.appendChild(payout);
       host.appendChild(row);
     });
+    var full = $('dw-history-full');
+    if (full) full.innerHTML = host.innerHTML;
   }
   function renderOdds() {
     var host = $('dw-odds');
@@ -352,6 +359,7 @@
   function updateUI() {
     balance = RC.getBalance();
     setText('dw-balance', fmt(balance));
+    setText('dw-balance-copy', fmt(balance));
     setText('dw-bet-display', fmt(bet));
     setText('dw-line-bet', fmt((freeSpins > 0 ? freeBet : bet) / 50));
     setText('dw-total-bet', fmt(freeSpins > 0 ? freeBet : bet));
