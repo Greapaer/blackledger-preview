@@ -20,7 +20,7 @@ test('Dragon Wild uses the reference payout table and the tuned 92.9% model', ()
   const paylines = game.match(/var PAYLINES = \[([\s\S]*?)\n  \];/);
   assert.ok(paylines, 'Expected production paylines');
   assert.equal([...paylines[1].matchAll(/\[[012],[012],[012],[012],[012]\]/g)].length, 25);
-  assert.match(game, /direction === 'right' \? \[4,3,2,1,0\]/);
+  assert.match(game, /direction === 'left' \\? \\[0,1,2,3,4\\] : \\[4,3,2,1,0\\]/);
   assert.match(game, /randomInt\(10000\) < 25/, 'Jackpot frames should use the configured 0.25% per-cell chance');
 });
 
