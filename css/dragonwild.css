@@ -997,3 +997,322 @@
   #screen-dragonwild *:after {animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;}
 }
 #screen-dragonwild .dw-profile-glyph{display:grid;place-items:center;width:100%;height:100%;font-size:20px;font-weight:700;color:#f6d58d;}
+
+
+/* === Reference-scene composition: dragon landscape, framed reels, bottom console === */
+#screen-dragonwild {
+  background:
+    linear-gradient(180deg,rgba(8,2,2,.34),rgba(8,2,2,.08) 35%,rgba(8,2,2,.48)),
+    radial-gradient(ellipse at 50% 54%,rgba(255,111,25,.12),transparent 42%),
+    linear-gradient(145deg,#160504,#2a0905 48%,#100302);
+}
+#screen-dragonwild .dw-backdrop-glow {
+  background:
+    linear-gradient(90deg,rgba(9,2,2,.04) 0%,rgba(10,2,2,.18) 22%,rgba(10,2,2,.52) 48%,rgba(10,2,2,.24) 77%,rgba(10,2,2,.04) 100%),
+    linear-gradient(180deg,rgba(5,1,1,.12),transparent 25%,rgba(8,1,1,.23)),
+    url('../assets/dragonwild-backdrop.webp') center center / cover no-repeat;
+  filter:saturate(1.12) contrast(1.04);
+}
+#screen-dragonwild .dw-backdrop-glow:after {
+  content:"";
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  background:
+    radial-gradient(ellipse at 50% 48%,transparent 24%,rgba(6,1,1,.18) 76%),
+    linear-gradient(0deg,rgba(8,1,1,.38),transparent 21%,transparent 76%,rgba(8,1,1,.18));
+}
+#screen-dragonwild .dw-app {
+  max-width:1600px;
+  padding-left:22px;
+  padding-right:22px;
+}
+#screen-dragonwild .dw-header {
+  position:relative;
+  min-height:156px;
+  padding:9px 0 8px;
+  isolation:isolate;
+}
+#screen-dragonwild .dw-brand {
+  position:relative;
+  z-index:2;
+  min-height:100px;
+  padding-top:4px;
+}
+#screen-dragonwild .dw-brand-dragon {display:none;}
+#screen-dragonwild .dw-brand h1 {
+  font-size:clamp(35px,4.4vw,59px);
+  letter-spacing:.025em;
+  text-shadow:0 2px 0 #65190b,0 0 14px #f27b20,0 0 36px rgba(255,116,29,.48);
+}
+#screen-dragonwild .dw-jackpot-strip {
+  position:absolute;
+  z-index:3;
+  inset:8px 0 auto;
+  display:block;
+  width:auto;
+  max-width:none;
+  height:128px;
+  margin:0;
+  pointer-events:none;
+}
+#screen-dragonwild .dw-jackpot-card {
+  position:absolute;
+  width:clamp(170px,16vw,245px);
+  min-height:51px;
+  padding:6px 10px;
+  pointer-events:auto;
+}
+#screen-dragonwild .dw-jackpot-card.major {left:16px;top:0;}
+#screen-dragonwild .dw-jackpot-card.mega {left:16px;top:62px;}
+#screen-dragonwild .dw-jackpot-card.minor {right:16px;top:0;}
+#screen-dragonwild .dw-jackpot-card strong {font-size:clamp(15px,1.7vw,22px);}
+#screen-dragonwild .dw-tabs {
+  position:relative;
+  z-index:4;
+  margin:0 auto 13px;
+}
+#screen-dragonwild .dw-tab-btn {
+  padding:7px 15px;
+  background:rgba(12,2,2,.72);
+  backdrop-filter:blur(6px);
+}
+#screen-dragonwild .dw-stage {
+  grid-template-columns:minmax(125px,14%) minmax(0,1fr) minmax(135px,14%);
+  gap:12px;
+}
+#screen-dragonwild .dw-side-rail {
+  justify-content:center;
+  gap:10px;
+}
+#screen-dragonwild .dw-side-card {
+  background:
+    linear-gradient(145deg,rgba(68,17,7,.83),rgba(9,2,2,.93)),
+    radial-gradient(circle at 50% 0,rgba(255,166,63,.18),transparent 65%);
+  border:1px solid rgba(255,198,103,.58);
+  box-shadow:0 0 0 2px rgba(0,0,0,.42),0 0 18px rgba(255,113,29,.12),inset 0 1px rgba(255,235,173,.16);
+  backdrop-filter:blur(5px);
+}
+#screen-dragonwild .dw-lines-card strong {
+  font-size:clamp(30px,3vw,48px);
+  text-shadow:0 0 13px rgba(255,185,69,.65);
+}
+#screen-dragonwild .dw-side-dragon-art {
+  background-position:33.333% 50%;
+  filter:drop-shadow(0 0 18px rgba(255,120,31,.64));
+}
+#screen-dragonwild .dw-machine-rim {
+  padding:11px;
+  border:3px solid #e7aa4d;
+  border-radius:12px;
+  background:
+    linear-gradient(145deg,rgba(103,35,12,.96),rgba(22,4,3,.98) 24%,rgba(12,2,2,.98) 72%,rgba(112,38,12,.92));
+  box-shadow:
+    0 0 0 3px rgba(0,0,0,.72),
+    0 0 0 6px rgba(212,137,48,.28),
+    0 12px 32px rgba(0,0,0,.52),
+    0 0 28px rgba(255,127,30,.28),
+    inset 0 1px rgba(255,232,169,.25),
+    inset 0 0 26px rgba(0,0,0,.72);
+}
+#screen-dragonwild .dw-machine-rim:after {
+  content:"";
+  position:absolute;
+  inset:-7px;
+  z-index:-1;
+  border:1px solid rgba(255,191,81,.35);
+  border-radius:16px;
+  box-shadow:0 0 22px rgba(255,121,30,.24);
+  pointer-events:none;
+}
+#screen-dragonwild .dw-machine-topline {
+  min-height:30px;
+  color:#ffe7a7;
+  text-shadow:0 0 8px rgba(255,163,50,.48);
+}
+#screen-dragonwild .dw-reel-cage {
+  padding:8px;
+  border:2px solid #d88a30;
+  border-radius:5px;
+  background:
+    linear-gradient(180deg,rgba(13,2,2,.98),rgba(38,7,5,.96) 52%,rgba(12,2,2,.98));
+  box-shadow:
+    inset 0 0 0 3px rgba(255,212,117,.12),
+    inset 0 0 28px rgba(0,0,0,.95),
+    0 0 14px rgba(255,122,28,.2);
+}
+#screen-dragonwild .dw-reel-viewport {
+  border-radius:2px;
+  background:linear-gradient(180deg,#100403,#330a06 50%,#100403);
+  box-shadow:inset 0 0 15px rgba(0,0,0,.85);
+}
+#screen-dragonwild .dw-symbol-cell {
+  border-radius:2px;
+  border-color:rgba(251,187,94,.22);
+  background:
+    radial-gradient(ellipse at 50% 28%,rgba(105,38,18,.5),transparent 78%),
+    linear-gradient(180deg,#2c0a06,#0d0202 58%,#280804);
+}
+#screen-dragonwild .dw-symbol-image {
+  width:99%;
+  height:96%;
+  background-size:400% 300%;
+  filter:drop-shadow(0 5px 4px rgba(0,0,0,.6));
+}
+#screen-dragonwild .dw-symbol-label {display:none;}
+#screen-dragonwild .dw-symbol-cell.is-dimmed {
+  filter:brightness(.2) saturate(.4);
+  opacity:.58;
+}
+#screen-dragonwild .dw-symbol-cell.is-winning {
+  filter:brightness(1.28) saturate(1.2);
+  animation:dw-winning-pulse .48s ease-in-out infinite alternate;
+  box-shadow:
+    0 0 0 2px #fff0a0,
+    0 0 17px rgba(255,188,51,.9),
+    0 0 30px rgba(255,106,18,.35),
+    inset 0 0 22px rgba(255,215,101,.3);
+}
+#screen-dragonwild .dw-reel-track {
+  transition:transform .48s cubic-bezier(.15,.72,.28,1.12);
+  will-change:transform;
+}
+#screen-dragonwild .dw-reels.is-spinning .dw-symbol-cell {
+  filter:blur(1.4px) brightness(1.12);
+}
+#screen-dragonwild .dw-reels.is-spinning .dw-symbol-image {
+  filter:blur(1.2px) saturate(1.3);
+}
+#screen-dragonwild .dw-lines-canvas {
+  inset:0;
+  width:100%;
+  height:100%;
+}
+#screen-dragonwild .dw-machine-bottomline {
+  color:#d5a26c;
+  text-shadow:0 1px 3px #000;
+}
+#screen-dragonwild .dw-control-dock {
+  grid-template-columns:minmax(95px,1fr) minmax(130px,1.25fr) minmax(85px,.85fr) 64px minmax(92px,1fr) minmax(90px,1fr) 62px 62px 45px;
+  gap:8px;
+  margin-top:12px;
+  padding:10px 12px;
+  border:2px solid #bd7d36;
+  border-radius:8px;
+  background:
+    linear-gradient(90deg,rgba(13,3,2,.98),rgba(48,10,5,.96),rgba(13,3,2,.98));
+  box-shadow:
+    0 0 0 3px rgba(0,0,0,.56),
+    0 8px 22px rgba(0,0,0,.4),
+    inset 0 1px rgba(255,229,169,.18),
+    inset 0 0 24px rgba(0,0,0,.65);
+}
+#screen-dragonwild .dw-wallet-block,
+#screen-dragonwild .dw-bet-control,
+#screen-dragonwild .dw-control-total,
+#screen-dragonwild .dw-win-block {min-width:0;text-align:center;}
+#screen-dragonwild .dw-wallet-block strong,
+#screen-dragonwild .dw-control-total strong,
+#screen-dragonwild .dw-win-block strong {
+  display:block;
+  margin-top:4px;
+  color:#ffe4a1;
+  font:800 clamp(14px,1.35vw,20px) 'Cinzel',Georgia,serif;
+  text-shadow:0 0 10px rgba(255,172,49,.24);
+  overflow-wrap:anywhere;
+}
+#screen-dragonwild .dw-win-block strong {font-size:clamp(13px,1.2vw,18px);}
+#screen-dragonwild .dw-win-block {padding:5px 8px;border-left:1px solid rgba(247,188,94,.18);border-right:1px solid rgba(247,188,94,.18);}
+#screen-dragonwild .dw-maxbet-button,
+#screen-dragonwild .dw-menu-button {
+  min-height:45px;
+  border:1px solid rgba(255,214,129,.56);
+  border-radius:7px;
+  color:#ffe5a7;
+  background:linear-gradient(145deg,#5b200e,#180503);
+  box-shadow:inset 0 1px rgba(255,236,190,.16),0 3px 8px rgba(0,0,0,.35);
+  font:800 9px 'Cinzel',Georgia,serif;
+  letter-spacing:.08em;
+  cursor:pointer;
+}
+#screen-dragonwild .dw-maxbet-button:hover,
+#screen-dragonwild .dw-menu-button:hover {color:#301006;background:linear-gradient(135deg,#ffedb1,#d48b35);}
+#screen-dragonwild .dw-menu-button {font-size:21px;}
+#screen-dragonwild .dw-auto-button,
+#screen-dragonwild .dw-turbo-button {min-width:0;padding:0 5px;}
+#screen-dragonwild .dw-spin-button {min-height:84px;border-radius:50%;aspect-ratio:1/1;min-width:82px;justify-self:center;}
+#screen-dragonwild .dw-spin-button .dw-spin-arrow {font-size:38px;}
+#screen-dragonwild .dw-spin-button b {font-size:8px;}
+#screen-dragonwild .dw-result-bar {
+  margin-top:10px;
+  border-color:rgba(255,192,87,.3);
+  background:linear-gradient(90deg,rgba(10,2,2,.82),rgba(71,14,5,.8),rgba(10,2,2,.82));
+}
+#screen-dragonwild .dw-free-card {
+  background:
+    radial-gradient(ellipse at 50% 25%,rgba(171,43,12,.42),transparent 66%),
+    linear-gradient(145deg,rgba(61,14,5,.9),rgba(13,2,2,.94));
+}
+#screen-dragonwild .dw-free-eye {filter:drop-shadow(0 0 18px rgba(255,72,29,.7));}
+#screen-dragonwild .dw-rtp-value strong {font-size:clamp(36px,5.4vw,56px);}
+#screen-dragonwild .dw-rtp-meter i {width:93%;}
+@keyframes dw-reel-roll {
+  from {transform:translate3d(0,var(--dw-roll-start),0);}
+  to {transform:translate3d(0,var(--dw-roll-end),0);}
+}
+@media(max-width:1120px) {
+  #screen-dragonwild .dw-header {min-height:148px;}
+  #screen-dragonwild .dw-jackpot-strip {inset:5px 0 auto;}
+  #screen-dragonwild .dw-jackpot-card {width:clamp(150px,18vw,200px);}
+  #screen-dragonwild .dw-jackpot-card.major,
+  #screen-dragonwild .dw-jackpot-card.mega {left:0;}
+  #screen-dragonwild .dw-jackpot-card.minor {right:0;}
+  #screen-dragonwild .dw-control-dock {grid-template-columns:1fr 1.2fr 64px 60px 1fr 1fr 60px 60px 42px;}
+  #screen-dragonwild .dw-stage {grid-template-columns:minmax(112px,16%) minmax(0,1fr) minmax(120px,17%);}
+}
+@media(max-width:760px) {
+  #screen-dragonwild .dw-backdrop-glow {background-position:45% center;background-size:auto 100%;}
+  #screen-dragonwild .dw-header {min-height:130px;padding-top:7px;}
+  #screen-dragonwild .dw-brand {min-height:70px;padding-top:7px;}
+  #screen-dragonwild .dw-brand h1 {font-size:clamp(25px,6.4vw,38px);}
+  #screen-dragonwild .dw-kicker {font-size:6px;}
+  #screen-dragonwild .dw-jackpot-strip {height:118px;inset:0 0 auto;}
+  #screen-dragonwild .dw-jackpot-card {width:clamp(112px,30vw,160px);min-height:42px;padding:4px;}
+  #screen-dragonwild .dw-jackpot-card.major {left:0;top:0;}
+  #screen-dragonwild .dw-jackpot-card.mega {left:0;top:49px;}
+  #screen-dragonwild .dw-jackpot-card.minor {right:0;top:0;}
+  #screen-dragonwild .dw-jp-crown {font-size:13px;}
+  #screen-dragonwild .dw-jackpot-card small {font-size:6px;}
+  #screen-dragonwild .dw-jackpot-card strong {font-size:11px;}
+  #screen-dragonwild .dw-tabs {margin-bottom:8px;}
+  #screen-dragonwild .dw-stage {grid-template-columns:minmax(0,1fr);gap:7px;}
+  #screen-dragonwild .dw-side-rail {display:grid;grid-template-columns:1fr 1fr;gap:6px;}
+  #screen-dragonwild .dw-machine-rim {padding:6px;border-width:2px;}
+  #screen-dragonwild .dw-machine-topline {font-size:7px;}
+  #screen-dragonwild .dw-reel-cage {padding:4px;}
+  #screen-dragonwild .dw-machine-bottomline {font-size:5px;}
+  #screen-dragonwild .dw-control-dock {
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    gap:6px;
+    padding:8px;
+  }
+  #screen-dragonwild .dw-wallet-block {grid-column:1;grid-row:1;}
+  #screen-dragonwild .dw-bet-control {grid-column:2;grid-row:1;}
+  #screen-dragonwild .dw-control-total {grid-column:3;grid-row:1;}
+  #screen-dragonwild .dw-maxbet-button {grid-column:1;grid-row:2;}
+  #screen-dragonwild .dw-spin-button {grid-column:2;grid-row:2;min-height:68px;width:68px;}
+  #screen-dragonwild .dw-win-block {grid-column:3;grid-row:2;}
+  #screen-dragonwild .dw-auto-button {grid-column:1;grid-row:3;min-height:37px;}
+  #screen-dragonwild .dw-turbo-button {grid-column:2;grid-row:3;min-height:37px;}
+  #screen-dragonwild .dw-menu-button {grid-column:3;grid-row:3;min-height:37px;}
+  #screen-dragonwild .dw-wallet-block strong,
+  #screen-dragonwild .dw-control-total strong,
+  #screen-dragonwild .dw-win-block strong {font-size:11px;}
+  #screen-dragonwild .dw-control-label {font-size:6px;}
+  #screen-dragonwild .dw-bet-value {font-size:12px;min-width:43px;}
+  #screen-dragonwild .dw-step-btn {width:24px;height:24px;}
+  #screen-dragonwild .dw-maxbet-button {min-height:44px;}
+}
+@media(prefers-reduced-motion:reduce) {
+  #screen-dragonwild .dw-reel-track {transition:none;}
+}
