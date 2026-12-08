@@ -288,7 +288,7 @@
 #screen-dragonwild .dw-side-dragon-art,
 #screen-dragonwild .dw-free-eye,
 #screen-dragonwild .dw-pay-symbol {
-  background-image:url('../assets/dragonwild-symbols.webp');
+  background-image:url('../assets/dragonwild-symbols-restored.jpg');
   background-size:400% 300%;
   background-repeat:no-repeat;
 }
@@ -452,7 +452,7 @@
 #screen-dragonwild .dw-symbol-image {
   width:94%;
   height:83%;
-  background-image:url('../assets/dragonwild-symbols.webp');
+  background-image:url('../assets/dragonwild-symbols-restored.jpg');
   background-size:400% 300%;
   background-repeat:no-repeat;
   filter:drop-shadow(0 4px 3px rgba(0,0,0,.45));
@@ -1315,4 +1315,439 @@
 }
 @media(prefers-reduced-motion:reduce) {
   #screen-dragonwild .dw-reel-track {transition:none;}
+}
+
+
+/* === Immersive Dragon Wild cabinet, matched to the supplied reference === */
+#screen-dragonwild {
+  height:100svh;
+  min-height:0;
+  overflow:hidden;
+  isolation:isolate;
+  background:#120302;
+}
+#screen-dragonwild .dw-backdrop-glow {
+  position:absolute;
+  z-index:0;
+  inset:0;
+  opacity:1;
+  background:
+    linear-gradient(90deg,rgba(8,1,1,.08),rgba(8,1,1,.18) 18%,rgba(8,1,1,.12) 50%,rgba(8,1,1,.18) 82%,rgba(8,1,1,.08)),
+    linear-gradient(180deg,rgba(7,1,1,.14),rgba(7,1,1,.02) 28%,rgba(7,1,1,.05) 72%,rgba(7,1,1,.35)),
+    url('../assets/dragonwild-backdrop.webp') center center / 100% 100% no-repeat;
+  filter:saturate(1.13) contrast(1.05);
+}
+#screen-dragonwild .dw-backdrop-glow:after {
+  content:"";
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  background:radial-gradient(ellipse at 50% 50%,transparent 35%,rgba(5,1,1,.23) 100%);
+}
+#screen-dragonwild .dw-top-bar,
+#screen-dragonwild .dw-tabs,
+#screen-dragonwild .dw-result-bar,
+#screen-dragonwild .dw-winning-lines,
+#screen-dragonwild .dw-below-grid {display:none!important;}
+#screen-dragonwild .dw-app {
+  position:relative;
+  z-index:2;
+  width:100%;
+  max-width:none;
+  height:100%;
+  min-height:0;
+  margin:0;
+  padding:12px clamp(14px,2.3vw,38px) 15px;
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+}
+#screen-dragonwild .dw-header {
+  position:relative;
+  z-index:3;
+  flex:0 0 clamp(104px,15vh,148px);
+  min-height:0;
+  padding:0;
+  display:flex;
+  align-items:flex-start;
+  justify-content:center;
+  isolation:isolate;
+}
+#screen-dragonwild .dw-brand {
+  position:relative;
+  z-index:2;
+  min-height:0;
+  width:100%;
+  padding:0;
+  display:flex;
+  justify-content:center;
+  align-items:flex-start;
+  text-align:center;
+}
+#screen-dragonwild .dw-brand-dragon {display:none;}
+#screen-dragonwild .dw-brand-text {
+  position:relative;
+  z-index:2;
+  min-width:0;
+  padding-top:5px;
+}
+#screen-dragonwild .dw-kicker {
+  color:#ffdc91;
+  font-size:clamp(7px,.65vw,10px);
+  letter-spacing:.3em;
+  text-shadow:0 1px 5px #210600,0 0 13px #ff9a2c;
+}
+#screen-dragonwild .dw-brand h1 {
+  margin:0;
+  color:#fff0b5;
+  font-size:clamp(31px,4.2vw,66px);
+  line-height:1;
+  letter-spacing:.025em;
+  text-shadow:0 2px 0 #7b2109,0 0 9px #ff9b2c,0 0 28px rgba(255,111,24,.82),0 4px 8px #210400;
+}
+#screen-dragonwild .dw-brand h1 em {color:#ffd05c;}
+#screen-dragonwild .dw-subtitle {
+  margin-top:5px;
+  color:#f6cb83;
+  font-size:clamp(6px,.55vw,9px);
+  letter-spacing:.2em;
+}
+#screen-dragonwild .dw-jackpot-strip {
+  position:absolute;
+  z-index:4;
+  inset:0;
+  display:block;
+  width:100%;
+  max-width:none;
+  height:100%;
+  margin:0;
+  pointer-events:none;
+}
+#screen-dragonwild .dw-jackpot-card {
+  position:absolute;
+  width:clamp(155px,15vw,260px);
+  min-height:clamp(49px,6.6vh,72px);
+  padding:6px 12px;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap:7px;
+  border:1px solid rgba(255,223,135,.95);
+  border-radius:12px;
+  pointer-events:auto;
+  background:linear-gradient(145deg,rgba(122,22,6,.96),rgba(35,3,3,.99) 52%,rgba(98,17,5,.96));
+  box-shadow:0 0 0 2px rgba(0,0,0,.7),0 0 0 4px rgba(238,151,46,.46),0 0 20px rgba(255,100,21,.58),inset 0 1px 8px rgba(255,232,164,.2);
+}
+#screen-dragonwild .dw-jackpot-card.mega {
+  left:2%;
+  top:4px;
+  width:clamp(190px,19vw,300px);
+  background:linear-gradient(145deg,#8a1b06,#390502 58%,#8d270b);
+}
+#screen-dragonwild .dw-jackpot-card.major {
+  left:auto;
+  right:18%;
+  top:4px;
+  background:linear-gradient(145deg,#164e82,#071a39 58%,#153b79);
+}
+#screen-dragonwild .dw-jackpot-card.minor {
+  right:2%;
+  top:4px;
+  background:linear-gradient(145deg,#53246e,#1c0937 58%,#501b68);
+}
+#screen-dragonwild .dw-jp-crown {
+  color:#ffe49a;
+  font-size:clamp(17px,2vw,28px);
+  text-shadow:0 0 12px rgba(255,194,71,.85);
+}
+#screen-dragonwild .dw-jackpot-card small {
+  color:#ffdc8c;
+  font-size:clamp(7px,.65vw,10px);
+  letter-spacing:.12em;
+  text-shadow:0 1px 4px #280600;
+}
+#screen-dragonwild .dw-jackpot-card strong {
+  color:#fff0b3;
+  font-size:clamp(16px,1.8vw,25px);
+  line-height:1.1;
+  letter-spacing:.04em;
+  text-shadow:0 0 12px rgba(255,178,53,.6);
+}
+#screen-dragonwild .dw-stage {
+  position:relative;
+  flex:1 1 auto;
+  min-height:0;
+  grid-template-columns:minmax(76px,9%) minmax(0,1fr) minmax(100px,10%);
+  gap:clamp(7px,1vw,17px);
+  align-items:stretch;
+}
+#screen-dragonwild .dw-side-rail {
+  min-height:0;
+  justify-content:center;
+  align-items:stretch;
+  gap:10px;
+}
+#screen-dragonwild .dw-side-rail.left .dw-wild-card,
+#screen-dragonwild .dw-side-rail.right .dw-win-card {display:none!important;}
+#screen-dragonwild .dw-side-card {
+  border:2px solid rgba(255,202,105,.9);
+  border-radius:10px;
+  background:linear-gradient(145deg,rgba(52,8,4,.86),rgba(10,2,2,.94));
+  box-shadow:0 0 0 2px rgba(0,0,0,.72),0 0 17px rgba(255,116,29,.26),inset 0 0 15px rgba(255,163,53,.1);
+  backdrop-filter:blur(4px);
+}
+#screen-dragonwild .dw-lines-card {
+  min-height:150px;
+  padding:14px 6px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+}
+#screen-dragonwild .dw-lines-card .dw-side-kicker {color:#f5cf86;font-size:clamp(6px,.6vw,9px);}
+#screen-dragonwild .dw-lines-card strong {
+  margin:8px 0 0;
+  color:#fff0ae;
+  font-size:clamp(28px,3vw,48px);
+  line-height:1;
+  text-shadow:0 0 15px #ff9d29;
+}
+#screen-dragonwild .dw-lines-card span {font-size:clamp(6px,.55vw,9px);}
+#screen-dragonwild .dw-mini-line-art {margin-top:9px;}
+#screen-dragonwild .dw-mini-line-art i {box-shadow:0 0 8px rgba(255,194,72,.95);}
+#screen-dragonwild .dw-side-rail.right .dw-free-card {
+  min-height:190px;
+  padding:11px 6px;
+  justify-content:center;
+}
+#screen-dragonwild .dw-free-card .dw-side-kicker {font-size:clamp(6px,.6vw,9px);}
+#screen-dragonwild .dw-free-eye {
+  width:100%;
+  max-width:110px;
+  aspect-ratio:1.1;
+  margin:3px auto;
+  background-position:100% 100%;
+  filter:drop-shadow(0 0 13px rgba(255,55,19,.8));
+}
+#screen-dragonwild .dw-free-card>b {
+  color:#fff0ad;
+  font-size:clamp(8px,.86vw,13px);
+  text-shadow:0 0 9px #ed5420;
+}
+#screen-dragonwild .dw-free-card>span {
+  margin:4px 0;
+  font-size:clamp(6px,.55vw,9px);
+  line-height:1.45;
+}
+#screen-dragonwild .dw-free-mini-count {margin-top:3px;font-size:clamp(15px,1.5vw,23px);}
+#screen-dragonwild .dw-machine {min-width:0;min-height:0;}
+#screen-dragonwild .dw-machine-rim {
+  position:relative;
+  height:100%;
+  min-height:0;
+  padding:clamp(7px,.8vw,14px);
+  display:flex;
+  flex-direction:column;
+  border:3px solid #e8ab4c;
+  border-radius:12px;
+  background:linear-gradient(145deg,rgba(61,14,5,.9),rgba(14,2,2,.91) 40%,rgba(42,8,4,.9));
+  box-shadow:0 0 0 3px rgba(0,0,0,.8),0 0 0 6px rgba(255,191,82,.35),0 8px 34px rgba(0,0,0,.58),0 0 28px rgba(255,105,24,.42),inset 0 1px 0 rgba(255,236,190,.35),inset 0 0 30px rgba(0,0,0,.7);
+}
+#screen-dragonwild .dw-machine-rim:after {
+  content:"";
+  position:absolute;
+  z-index:-1;
+  inset:-7px;
+  border:1px solid rgba(255,213,122,.7);
+  border-radius:16px;
+  box-shadow:0 0 24px rgba(255,137,35,.45);
+  pointer-events:none;
+}
+#screen-dragonwild .dw-machine-topline {display:none!important;}
+#screen-dragonwild .dw-machine-bottomline {display:none!important;}
+#screen-dragonwild .dw-reel-cage {
+  position:relative;
+  flex:1 1 auto;
+  min-height:0;
+  height:100%;
+  padding:clamp(5px,.65vw,10px);
+  border:2px solid rgba(242,178,75,.9);
+  border-radius:7px;
+  background:linear-gradient(180deg,rgba(27,4,3,.96),rgba(63,11,5,.88) 45%,rgba(14,2,2,.96));
+  box-shadow:inset 0 0 0 2px rgba(255,222,157,.12),inset 0 0 25px rgba(0,0,0,.9),0 0 17px rgba(255,117,26,.36);
+}
+#screen-dragonwild .dw-reels {
+  height:100%;
+  min-height:0;
+  grid-template-columns:repeat(5,minmax(0,1fr));
+  gap:clamp(4px,.5vw,8px);
+}
+#screen-dragonwild .dw-reel-column {height:100%;min-height:0;}
+#screen-dragonwild .dw-reel-viewport {
+  height:100%;
+  min-height:0;
+  background:linear-gradient(180deg,rgba(24,4,3,.96),rgba(51,9,5,.87),rgba(19,3,2,.96));
+  box-shadow:inset 0 0 13px rgba(0,0,0,.86);
+}
+#screen-dragonwild .dw-reel-track {gap:var(--dw-cell-gap);}
+#screen-dragonwild .dw-symbol-cell {
+  flex:0 0 calc((100% - var(--dw-cell-gap) * 2) / 3);
+  height:calc((100% - var(--dw-cell-gap) * 2) / 3);
+  min-height:0;
+  border:1px solid rgba(255,204,115,.32);
+  border-radius:5px;
+  background:radial-gradient(ellipse at 50% 22%,rgba(103,34,14,.62),transparent 75%),linear-gradient(145deg,#4a1409,#180302 64%,#3e1007);
+}
+#screen-dragonwild .dw-symbol-image {
+  display:block;
+  width:100%;
+  height:100%;
+  min-height:0;
+  background-image:url('../assets/dragonwild-symbols-restored.jpg');
+  background-size:400% 300%;
+  background-repeat:no-repeat;
+  filter:drop-shadow(0 5px 5px rgba(0,0,0,.65));
+}
+#screen-dragonwild .dw-symbol-label {display:none!important;}
+#screen-dragonwild .dw-symbol-cell.is-dimmed {filter:brightness(.34) saturate(.55);opacity:.72;}
+#screen-dragonwild .dw-symbol-cell.is-winning {
+  z-index:2;
+  filter:brightness(1.25) saturate(1.16);
+  border-color:#fff0a0;
+  box-shadow:0 0 0 2px rgba(255,236,166,.9),0 0 18px rgba(255,180,51,.9),inset 0 0 20px rgba(255,219,104,.3);
+  animation:dw-winning-pulse .48s ease-in-out infinite alternate;
+}
+#screen-dragonwild .dw-symbol-dragon .dw-symbol-image {filter:drop-shadow(0 0 15px rgba(255,147,32,.9));}
+#screen-dragonwild .dw-lines-canvas {inset:0;width:100%;height:100%;}
+#screen-dragonwild .dw-control-dock {
+  flex:0 0 clamp(84px,12vh,112px);
+  min-height:0;
+  margin-top:0;
+  padding:8px clamp(9px,1vw,18px);
+  display:grid;
+  grid-template-columns:minmax(110px,1fr) minmax(145px,1.15fr) minmax(95px,.8fr) 78px 104px minmax(125px,1.15fr) 62px 62px 48px;
+  gap:clamp(5px,.7vw,12px);
+  align-items:center;
+  border:2px solid #bf7a36;
+  border-radius:10px;
+  background:linear-gradient(90deg,rgba(11,2,2,.96),rgba(57,10,5,.94),rgba(11,2,2,.97));
+  box-shadow:0 0 0 3px rgba(0,0,0,.75),0 0 25px rgba(255,107,30,.28),inset 0 1px rgba(255,230,174,.22),inset 0 0 22px rgba(0,0,0,.7);
+}
+#screen-dragonwild .dw-wallet-block,
+#screen-dragonwild .dw-bet-control,
+#screen-dragonwild .dw-control-total,
+#screen-dragonwild .dw-win-block {min-width:0;text-align:center;}
+#screen-dragonwild .dw-wallet-block strong,
+#screen-dragonwild .dw-control-total strong,
+#screen-dragonwild .dw-win-block strong {
+  display:block;
+  margin-top:5px;
+  color:#ffe7a4;
+  font:800 clamp(13px,1.25vw,19px) 'Cinzel',Georgia,serif;
+  text-shadow:0 0 11px rgba(255,178,53,.36);
+  overflow-wrap:anywhere;
+}
+#screen-dragonwild .dw-control-label {color:#d8aa6d;font-size:clamp(7px,.65vw,10px);letter-spacing:.13em;}
+#screen-dragonwild .dw-win-block {border-left:1px solid rgba(255,208,122,.22);border-right:1px solid rgba(255,208,122,.22);}
+#screen-dragonwild .dw-maxbet-button,
+#screen-dragonwild .dw-menu-button {
+  min-height:55px;
+  border:1px solid #edb15c;
+  border-radius:9px;
+  color:#ffe5a7;
+  background:linear-gradient(145deg,#66230c,#1b0503);
+  box-shadow:0 0 0 2px rgba(0,0,0,.6),inset 0 1px rgba(255,236,186,.25),0 0 13px rgba(255,114,30,.25);
+  font:800 clamp(8px,.75vw,11px) 'Cinzel',Georgia,serif;
+  cursor:pointer;
+}
+#screen-dragonwild .dw-maxbet-button:hover,
+#screen-dragonwild .dw-menu-button:hover {background:linear-gradient(140deg,#ffe6a0,#c57528);color:#260803;}
+#screen-dragonwild .dw-spin-button {
+  width:clamp(82px,7vw,116px);
+  min-width:0;
+  min-height:0;
+  aspect-ratio:1;
+  justify-self:center;
+  border-radius:50%;
+  border:3px solid #ffce62;
+  background:radial-gradient(circle,#ffdb59 0 7%,#b83309 35%,#4c0905 69%,#170303 72%);
+  box-shadow:0 0 0 4px rgba(0,0,0,.88),0 0 0 7px rgba(255,169,46,.72),0 0 29px rgba(255,112,25,.85),inset 0 0 24px rgba(255,203,72,.48);
+  animation:dw-spin-idle-glow 2.8s ease-in-out infinite;
+}
+#screen-dragonwild .dw-spin-button .dw-spin-ring {border-color:rgba(255,217,115,.65);}
+#screen-dragonwild .dw-spin-button .dw-spin-arrow {font-size:clamp(32px,3.8vw,55px);text-shadow:0 0 18px #ffeb75;}
+#screen-dragonwild .dw-spin-button b {font-size:8px;}
+#screen-dragonwild .dw-auto-button,
+#screen-dragonwild .dw-turbo-button {min-width:0;padding:5px 3px;font-size:clamp(7px,.65vw,10px);}
+#screen-dragonwild .dw-menu-button {font-size:20px;}
+#screen-dragonwild .dw-bet-stepper {display:flex;align-items:center;justify-content:center;gap:6px;}
+#screen-dragonwild .dw-bet-value {min-width:55px;font-size:clamp(13px,1.3vw,19px);}
+#screen-dragonwild .dw-step-btn {border-color:#e4a04a;background:linear-gradient(140deg,#65240e,#250704);box-shadow:0 0 9px rgba(255,125,34,.2);}
+#screen-dragonwild .dw-bonus-particles {opacity:.55;}
+@keyframes dw-spin-idle-glow {
+  0%,100% {filter:brightness(1);box-shadow:0 0 0 4px rgba(0,0,0,.88),0 0 0 7px rgba(255,169,46,.58),0 0 22px rgba(255,112,25,.64),inset 0 0 24px rgba(255,203,72,.36);}
+  50% {filter:brightness(1.18);box-shadow:0 0 0 4px rgba(0,0,0,.88),0 0 0 8px rgba(255,216,94,.85),0 0 37px rgba(255,112,25,.96),inset 0 0 27px rgba(255,203,72,.62);}
+}
+@media(max-width:1100px) {
+  #screen-dragonwild .dw-app {padding:8px 12px;}
+  #screen-dragonwild .dw-header {flex-basis:110px;}
+  #screen-dragonwild .dw-stage {grid-template-columns:75px minmax(0,1fr) 85px;gap:7px;}
+  #screen-dragonwild .dw-jackpot-card {width:clamp(125px,18vw,180px);}
+  #screen-dragonwild .dw-jackpot-card.mega {left:1%;}
+  #screen-dragonwild .dw-jackpot-card.major {right:19%;}
+  #screen-dragonwild .dw-jackpot-card.minor {right:1%;}
+  #screen-dragonwild .dw-control-dock {grid-template-columns:1fr 1.1fr .8fr 64px 78px 1.05fr 50px 50px 38px;gap:4px;}
+  #screen-dragonwild .dw-maxbet-button {min-height:44px;}
+}
+@media(max-width:760px) {
+  #screen-dragonwild {height:auto;min-height:100svh;overflow:visible;}
+  #screen-dragonwild .dw-backdrop-glow {position:fixed;background-size:cover;background-position:center;}
+  #screen-dragonwild .dw-app {height:auto;min-height:100svh;padding:8px 7px 12px;gap:7px;}
+  #screen-dragonwild .dw-header {flex-basis:98px;}
+  #screen-dragonwild .dw-brand-text {padding-top:27px;}
+  #screen-dragonwild .dw-brand h1 {font-size:clamp(25px,7vw,38px);}
+  #screen-dragonwild .dw-subtitle {font-size:6px;}
+  #screen-dragonwild .dw-jackpot-card {width:clamp(98px,29vw,140px);min-height:39px;padding:3px 4px;gap:2px;}
+  #screen-dragonwild .dw-jackpot-card.mega {left:0;top:0;}
+  #screen-dragonwild .dw-jackpot-card.major {right:0;top:0;}
+  #screen-dragonwild .dw-jackpot-card.minor {right:0;top:45px;}
+  #screen-dragonwild .dw-jackpot-card small {font-size:5px;}
+  #screen-dragonwild .dw-jackpot-card strong {font-size:10px;}
+  #screen-dragonwild .dw-jp-crown {font-size:10px;}
+  #screen-dragonwild .dw-stage {flex:0 0 auto;grid-template-columns:52px minmax(0,1fr) 59px;gap:4px;min-height:0;}
+  #screen-dragonwild .dw-side-rail {min-width:0;justify-content:center;}
+  #screen-dragonwild .dw-lines-card {min-height:90px;padding:5px 2px;}
+  #screen-dragonwild .dw-lines-card .dw-side-kicker {font-size:5px;}
+  #screen-dragonwild .dw-lines-card strong {font-size:21px;}
+  #screen-dragonwild .dw-lines-card span {font-size:5px;}
+  #screen-dragonwild .dw-mini-line-art {gap:1px;height:20px;}
+  #screen-dragonwild .dw-mini-line-art i {width:17%;}
+  #screen-dragonwild .dw-side-rail.right .dw-free-card {min-height:110px;padding:4px 2px;}
+  #screen-dragonwild .dw-free-card .dw-side-kicker {font-size:5px;}
+  #screen-dragonwild .dw-free-eye {width:100%;margin:2px auto;}
+  #screen-dragonwild .dw-free-card>b {font-size:6px;}
+  #screen-dragonwild .dw-free-card>span {font-size:5px;line-height:1.25;}
+  #screen-dragonwild .dw-free-mini-count {font-size:12px;}
+  #screen-dragonwild .dw-machine-rim {padding:4px;border-width:2px;border-radius:7px;}
+  #screen-dragonwild .dw-reel-cage {padding:3px;border-width:1px;border-radius:4px;}
+  #screen-dragonwild .dw-reels {gap:2px;}
+  #screen-dragonwild .dw-symbol-cell {border-radius:2px;}
+  #screen-dragonwild .dw-symbol-image {width:100%;height:100%;}
+  #screen-dragonwild .dw-control-dock {flex:0 0 auto;grid-template-columns:1fr 1.15fr 1fr 60px 75px 1fr 48px 40px;gap:4px;padding:6px 4px;}
+  #screen-dragonwild .dw-wallet-block strong,
+  #screen-dragonwild .dw-control-total strong,
+  #screen-dragonwild .dw-win-block strong {font-size:10px;}
+  #screen-dragonwild .dw-control-label {font-size:5px;}
+  #screen-dragonwild .dw-bet-value {min-width:29px;font-size:10px;}
+  #screen-dragonwild .dw-step-btn {width:19px;height:22px;font-size:13px;}
+  #screen-dragonwild .dw-spin-button {width:58px;}
+  #screen-dragonwild .dw-spin-button .dw-spin-arrow {font-size:29px;}
+  #screen-dragonwild .dw-maxbet-button {min-height:37px;font-size:7px;}
+  #screen-dragonwild .dw-menu-button {font-size:15px;min-height:37px;}
+  #screen-dragonwild .dw-auto-button,
+  #screen-dragonwild .dw-turbo-button {min-height:34px;font-size:6px;}
+  #screen-dragonwild .dw-win-block {display:none;}
+}
+@media(prefers-reduced-motion:reduce) {
+  #screen-dragonwild .dw-spin-button {animation:none;}
 }
