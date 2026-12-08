@@ -2207,3 +2207,16 @@
   #screen-dragonwild .dw-jackpot-card.mega {animation:none!important;}
   #screen-dragonwild .dw-symbol-cell.is-winning {animation:none!important;}
 }
+
+/* Each reel symbol fills exactly one third of the actual viewport height. */
+#screen-dragonwild .dw-reel-viewport {container-type:size;}
+#screen-dragonwild .dw-symbol-cell {
+  flex:0 0 calc(33.333cqh - 4px);
+  height:calc(33.333cqh - 4px);
+}
+@media(max-width:760px) {
+  #screen-dragonwild .dw-symbol-cell {
+    flex:0 0 calc(33.333cqh - 1.35px);
+    height:calc(33.333cqh - 1.35px);
+  }
+}
