@@ -32,8 +32,8 @@
   var MAX_ROUND_GAIN = 20000000;
   var START_BALANCE = 10000;
   var CLOUD_KEY = 'rcSaveV1';
-  var TX_KEYS = ['bjTxHistory', 'pokerTxHistory', 'vpTxHistory', 'rouletteTxHistory', 'baccaratTxHistory', 'crazytimeTxHistory'];
-  var STATS_KEYS = ['bj_stats_v2', 'pokerStats', 'vpStats', 'rouletteStats', 'baccarat_stats_v1', 'crazytimeStats'];
+  var TX_KEYS = ['bjTxHistory', 'pokerTxHistory', 'vpTxHistory', 'rouletteTxHistory', 'baccaratTxHistory', 'crazytimeTxHistory', 'dragonwildTxHistory'];
+  var STATS_KEYS = ['bj_stats_v2', 'pokerStats', 'vpStats', 'rouletteStats', 'baccarat_stats_v1', 'crazytimeStats', 'dragonwildStats'];
 
   // Games track their own history arrays; the profile screen merges them into
   // one list and labels each entry by the prefix the game writes into desc.
@@ -43,7 +43,8 @@
     { key: 'videopoker', name: 'Video Poker', icon: '🂡', stats: 'vpStats', tx: 'vpTxHistory', txPrefix: 'Видеопокер' },
     { key: 'roulette', name: 'Roulette', icon: '🎡', stats: 'rouletteStats', tx: 'rouletteTxHistory', txPrefix: 'Рулетка' },
     { key: 'baccarat', name: 'Baccarat', icon: '🎴', stats: 'baccarat_stats_v1', tx: 'baccaratTxHistory', txPrefix: 'Баккара' },
-    { key: 'crazytime', name: 'Crazy Time', icon: '🎡', stats: 'crazytimeStats', tx: 'crazytimeTxHistory', txPrefix: 'Crazy Time' }
+    { key: 'crazytime', name: 'Crazy Time', icon: '🎡', stats: 'crazytimeStats', tx: 'crazytimeTxHistory', txPrefix: 'Crazy Time' },
+    { key: 'dragonwild', name: 'Dragon Wild', icon: '🐉', stats: 'dragonwildStats', tx: 'dragonwildTxHistory', txPrefix: 'Dragon Wild' }
   ];
 
   var ysdk = null;

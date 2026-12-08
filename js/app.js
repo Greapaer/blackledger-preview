@@ -10,7 +10,7 @@ var ADS_ENABLED = !/[?&]noads=1/.test(location.search);
   var REWARD = 10000;
   var INTERSTITIAL_EVERY = 2;
 
-  var screens = ['home', 'blackjack', 'poker', 'videopoker', 'roulette', 'baccarat', 'crazytime', 'profile', 'balance'];
+  var screens = ['home', 'blackjack', 'poker', 'videopoker', 'roulette', 'baccarat', 'crazytime', 'dragonwild', 'profile', 'balance'];
   var current = null;
   var player = null;
   var ysdk = null;
@@ -135,7 +135,7 @@ var ADS_ENABLED = !/[?&]noads=1/.test(location.search);
     noFundsTimer = 0;
     var box = $('rc-nofunds');
     if (!box || RCWallet.getBalance() > 0) return;
-    if (['blackjack', 'poker', 'videopoker', 'roulette', 'baccarat', 'crazytime'].indexOf(current) === -1) return;
+    if (['blackjack', 'poker', 'videopoker', 'roulette', 'baccarat', 'crazytime', 'dragonwild'].indexOf(current) === -1) return;
     // A stake is on the table (cards dealt, chips placed, wheel spinning): do not
     // cover the round. The wallet calls checkNoFunds again once it is settled.
     if (RCWallet.hasPending && RCWallet.hasPending()) return;
@@ -155,7 +155,8 @@ var ADS_ENABLED = !/[?&]noads=1/.test(location.search);
     videopoker: 'js/games/videopoker.js',
     roulette: 'js/games/roulette.js',
     baccarat: 'js/games/baccarat.js',
-    crazytime: 'js/games/crazytime.js'
+    crazytime: 'js/games/crazytime.js',
+    dragonwild: 'js/games/dragonwild.js'
   };
   var loaded = {};
 
@@ -271,7 +272,7 @@ var ADS_ENABLED = !/[?&]noads=1/.test(location.search);
   // Every theme is fetched up front, so switching screens never shows a screen
   // painted by the previous theme (or by none at all).
   function preloadThemes() {
-    ['home', 'blackjack', 'poker', 'videopoker', 'roulette', 'baccarat', 'crazytime'].forEach(function (key) {
+    ['home', 'blackjack', 'poker', 'videopoker', 'roulette', 'baccarat', 'crazytime', 'dragonwild'].forEach(function (key) {
       var l = document.createElement('link');
       l.rel = 'preload';
       l.as = 'style';

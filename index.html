@@ -143,6 +143,16 @@
       </div>
     </a>
 
+    <a href="#" onclick="RC.go('dragonwild');return false;" class="game-card g-dw">
+      <div class="card-badge">НОВИНКА · SLOTS</div>
+      <div class="card-inner">
+        <span class="card-art" style="font-size:76px;color:#ed9d39;text-align:center;line-height:1.4;">🐉</span>
+        <span class="card-title">Dragon Wild</span>
+        <span class="card-desc">Фэнтези-слот на 5 барабанов, 50 линий, Dragon Wild и бонусные Free Spins.</span>
+        <span class="card-cta">Играть <span aria-hidden="true">›</span></span>
+      </div>
+    </a>
+
   </div>
 </main>
 
@@ -1595,6 +1605,184 @@
 
 <div class="toast" id="ct-toast"></div>
 </section>
+<!-- ===== DRAGON WILD SLOT ===== -->
+<section class="rc-screen" id="screen-dragonwild" hidden>
+  <div class="top-bar">
+    <a href="#" class="top-bar-title rc-home-link" onclick="RC.go('home');return false;">✦ Black Ledger</a>
+    <div class="top-bar-right">
+      <div class="balance-chip" aria-label="Игровой баланс">
+        <span class="bal-label">Баланс</span>
+        <span class="bal-amount" id="dw-balance">—</span>
+      </div>
+      <button class="profile-btn rc-ava-btn" onclick="RC.go('profile')" title="Профиль" aria-label="Профиль"><span class="rc-ava-fallback"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg></span><img class="rc-ava-img" alt="" hidden></button>
+    </div>
+  </div>
+
+  <header class="dw-header">
+    <div class="dw-kicker">✦ Black Ledger · Royal Hall ✦</div>
+    <h1>DRAGON <em>WILD</em></h1>
+    <div class="dw-subtitle">THE FIRE OF THE DRAGON · 5 REELS · 50 PAYLINES</div>
+    <div class="gold-line"></div>
+  </header>
+
+  <nav class="dw-nav" aria-label="Разделы слота">
+    <button class="dw-tab-btn active" data-tab="game" onclick="RCG['dragonwild'].showTab('game',this)">Игра</button>
+    <button class="dw-tab-btn" data-tab="paytable" onclick="RCG['dragonwild'].showTab('paytable',this)">Таблица выплат</button>
+    <button class="dw-tab-btn" data-tab="rules" onclick="RCG['dragonwild'].showTab('rules',this)">Правила и шансы</button>
+    <button class="dw-tab-btn" data-tab="stats" onclick="RCG['dragonwild'].showTab('stats',this)">Статистика</button>
+  </nav>
+
+  <div class="dw-tab active" id="dw-tab-game">
+    <div class="dw-jackpot-strip">
+      <div class="dw-jackpot"><small>MINOR JACKPOT</small><b>82 000</b></div>
+      <div class="dw-jackpot"><small>MAJOR JACKPOT</small><b>819 997</b></div>
+      <div class="dw-jackpot mega"><small>✦ MEGA JACKPOT ✦</small><b>8 199 962</b></div>
+    </div>
+
+    <div class="dw-layout">
+      <section class="dw-machine-card">
+        <div class="dw-machine-topline">
+          <div class="dw-machine-brand">✦ DRAGON <span>MAGE</span> ✦</div>
+          <div class="dw-machine-status">5 БАРАБАНОВ · 3 РЯДА · 50 ЛИНИЙ</div>
+        </div>
+        <div class="dw-machine-art">
+          <div class="dw-dragon-mark">🐉</div>
+          <div><strong>DRAGON WILD</strong><small>WILD · FREE SPINS · JACKPOT</small></div>
+          <div class="dw-dragon-mark">🔥</div>
+        </div>
+        <div class="dw-reel-frame">
+          <div class="dw-reels" id="dw-reels" role="img" aria-label="Игровые барабаны"></div>
+        </div>
+        <div class="dw-reel-note">
+          <span><b>50</b> активных линий</span>
+          <span>25 слева направо · 25 справа налево</span>
+          <span>Dragon Wild заменяет другие символы</span>
+        </div>
+        <div class="dw-last-lines" id="dw-win-lines">Ожидание первого вращения</div>
+      </section>
+
+      <aside class="dw-control-card">
+        <div class="dw-control-title">УПРАВЛЕНИЕ ИГРОЙ</div>
+        <p class="dw-control-copy">Ставка распределяется поровну между всеми 50 линиями. Все расчёты выполняются в игровых кредитах.</p>
+        <div class="dw-balance-box">
+          <small>ТЕКУЩИЙ БАЛАНС</small>
+          <strong id="dw-balance-copy">—</strong>
+        </div>
+        <label class="dw-field-label">ОБЩАЯ СТАВКА НА 50 ЛИНИЙ</label>
+        <div class="dw-bet-presets">
+          <button type="button" class="dw-bet-preset" data-bet="1000" onclick="RCG['dragonwild'].setBet(1000)">1 000</button>
+          <button type="button" class="dw-bet-preset" data-bet="2500" onclick="RCG['dragonwild'].setBet(2500)">2 500</button>
+          <button type="button" class="dw-bet-preset active" data-bet="5000" onclick="RCG['dragonwild'].setBet(5000)">5 000</button>
+          <button type="button" class="dw-bet-preset" data-bet="10000" onclick="RCG['dragonwild'].setBet(10000)">10 000</button>
+        </div>
+        <label class="dw-field-label" for="dw-bet-input">СВОЯ СТАВКА (ШАГ 50)</label>
+        <div class="dw-bet-input-row">
+          <input id="dw-bet-input" type="number" min="50" max="100000" step="50" value="5000" inputmode="numeric">
+          <button type="button" class="dw-apply-bet" id="dw-apply-bet" onclick="RCG['dragonwild'].applyCustomBet()">OK</button>
+        </div>
+        <div class="dw-stake-breakdown">
+          <div class="dw-stake-stat"><small>СТАВКА НА ЛИНИЮ</small><b id="dw-line-bet">100</b></div>
+          <div class="dw-stake-stat"><small>ЛИНИЙ В ИГРЕ</small><b id="dw-lines-count">50</b></div>
+          <div class="dw-stake-stat"><small>ОБЩАЯ СТАВКА</small><b id="dw-total-bet">5 000</b></div>
+          <div class="dw-stake-stat"><small>ВЫИГРЫШ</small><b id="dw-jackpot-result">—</b></div>
+        </div>
+        <button type="button" class="dw-spin" id="dw-spin" onclick="RCG['dragonwild'].spin()">🐉 КРУТИТЬ · 5 000</button>
+        <div class="dw-free-banner" id="dw-free-banner" hidden>✦ FREE SPINS · осталось <b id="dw-free-count">10</b> ✦<br><small>В каждом бонусном вращении гарантирован Dragon Wild</small></div>
+        <div class="dw-result" id="dw-result" aria-live="polite">Удачи! Все 50 линий активны.</div>
+      </aside>
+    </div>
+
+    <div class="dw-below-grid">
+      <section class="dw-panel">
+        <h2>ТАБЛИЦА ВЫПЛАТ</h2>
+        <div class="dw-paytable" id="dw-paytable-list"></div>
+        <p class="dw-panel-note">Выплаты указаны для общей ставки 5 000 кредитов (100 на одну линию). При другой ставке суммы масштабируются пропорционально.</p>
+      </section>
+      <section class="dw-panel">
+        <h2>ПОСЛЕДНИЕ РЕЗУЛЬТАТЫ</h2>
+        <div class="dw-history" id="dw-history"><div class="dw-empty-history">История пока пуста.</div></div>
+      </section>
+    </div>
+  </div>
+
+  <div class="dw-tab" id="dw-tab-paytable" hidden>
+    <h2 class="dw-section-title">Таблица выплат</h2>
+    <p class="dw-section-copy">Все выплаты соответствуют таблице на референсе и рассчитаны для общей ставки 5 000 игровых кредитов.</p>
+    <div class="dw-panel">
+      <div class="dw-paytable" id="dw-paytable-list-full"></div>
+      <p class="dw-panel-note">Dragon Wild заменяет обычные символы. Free Spins и Jackpot Frames активируют отдельные бонусные функции.</p>
+    </div>
+    <div class="dw-below-grid">
+      <div class="dw-panel"><h2>MINOR JACKPOT</h2><p class="dw-section-copy">3 символа в рамке JACKPOT — 82 000 кредитов.</p></div>
+      <div class="dw-panel"><h2>MEGA JACKPOT</h2><p class="dw-section-copy">5 символов в рамке JACKPOT — 8 199 962 кредита. 4 символа дают MAJOR — 819 997.</p></div>
+    </div>
+  </div>
+
+  <div class="dw-tab" id="dw-tab-rules" hidden>
+    <h2 class="dw-section-title">Правила и шансы</h2>
+    <p class="dw-section-copy">Механика и таблица выплат по предоставленным скриншотам. Вероятности ниже — явно заданная модель этой демоверсии: исходные веса барабанов на скриншотах отсутствовали.</p>
+    <div class="dw-rules-grid">
+      <section class="dw-rule-card">
+        <h3>Как играть</h3>
+        <ul>
+          <li>В игре 5 барабанов, по 3 символа на каждом, и 50 линий: 25 слева направо и 25 справа налево.</li>
+          <li>Ставка делится на 50 равных частей и автоматически применяется ко всем линиям одновременно.</li>
+          <li>Для обычного выигрыша нужно собрать минимум 3 одинаковых символа подряд с левого или правого края линии.</li>
+          <li>Dragon Wild заменяет любые обычные символы и может участвовать сразу в нескольких выигрышных линиях.</li>
+          <li>3 или больше Free Spins в любом месте запускают бонус независимо от линий.</li>
+          <li>Символы с рамкой JACKPOT учитываются отдельно: 3 — Minor, 4 — Major, 5 и больше — Mega.</li>
+        </ul>
+      </section>
+      <section class="dw-rule-card">
+        <h3>Вес символов на каждом барабане</h3>
+        <div class="dw-odds" id="dw-odds"></div>
+        <p class="dw-panel-note">Это доля выпадения символа на одной ячейке одного барабана, а не вероятность выигрыша по линии. Рамка JACKPOT добавляется независимо с шансом 0,25% на ячейку.</p>
+      </section>
+    </div>
+    <section class="dw-rule-card" style="margin-top:16px;">
+      <h3>25 линий выплат · зеркальные линии учитываются в обратном направлении</h3>
+      <div class="dw-paylines" id="dw-paylines"></div>
+    </section>
+    <div class="dw-rules-grid" style="margin-top:16px;">
+      <section class="dw-rule-card">
+        <h3>Dragon Free Spins</h3>
+        <ul>
+          <li>3 символа Free Spins — 10 бесплатных вращений и 1 Dragon Wild.</li>
+          <li>4 символа Free Spins — 12 бесплатных вращений и 2 Dragon Wild.</li>
+          <li>5 или больше — 15 бесплатных вращений и 3 Dragon Wild.</li>
+          <li>Во время бонуса гарантированные Dragon Wild размещаются на барабанах; ставка не списывается.</li>
+        </ul>
+      </section>
+      <section class="dw-rule-card">
+        <h3>Примечание о шансах</h3>
+        <p>Точные вероятности оригинального слота невозможно восстановить по скриншотам таблиц выплат и правил: для этого нужны исходные полосы барабанов, веса символов, правила Wild/Scatter и условия Jackpot. Здесь указаны используемые веса демоверсии, чтобы модель была понятной и проверяемой.</p>
+      </section>
+    </div>
+  </div>
+
+  <div class="dw-tab" id="dw-tab-stats" hidden>
+    <h2 class="dw-section-title">Статистика Dragon Wild</h2>
+    <p class="dw-section-copy">Результаты сохраняются в браузере и синхронизируются с общим сохранением сайта.</p>
+    <div class="dw-stats-grid">
+      <div class="dw-stat-card"><b id="dw-stat-spins">0</b><span>Вращений</span></div>
+      <div class="dw-stat-card"><b id="dw-stat-wins">0</b><span>Положительных раундов</span></div>
+      <div class="dw-stat-card"><b id="dw-stat-losses">0</b><span>Раундов без возврата ставки</span></div>
+      <div class="dw-stat-card"><b id="dw-stat-rate">0%</b><span>Доля выигрышей</span></div>
+      <div class="dw-stat-card"><b id="dw-stat-won">0</b><span>Всего выплачено</span></div>
+      <div class="dw-stat-card"><b id="dw-stat-lost">0</b><span>Всего поставлено</span></div>
+      <div class="dw-stat-card"><b id="dw-stat-net">0</b><span>Чистый результат</span></div>
+      <div class="dw-stat-card"><b id="dw-stat-best">0</b><span>Крупнейшая выплата</span></div>
+    </div>
+    <section class="dw-panel" style="margin-top:16px;">
+      <h2>ИСТОРИЯ ВРАЩЕНИЙ</h2>
+      <div class="dw-history" id="dw-history-full"></div>
+    </section>
+    <button type="button" class="dw-reset" onclick="RCG['dragonwild'].resetStats()">Сбросить статистику</button>
+  </div>
+
+  <footer class="dw-footer">BLACK LEDGER · DRAGON WILD · ИГРОВОЙ РЕЖИМ НА ВИРТУАЛЬНЫЕ КРЕДИТЫ</footer>
+</section>
+<!-- ===== END DRAGON WILD SLOT ===== -->
 <!-- ===== PROFILE ===== -->
 <section class="rc-screen" id="screen-profile" hidden>
   <div class="top-bar">
