@@ -9,7 +9,7 @@
   var TX_KEY = 'dragonwildTxHistory';
   var SESSION_KEY = 'dragonWildSession';
   var BASE_BET = 5000;
-  var RTP_ESTIMATE = 92.9;
+  var RTP_ESTIMATE = 93.0;
   var busy = false;
   var turbo = false;
   var autoActive = false;
@@ -33,7 +33,7 @@
 
   // Reel weights are integer permille (sum = 1000) and are identical on each reel.
   // Combined with the unchanged reference paytable, 50 lines and bonus rounds,
-  // the expected return is approximately 92.9% over a large sample.
+  // Monte Carlo estimate: approximately 93.0% over a large sample.
   var SYMBOLS = [
     { id: 'elf', name: 'Эльфийка', sprite: 0, weight: 33, tier: 'premium', pays: { 3: 2000, 4: 10000, 5: 20000 } },
     { id: 'warrior', name: 'Воин', sprite: 1, weight: 33, tier: 'premium', pays: { 3: 3000, 4: 15000, 5: 30000 } },
@@ -251,19 +251,34 @@
       var track = document.createElement('div');
       track.className = 'dw-reel-track';
       if (spinning) {
-        for (var filler = 0; filler < 12; filler++) {
-          var randomSymbol = pickSymbol();
-          track.appendChild(createSymbolCell({ symbol: randomSymbol, jackpot: randomInt(10000) < 25 }, reel, filler % 3, false, false, true));
+        // Two identical 20-symbol strips form a seamless vertical loop.
+        // The final three result cells sit after the two strips.
+        var fillers = [];
+        for (var filler = 0; filler < 20; filler++) {
+          fillers.push({ symbol: pickSymbol(), jackpot: randomInt(10000) < 25 });
+        }
+        for (var cycle = 0; cycle < 2; cycle++) {
+          fillers.forEach(function (data, fillerIndex) {
+            track.appendChild(createSymbolCell(data, reel, fillerIndex % 3, false, false, true));
+          });
         }
       }
       for (var row = 0; row < 3; row++) {
         var key = reel + '-' + row;
         track.appendChild(createSymbolCell(grid[reel][row], reel, row, !!winning[key], dim && !winning[key], false));
       }
-      if (spinning) track.style.animation = 'dw-reel-roll ' + (turbo ? '110ms' : '145ms') + ' linear infinite';
       viewport.appendChild(track);
       column.appendChild(viewport);
       host.appendChild(column);
+      if (spinning) {
+        var firstCell = track.children[0];
+        var trackGap = parseFloat(window.getComputedStyle(track).rowGap || '0') || 0;
+        var step = firstCell.getBoundingClientRect().height + trackGap;
+        track.style.setProperty('--dw-roll-start', (-20 * step) + 'px');
+        track.style.setProperty('--dw-roll-end', (-40 * step) + 'px');
+        track.style.transform = 'translate3d(0,' + (-20 * step) + 'px,0)';
+        track.style.animation = 'dw-reel-roll ' + (turbo ? '150ms' : '235ms') + ' linear infinite';
+      }
     }
     host.classList.toggle('is-spinning', !!spinning);
     host.setAttribute('aria-label', spinning ? 'Барабаны вращаются' : 'Результат на пяти барабанах');
@@ -280,7 +295,9 @@
     var first = track.children[0];
     var gap = parseFloat(window.getComputedStyle(track).rowGap || '0') || 0;
     var step = first.getBoundingClientRect().height + gap;
-    track.style.transform = 'translate3d(0,' + (-12 * step) + 'px,0)';
+    // Force the animation's current transform to become the transition start.
+    track.getBoundingClientRect();
+    track.style.transform = 'translate3d(0,' + (-40 * step) + 'px,0)';
     column.classList.remove('is-spinning');
     column.classList.add('is-landing');
   }
@@ -632,6 +649,7 @@
     }
     setResult(lastMessage, total > 0 || !!bonusAward);
     setText('dw-win-total', fmt(total));
+    setText('dw-win-total-dock', fmt(total));
     setText('dw-win-status', jackpot ? jackpot.name : wins.length ? wins.length + ' WINNING LINES' : 'GOOD LUCK!');
     setText('dw-win-lines', wins.length ? wins.map(function (w) {
       return (w.direction === 'left' ? 'L' : 'R') + w.line + ' · ' + w.symbol.name + ' ×' + w.count + ' · ' + fmt(w.amount);
@@ -729,6 +747,10 @@
     turbo = !turbo;
     updateUI();
   }
+  function maxBet() {
+    var available = Math.min(100000, Math.floor(RC.getBalance() / 50) * 50);
+    if (available >= 50) setBet(available);
+  }
   function resetStats() {
     if (!window.confirm('Сбросить статистику Dragon Wild?')) return;
     stats = emptyStats();
@@ -758,6 +780,7 @@
     showTab: showTab,
     toggleAuto: toggleAuto,
     toggleTurbo: toggleTurbo,
+    maxBet: maxBet,
     closeBonus: closeBonus,
     closeBigWin: closeBigWin,
     resetStats: resetStats,
