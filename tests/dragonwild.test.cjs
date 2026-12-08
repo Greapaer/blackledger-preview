@@ -32,21 +32,24 @@ test('Dragon Wild has raster symbols, reel-stop animation and no inline SVG art'
   const slot = html.slice(start, end);
   assert.doesNotMatch(slot, /<svg\b/i, 'Slot art should use raster assets, not inline SVG images');
 
-  const atlas = path.join(ROOT, 'assets', 'dragonwild-symbols.webp');
+  const atlas = path.join(ROOT, 'assets', 'dragonwild-symbols-restored.jpg');
   assert.ok(fs.existsSync(atlas), 'Generated raster symbol atlas must be committed');
   assert.ok(fs.statSync(atlas).size > 10000, 'Raster atlas should contain actual image data');
+  const atlasBytes = fs.readFileSync(atlas);
+  assert.deepEqual([...atlasBytes.subarray(0, 3)], [0xff, 0xd8, 0xff], 'Symbol atlas must be a valid JPEG');
+  assert.deepEqual([...atlasBytes.subarray(-2)], [0xff, 0xd9], 'JPEG must include its end marker');
   const backdrop = path.join(ROOT, 'assets', 'dragonwild-backdrop.webp');
   assert.ok(fs.existsSync(backdrop), 'Generated fantasy scene backdrop must be committed');
 
   const css = read('css/dragonwild.css');
-  assert.match(css, /dragonwild-symbols\.webp/);
+  assert.match(css, /dragonwild-symbols-restored\.jpg/);
   assert.match(css, /@keyframes dw-reel-roll/);
   assert.match(css, /@keyframes dw-winning-pulse/);
 
   const app = read('js/app.js');
   assert.match(app, /dragonwild: 'js\/games\/dragonwild\.js'/);
-  assert.match(app, /GAME_JS\[key\] \+ '\?v=22'/);
-  assert.match(html, /js\/app\.js\?v=22/);
+  assert.match(app, /GAME_JS\[key\] \+ '\?v=23'/);
+  assert.match(html, /js\/app\.js\?v=23/);
 });
 
 // Keep the slot's weighted reel model and raster artwork under regression coverage.
