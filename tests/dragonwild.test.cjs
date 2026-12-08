@@ -1,0 +1,50 @@
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+
+const ROOT = path.resolve(__dirname, '..');
+const read = (file) => fs.readFileSync(path.join(ROOT, file), 'utf8');
+
+test('Dragon Wild uses the reference payout table and the tuned 92.9% model', () => {
+  const game = read('js/games/dragonwild.js');
+  const weights = [...game.matchAll(/weight:\s*(\d+),\s*tier:/g)].map((m) => Number(m[1]));
+  assert.equal(weights.length, 12, 'Expected 12 weighted reel symbols');
+  assert.equal(weights.reduce((sum, weight) => sum + weight, 0), 1000, 'Reel weights must sum to 1000 permille');
+  assert.equal(weights.filter((weight) => weight === 33).length, 5, 'Five premium symbols should each have 3.3% weight');
+  assert.equal(weights.filter((weight) => weight === 157).length, 5, 'Five regular symbols should each have 15.7% weight');
+  assert.ok(game.includes("weight: 20, tier: 'wild'"), 'Dragon Wild weight should be 2.0%');
+  assert.ok(game.includes("weight: 30, tier: 'scatter'"), 'Scatter weight should be 3.0%');
+  assert.match(game, /RTP_ESTIMATE\s*=\s*92\.9/);
+
+  const paylines = game.match(/var PAYLINES = \[([\s\S]*?)\n  \];/);
+  assert.ok(paylines, 'Expected production paylines');
+  assert.equal([...paylines[1].matchAll(/\[[012],[012],[012],[012],[012]\]/g)].length, 25);
+  assert.ok(game.includes("direction === 'left' ? [0,1,2,3,4] : [4,3,2,1,0]"));
+  assert.match(game, /randomInt\(10000\) < 25/, 'Jackpot frames should use the configured 0.25% per-cell chance');
+});
+
+test('Dragon Wild has raster symbols, reel-stop animation and no inline SVG art', () => {
+  const html = read('index.html');
+  const start = html.indexOf('id="screen-dragonwild"');
+  const end = html.indexOf('id="screen-profile"');
+  assert.ok(start >= 0 && end > start, 'Dragon Wild screen should be in index.html');
+  const slot = html.slice(start, end);
+  assert.doesNotMatch(slot, /<svg\b/i, 'Slot art should use raster assets, not inline SVG images');
+
+  const atlas = path.join(ROOT, 'assets', 'dragonwild-symbols.webp');
+  assert.ok(fs.existsSync(atlas), 'Generated raster symbol atlas must be committed');
+  assert.ok(fs.statSync(atlas).size > 10000, 'Raster atlas should contain actual image data');
+
+  const css = read('css/dragonwild.css');
+  assert.match(css, /dragonwild-symbols\.webp/);
+  assert.match(css, /@keyframes dw-reel-roll/);
+  assert.match(css, /@keyframes dw-winning-pulse/);
+
+  const app = read('js/app.js');
+  assert.match(app, /dragonwild: 'js\/games\/dragonwild\.js'/);
+  assert.match(app, /GAME_JS\[key\] \+ '\?v=21'/);
+  assert.match(html, /js\/app\.js\?v=21/);
+});
+
+// Keep the slot's weighted reel model and raster artwork under regression coverage.

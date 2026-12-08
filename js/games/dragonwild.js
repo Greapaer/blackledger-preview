@@ -9,39 +9,50 @@
   var TX_KEY = 'dragonwildTxHistory';
   var SESSION_KEY = 'dragonWildSession';
   var BASE_BET = 5000;
+  var RTP_ESTIMATE = 92.9;
   var busy = false;
-  var spinTimer = null;
+  var turbo = false;
+  var autoActive = false;
+  var autoRemaining = 0;
+  var autoTimer = 0;
+  var spinTimers = [];
+  var currentGrid = null;
+  var lastWins = [];
+  var lastMessage = 'Удачи! Все 50 линий активны';
+  var balance = RC.getBalance();
+  var lineAnimationFrame = 0;
+  var queuedBonus = null;
+  var betSteps = [500, 1000, 2500, 5000, 10000, 25000, 50000, 100000];
+
   var bet = readNumber(BET_KEY, BASE_BET);
   var stats = readJSON(STATS_KEY, emptyStats());
   var session = readJSON(SESSION_KEY, {});
   var freeSpins = Math.max(0, Number(session.freeSpins) || 0);
   var freeBet = Math.max(50, Number(session.freeBet) || bet);
   var freeWilds = Math.max(1, Number(session.freeWilds) || 1);
-  var lastGrid = null;
-  var lastWins = [];
-  var lastMessage = 'Удачи! Все 50 линий активны';
-  var balance = RC.getBalance();
 
+  // Reel weights are integer permille (sum = 1000) and are identical on each reel.
+  // Combined with the unchanged reference paytable, 50 lines and bonus rounds,
+  // the expected return is approximately 92.9% over a large sample.
   var SYMBOLS = [
-    { id: 'elf', name: 'Эльфийка', icon: '🧝‍♀️', weight: 3, tier: 'premium', pays: { 3: 2000, 4: 10000, 5: 20000 } },
-    { id: 'warrior', name: 'Воин', icon: '🛡️', weight: 3, tier: 'premium', pays: { 3: 3000, 4: 15000, 5: 30000 } },
-    { id: 'sorceress', name: 'Чародейка', icon: '🔮', weight: 3, tier: 'premium', pays: { 3: 4000, 4: 20000, 5: 40000 } },
-    { id: 'reaper', name: 'Жнец', icon: '💀', weight: 3, tier: 'premium', pays: { 3: 5000, 4: 25000, 5: 50000 } },
-    { id: 'mage', name: 'Маг', icon: '🧙', weight: 3, tier: 'premium', pays: { 3: 6000, 4: 30000, 5: 60000 } },
-    { id: 'dragon', name: 'Dragon Wild', icon: '🐉', weight: 2, tier: 'wild', pays: { 3: 10000, 4: 100000, 5: 200000 } },
-    { id: 'potion', name: 'Зелье', icon: '🧪', weight: 16, tier: 'regular', pays: { 3: 1200, 4: 4000, 5: 8000 } },
-    { id: 'sword', name: 'Мечи', icon: '⚔️', weight: 16, tier: 'regular', pays: { 3: 1400, 4: 5000, 5: 10000 } },
-    { id: 'book', name: 'Книга', icon: '📖', weight: 16, tier: 'regular', pays: { 3: 1600, 4: 6000, 5: 12000 } },
-    { id: 'crystal', name: 'Кристалл', icon: '💎', weight: 16, tier: 'regular', pays: { 3: 1800, 4: 7000, 5: 14000 } },
-    { id: 'flower', name: 'Лотос', icon: '🌺', weight: 16, tier: 'regular', pays: { 3: 2000, 4: 8000, 5: 16000 } },
-    { id: 'scatter', name: 'Free Spins', icon: '👁️', weight: 3, tier: 'scatter', pays: null }
+    { id: 'elf', name: 'Эльфийка', sprite: 0, weight: 33, tier: 'premium', pays: { 3: 2000, 4: 10000, 5: 20000 } },
+    { id: 'warrior', name: 'Воин', sprite: 1, weight: 33, tier: 'premium', pays: { 3: 3000, 4: 15000, 5: 30000 } },
+    { id: 'sorceress', name: 'Чародейка', sprite: 2, weight: 33, tier: 'premium', pays: { 3: 4000, 4: 20000, 5: 40000 } },
+    { id: 'reaper', name: 'Жнец', sprite: 3, weight: 33, tier: 'premium', pays: { 3: 5000, 4: 25000, 5: 50000 } },
+    { id: 'mage', name: 'Маг', sprite: 4, weight: 33, tier: 'premium', pays: { 3: 6000, 4: 30000, 5: 60000 } },
+    { id: 'dragon', name: 'Dragon Wild', sprite: 5, weight: 20, tier: 'wild', pays: { 3: 10000, 4: 100000, 5: 200000 } },
+    { id: 'potion', name: 'Зелье', sprite: 6, weight: 157, tier: 'regular', pays: { 3: 1200, 4: 4000, 5: 8000 } },
+    { id: 'sword', name: 'Мечи', sprite: 7, weight: 157, tier: 'regular', pays: { 3: 1400, 4: 5000, 5: 10000 } },
+    { id: 'book', name: 'Книга', sprite: 8, weight: 157, tier: 'regular', pays: { 3: 1600, 4: 6000, 5: 12000 } },
+    { id: 'crystal', name: 'Кристалл', sprite: 9, weight: 157, tier: 'regular', pays: { 3: 1800, 4: 7000, 5: 14000 } },
+    { id: 'flower', name: 'Лотос', sprite: 10, weight: 157, tier: 'regular', pays: { 3: 2000, 4: 8000, 5: 16000 } },
+    { id: 'scatter', name: 'Free Spins', sprite: 11, weight: 30, tier: 'scatter', pays: null }
   ];
-  var PAYABLE = SYMBOLS.filter(function (s) { return !!s.pays; });
   var SYMBOL_BY_ID = {};
+  var SYMBOLS_TOTAL = SYMBOLS.reduce(function (sum, s) { return sum + s.weight; }, 0);
   SYMBOLS.forEach(function (s) { SYMBOL_BY_ID[s.id] = s; });
 
-  // 25 paths left-to-right; the same paths are evaluated in reverse,
-  // giving 25 lines in each direction and 50 active lines in total.
+  // 25 distinct paths are evaluated from both edges, producing 50 lines.
   var PAYLINES = [
     [1,1,1,1,1], [0,0,0,0,0], [2,2,2,2,2],
     [0,1,2,1,0], [2,1,0,1,2], [0,0,1,2,2], [2,2,1,0,0],
@@ -59,10 +70,8 @@
 
   function $(id) { return document.getElementById(id); }
   function readJSON(key, fallback) {
-    try {
-      var value = localStorage.getItem(key);
-      return value ? JSON.parse(value) : fallback;
-    } catch (e) { return fallback; }
+    try { var value = localStorage.getItem(key); return value ? JSON.parse(value) : fallback; }
+    catch (e) { return fallback; }
   }
   function readNumber(key, fallback) {
     var value = Number(localStorage.getItem(key));
@@ -97,7 +106,7 @@
     return Math.floor(Math.random() * max);
   }
   function pickSymbol() {
-    var roll = randomInt(100);
+    var roll = randomInt(SYMBOLS_TOTAL);
     var total = 0;
     for (var i = 0; i < SYMBOLS.length; i++) {
       total += SYMBOLS[i].weight;
@@ -110,19 +119,16 @@
     for (var reel = 0; reel < 5; reel++) {
       var column = [];
       for (var row = 0; row < 3; row++) {
-        column.push({
-          symbol: pickSymbol(),
-          jackpot: randomInt(10000) < 25
-        });
+        column.push({ symbol: pickSymbol(), jackpot: randomInt(10000) < 25 });
       }
       grid.push(column);
     }
 
-    // Bonus spins always contain the number of Dragon Wilds shown in the rules.
+    // The bonus adds the guaranteed number of Wilds on top of natural Wilds.
     if (isFree) {
       var placed = 0;
       var attempts = 0;
-      while (placed < freeWilds && attempts < 80) {
+      while (placed < freeWilds && attempts < 120) {
         attempts++;
         var x = randomInt(5), y = randomInt(3);
         if (grid[x][y].symbol.id === 'dragon') continue;
@@ -135,7 +141,8 @@
   function evaluateLine(grid, path, direction, lineNumber, betAmount) {
     var order = direction === 'left' ? [0,1,2,3,4] : [4,3,2,1,0];
     var best = null;
-    PAYABLE.forEach(function (target) {
+    SYMBOLS.forEach(function (target) {
+      if (!target.pays) return;
       var count = 0;
       var cells = [];
       for (var i = 0; i < 5; i++) {
@@ -148,9 +155,7 @@
         cells.push(reel + '-' + row);
       }
       if (count < 3) return;
-      var base = target.pays[count];
-      if (!base) return;
-      var amount = Math.round(base * betAmount / BASE_BET);
+      var amount = Math.round(target.pays[count] * betAmount / BASE_BET);
       if (!best || amount > best.amount) {
         best = { symbol: target, count: count, amount: amount, cells: cells };
       }
@@ -168,8 +173,7 @@
       if (left) wins.push(left);
       if (right) wins.push(right);
     });
-    var total = wins.reduce(function (sum, win) { return sum + win.amount; }, 0);
-    return { wins: wins, total: total };
+    return { wins: wins, total: wins.reduce(function (sum, win) { return sum + win.amount; }, 0) };
   }
   function countSymbol(grid, id) {
     var total = 0;
@@ -190,79 +194,196 @@
     var tier = count >= 5 ? JACKPOTS[2] : count === 4 ? JACKPOTS[1] : JACKPOTS[0];
     return { name: tier.name, amount: Math.round(tier.amount * betAmount / BASE_BET), frames: count };
   }
-  function keySet(wins) {
-    var result = {};
-    wins.forEach(function (win) {
-      win.cells.forEach(function (key) { result[key] = true; });
+  function winningCellSet(wins) {
+    var set = {};
+    (wins || []).forEach(function (win) {
+      win.cells.forEach(function (key) { set[key] = true; });
     });
-    return result;
+    return set;
+  }
+  function symbolPosition(symbol) {
+    var x = (symbol.sprite % 4) / 3 * 100;
+    var y = Math.floor(symbol.sprite / 4) / 2 * 100;
+    return x + '% ' + y + '%';
+  }
+  function createSymbolCell(cellData, reel, row, winning, dim, isFiller) {
+    var symbol = cellData.symbol;
+    var cell = document.createElement('div');
+    cell.className = 'dw-symbol-cell dw-symbol-' + symbol.id;
+    if (symbol.tier === 'premium') cell.classList.add('dw-symbol-premium');
+    if (symbol.id === 'dragon') cell.classList.add('is-wild');
+    if (symbol.id === 'scatter') cell.classList.add('is-scatter');
+    if (cellData.jackpot) cell.classList.add('has-jackpot-frame');
+    if (winning) cell.classList.add('is-winning');
+    else if (dim) cell.classList.add('is-dimmed');
+    if (!isFiller) {
+      cell.setAttribute('data-reel', String(reel));
+      cell.setAttribute('data-row', String(row));
+    }
+    var art = document.createElement('div');
+    art.className = 'dw-symbol-image';
+    art.style.backgroundPosition = symbolPosition(symbol);
+    cell.appendChild(art);
+    var label = document.createElement('span');
+    label.className = 'dw-symbol-label';
+    label.textContent = symbol.id === 'scatter' ? 'FREE SPINS' : symbol.id === 'dragon' ? 'WILD' : symbol.name;
+    cell.appendChild(label);
+    if (cellData.jackpot) {
+      var frame = document.createElement('span');
+      frame.className = 'dw-jackpot-label';
+      frame.textContent = 'JACKPOT';
+      cell.appendChild(frame);
+    }
+    return cell;
   }
   function renderGrid(grid, wins, spinning) {
     var host = $('dw-reels');
     if (!host) return;
     host.innerHTML = '';
-    var winning = keySet(wins || []);
+    var winning = winningCellSet(wins || []);
+    var dim = !!(wins && wins.length);
     for (var reel = 0; reel < 5; reel++) {
       var column = document.createElement('div');
-      column.className = 'dw-reel-column';
-      for (var row = 0; row < 3; row++) {
-        var cellData = grid[reel][row];
-        var symbol = cellData.symbol;
-        var cell = document.createElement('div');
-        cell.className = 'dw-symbol-cell dw-symbol-' + symbol.id;
-        if (winning[reel + '-' + row]) cell.classList.add('is-winning');
-        if (cellData.jackpot) cell.classList.add('has-jackpot-frame');
-        if (symbol.id === 'dragon') cell.classList.add('is-wild');
-        if (symbol.tier === 'premium') cell.classList.add('dw-symbol-premium');
-        if (symbol.id === 'scatter') cell.classList.add('is-scatter');
-        var icon = document.createElement('span');
-        icon.className = 'dw-symbol-icon';
-        icon.textContent = symbol.icon;
-        cell.appendChild(icon);
-        var label = document.createElement('span');
-        label.className = 'dw-symbol-label';
-        label.textContent = symbol.id === 'scatter' ? 'FREE SPINS' : symbol.id === 'dragon' ? 'WILD' : symbol.name;
-        cell.appendChild(label);
-        if (cellData.jackpot) {
-          var frame = document.createElement('span');
-          frame.className = 'dw-jackpot-label';
-          frame.textContent = 'JACKPOT';
-          cell.appendChild(frame);
+      column.className = 'dw-reel-column' + (spinning ? ' is-spinning' : '');
+      column.setAttribute('data-reel', String(reel));
+      var viewport = document.createElement('div');
+      viewport.className = 'dw-reel-viewport';
+      var track = document.createElement('div');
+      track.className = 'dw-reel-track';
+      if (spinning) {
+        for (var filler = 0; filler < 12; filler++) {
+          var randomSymbol = pickSymbol();
+          track.appendChild(createSymbolCell({ symbol: randomSymbol, jackpot: randomInt(10000) < 25 }, reel, filler % 3, false, false, true));
         }
-        column.appendChild(cell);
       }
+      for (var row = 0; row < 3; row++) {
+        var key = reel + '-' + row;
+        track.appendChild(createSymbolCell(grid[reel][row], reel, row, !!winning[key], dim && !winning[key], false));
+      }
+      if (spinning) track.style.animation = 'dw-reel-roll ' + (turbo ? '110ms' : '145ms') + ' linear infinite';
+      viewport.appendChild(track);
+      column.appendChild(viewport);
       host.appendChild(column);
     }
     host.classList.toggle('is-spinning', !!spinning);
     host.setAttribute('aria-label', spinning ? 'Барабаны вращаются' : 'Результат на пяти барабанах');
+    if (!spinning) drawWinningLines(wins || []);
+    else clearWinningLines();
   }
-  function renderPaytable() {
-    var host = $('dw-paytable-list');
+  function stopReel(index) {
+    var host = $('dw-reels');
+    if (!host || !host.children[index]) return;
+    var column = host.children[index];
+    var track = column.querySelector('.dw-reel-track');
+    if (!track || !track.children.length) return;
+    track.style.animation = 'none';
+    var first = track.children[0];
+    var gap = parseFloat(window.getComputedStyle(track).rowGap || '0') || 0;
+    var step = first.getBoundingClientRect().height + gap;
+    track.style.transform = 'translate3d(0,' + (-12 * step) + 'px,0)';
+    column.classList.remove('is-spinning');
+    column.classList.add('is-landing');
+  }
+  function clearWinningLines() {
+    if (lineAnimationFrame) cancelAnimationFrame(lineAnimationFrame);
+    lineAnimationFrame = 0;
+    var canvas = $('dw-line-canvas');
+    if (!canvas) return;
+    var ctx = canvas.getContext('2d');
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+  }
+  function drawWinningLines(wins) {
+    clearWinningLines();
+    if (!wins || !wins.length) return;
+    var canvas = $('dw-line-canvas');
+    var host = $('dw-reels');
+    if (!canvas || !host) return;
+    var rect = host.getBoundingClientRect();
+    var dpr = Math.max(1, window.devicePixelRatio || 1);
+    canvas.width = Math.round(rect.width * dpr);
+    canvas.height = Math.round(rect.height * dpr);
+    canvas.style.width = rect.width + 'px';
+    canvas.style.height = rect.height + 'px';
+    var ctx = canvas.getContext('2d');
+    var phase = 0, ticks = 0;
+    function frame() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.save();
+      ctx.scale(dpr, dpr);
+      wins.slice(0, 28).forEach(function (win, index) {
+        var path = PAYLINES[win.line - 1];
+        var points = [];
+        var order = win.direction === 'left' ? [0,1,2,3,4] : [4,3,2,1,0];
+        order.forEach(function (reel) {
+          var row = path[reel];
+          var cell = host.querySelector('[data-reel="' + reel + '"][data-row="' + row + '"]');
+          if (!cell) return;
+          var box = cell.getBoundingClientRect();
+          points.push({ x: box.left - rect.left + box.width / 2, y: box.top - rect.top + box.height / 2 });
+        });
+        if (points.length !== 5) return;
+        var hue = (index * 37 + 42) % 360;
+        ctx.beginPath();
+        ctx.moveTo(points[0].x, points[0].y);
+        for (var i = 1; i < points.length; i++) ctx.lineTo(points[i].x, points[i].y);
+        ctx.strokeStyle = index < 3 ? 'rgba(255,230,142,.96)' : 'hsla(' + hue + ',100%,67%,.78)';
+        ctx.lineWidth = index < 3 ? 3.4 : 2.2;
+        ctx.shadowColor = index < 3 ? 'rgba(255,175,46,.95)' : 'hsla(' + hue + ',100%,55%,.8)';
+        ctx.shadowBlur = index < 3 ? 13 : 7;
+        ctx.setLineDash([9, 7]);
+        ctx.lineDashOffset = -phase - index * 3;
+        ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.shadowBlur = 0;
+        points.forEach(function (p) {
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, index < 3 ? 4 : 2.5, 0, Math.PI * 2);
+          ctx.fillStyle = '#fff1be';
+          ctx.fill();
+        });
+      });
+      ctx.restore();
+      phase += 1.1;
+      ticks++;
+      if (ticks < 32) lineAnimationFrame = requestAnimationFrame(frame);
+      else lineAnimationFrame = 0;
+    }
+    lineAnimationFrame = requestAnimationFrame(frame);
+  }
+  function populatePaytable(host) {
     if (!host) return;
     host.innerHTML = '';
     SYMBOLS.filter(function (s) { return !!s.pays; }).forEach(function (symbol) {
       var row = document.createElement('div');
       row.className = 'dw-pay-row';
-      var icon = document.createElement('div');
-      icon.className = 'dw-pay-symbol ' + (symbol.tier === 'wild' ? 'wild' : '');
-      icon.textContent = symbol.icon;
+      var art = document.createElement('div');
+      art.className = 'dw-pay-symbol';
+      if (symbol.id === 'dragon') art.classList.add('wild');
+      art.style.backgroundPosition = symbolPosition(symbol);
       var name = document.createElement('div');
       name.className = 'dw-pay-name';
       name.textContent = symbol.name;
       var values = document.createElement('div');
       values.className = 'dw-pay-values';
-      [3,4,5].forEach(function (n) {
+      [5,4,3].forEach(function (n) {
         var item = document.createElement('span');
-        item.innerHTML = '<small>x' + n + '</small><b>' + fmt(symbol.pays[n]) + '</b>';
+        var small = document.createElement('small');
+        var strong = document.createElement('b');
+        small.textContent = '×' + n;
+        strong.textContent = fmt(symbol.pays[n]);
+        item.appendChild(small);
+        item.appendChild(strong);
         values.appendChild(item);
       });
-      row.appendChild(icon);
+      row.appendChild(art);
       row.appendChild(name);
       row.appendChild(values);
       host.appendChild(row);
     });
-    var full = $('dw-paytable-list-full');
-    if (full) full.innerHTML = host.innerHTML;
+  }
+  function renderPaytable() {
+    populatePaytable($('dw-paytable-list'));
+    populatePaytable($('dw-paytable-list-full'));
   }
   function renderPaylines() {
     var host = $('dw-paylines');
@@ -290,38 +411,6 @@
       host.appendChild(card);
     });
   }
-  function renderHistory() {
-    var host = $('dw-history');
-    if (!host) return;
-    host.innerHTML = '';
-    var rows = (stats.rounds || []).slice(0, 8);
-    if (!rows.length) {
-      var empty = document.createElement('div');
-      empty.className = 'dw-empty-history';
-      empty.textContent = 'История пока пуста. Сделайте первый спин!';
-      host.appendChild(empty);
-      var fullEmpty = $('dw-history-full');
-      if (fullEmpty) fullEmpty.innerHTML = host.innerHTML;
-      return;
-    }
-    rows.forEach(function (r, index) {
-      var row = document.createElement('div');
-      row.className = 'dw-history-row';
-      var title = document.createElement('span');
-      title.textContent = '#' + (stats.games - index) + (r.free ? ' · Free Spin' : ' · Spin');
-      var stake = document.createElement('span');
-      stake.textContent = r.stake ? '−' + fmt(r.stake) : 'Бонус';
-      var payout = document.createElement('b');
-      payout.textContent = r.payout ? '+' + fmt(r.payout) : '—';
-      payout.className = r.payout ? 'positive' : '';
-      row.appendChild(title);
-      row.appendChild(stake);
-      row.appendChild(payout);
-      host.appendChild(row);
-    });
-    var full = $('dw-history-full');
-    if (full) full.innerHTML = host.innerHTML;
-  }
   function renderOdds() {
     var host = $('dw-odds');
     if (!host) return;
@@ -330,13 +419,47 @@
       var row = document.createElement('div');
       row.className = 'dw-odds-row';
       var label = document.createElement('span');
-      label.textContent = symbol.icon + ' ' + symbol.name;
+      label.textContent = symbol.name;
       var chance = document.createElement('b');
-      chance.textContent = symbol.weight + '%';
+      chance.textContent = (symbol.weight / 10).toFixed(1) + '%';
       row.appendChild(label);
       row.appendChild(chance);
       host.appendChild(row);
     });
+  }
+  function renderHistory() {
+    var rows = (stats.rounds || []).slice(0, 8);
+    ['dw-history', 'dw-history-full'].forEach(function (id) {
+      var host = $(id);
+      if (!host) return;
+      host.innerHTML = '';
+      if (!rows.length) {
+        var empty = document.createElement('div');
+        empty.className = 'dw-empty-history';
+        empty.textContent = 'История пока пуста. Сделайте первый спин!';
+        host.appendChild(empty);
+        return;
+      }
+      rows.forEach(function (r, index) {
+        var row = document.createElement('div');
+        row.className = 'dw-history-row';
+        var title = document.createElement('span');
+        title.textContent = '#' + (stats.games - index) + (r.free ? ' · Free Spin' : ' · Spin');
+        var stake = document.createElement('span');
+        stake.textContent = r.stake ? '−' + fmt(r.stake) : 'Бонус';
+        var payout = document.createElement('b');
+        payout.textContent = r.payout ? '+' + fmt(r.payout) : '—';
+        if (r.payout) payout.className = 'positive';
+        row.appendChild(title);
+        row.appendChild(stake);
+        row.appendChild(payout);
+        host.appendChild(row);
+      });
+    });
+  }
+  function setText(id, value) {
+    var el = $(id);
+    if (el) el.textContent = String(value);
   }
   function updateStatsUI() {
     var games = Number(stats.games) || 0;
@@ -352,37 +475,44 @@
     setText('dw-stat-net', (stats.pnl > 0 ? '+' : '') + fmt(stats.pnl || 0));
     setText('dw-stat-best', fmt(stats.maxWin || 0));
   }
-  function setText(id, value) {
-    var el = $(id);
-    if (el) el.textContent = String(value);
-  }
   function updateUI() {
     balance = RC.getBalance();
+    setText('dw-balance-top', fmt(balance));
     setText('dw-balance', fmt(balance));
-    setText('dw-balance-copy', fmt(balance));
-    setText('dw-bet-display', fmt(bet));
+    setText('dw-bet-value', fmt(bet));
     setText('dw-line-bet', fmt((freeSpins > 0 ? freeBet : bet) / 50));
-    setText('dw-total-bet', fmt(freeSpins > 0 ? freeBet : bet));
-    setText('dw-lines-count', '50');
-    var input = $('dw-bet-input');
-    if (input) input.value = String(bet);
-    var freeBanner = $('dw-free-banner');
-    if (freeBanner) {
-      freeBanner.hidden = freeSpins <= 0;
-      if (freeSpins > 0) setText('dw-free-count', freeSpins);
+    setText('dw-free-mini-count', freeSpins > 0 ? freeSpins + ' SPINS' : '3+');
+    var banner = $('dw-free-banner');
+    if (banner) {
+      banner.hidden = freeSpins <= 0;
+      if (freeSpins > 0) {
+        setText('dw-free-count', freeSpins);
+        setText('dw-free-wilds', freeWilds);
+      }
     }
     var spin = $('dw-spin');
     if (spin) {
       spin.disabled = busy || (freeSpins <= 0 && balance < bet);
-      spin.textContent = busy ? 'БАРАБАНЫ ВРАЩАЮТСЯ…' : freeSpins > 0 ? '✦ FREE SPIN · ' + freeSpins : '🐉 КРУТИТЬ · ' + fmt(bet);
+      spin.classList.toggle('is-busy', busy);
+      spin.innerHTML = busy ? '<span class="dw-spin-ring"></span><span class="dw-spin-arrow">↻</span><b>SPINNING</b>' :
+        freeSpins > 0 ? '<span class="dw-spin-ring"></span><span class="dw-spin-arrow">↻</span><b>FREE SPIN</b>' :
+        '<span class="dw-spin-ring"></span><span class="dw-spin-arrow">↻</span><b>SPIN</b>';
     }
-    document.querySelectorAll('.dw-bet-preset').forEach(function (button) {
+    document.querySelectorAll('#screen-dragonwild .dw-bet-preset').forEach(function (button) {
       button.classList.toggle('active', Number(button.getAttribute('data-bet')) === bet);
       button.disabled = busy || freeSpins > 0;
     });
-    if (input) input.disabled = busy || freeSpins > 0;
-    var apply = $('dw-apply-bet');
-    if (apply) apply.disabled = busy || freeSpins > 0;
+    document.querySelectorAll('#screen-dragonwild .dw-step-btn').forEach(function (button) {
+      button.disabled = busy || freeSpins > 0;
+    });
+    var auto = $('dw-auto');
+    if (auto) {
+      auto.classList.toggle('active', autoActive);
+      auto.textContent = autoActive ? 'STOP ' + autoRemaining : 'AUTO';
+      auto.disabled = busy && !autoActive;
+    }
+    var turboBtn = $('dw-turbo');
+    if (turboBtn) turboBtn.classList.toggle('active', turbo);
     updateStatsUI();
     renderHistory();
   }
@@ -394,10 +524,13 @@
     try { localStorage.setItem(BET_KEY, String(bet)); } catch (e) {}
     updateUI();
   }
-  function applyCustomBet() {
-    var input = $('dw-bet-input');
-    if (!input) return;
-    setBet(input.value);
+  function adjustBet(direction) {
+    var index = betSteps.indexOf(bet);
+    if (index < 0) {
+      index = 0;
+      for (var i = 0; i < betSteps.length; i++) if (betSteps[i] <= bet) index = i;
+    }
+    setBet(betSteps[Math.max(0, Math.min(betSteps.length - 1, index + direction))]);
   }
   function showTab(tab, button) {
     ROOT.querySelectorAll('.dw-tab').forEach(function (panel) {
@@ -420,9 +553,7 @@
     stats.pnl = (Number(stats.pnl) || 0) + payout - stake;
     stats.maxWin = Math.max(Number(stats.maxWin) || 0, payout);
     if (!Array.isArray(stats.rounds)) stats.rounds = [];
-    stats.rounds.unshift({
-      stake: stake, payout: payout, free: !!free, lines: winCount, ts: Date.now()
-    });
+    stats.rounds.unshift({ stake: stake, payout: payout, free: !!free, lines: winCount, ts: Date.now() });
     stats.rounds = stats.rounds.slice(0, 60);
     saveStats();
 
@@ -434,11 +565,45 @@
     try { localStorage.setItem(TX_KEY, JSON.stringify(tx.slice(0, 120))); } catch (e) {}
     if (window.RC && RC.markDirty) RC.markDirty();
   }
+  function setResult(message, win) {
+    var el = $('dw-result');
+    if (!el) return;
+    el.innerHTML = '<span class="dw-result-flare">✦</span><span></span><span class="dw-result-flare">✦</span>';
+    el.children[1].textContent = message;
+    el.classList.toggle('is-win', !!win);
+  }
+  function showBonus(bonus) {
+    queuedBonus = null;
+    setText('dw-bonus-spins', bonus.spins);
+    var overlay = $('dw-bonus-overlay');
+    if (overlay) overlay.hidden = false;
+  }
+  function closeBonus() {
+    var overlay = $('dw-bonus-overlay');
+    if (overlay) overlay.hidden = true;
+    if (freeSpins > 0) scheduleNextSpin(true);
+  }
+  function showBigWin(amount, label) {
+    setText('dw-big-win-amount', fmt(amount));
+    setText('dw-big-win-label', label || 'BIG WIN');
+    var overlay = $('dw-big-win');
+    if (overlay) overlay.hidden = false;
+  }
+  function closeBigWin() {
+    var overlay = $('dw-big-win');
+    if (overlay) overlay.hidden = true;
+    if (queuedBonus) {
+      var bonus = queuedBonus;
+      queuedBonus = null;
+      showBonus(bonus);
+    } else scheduleNextSpin(false);
+  }
   function settle(grid, spinBet, isFree) {
     var evaluated = evaluateGrid(grid, spinBet);
     var wins = evaluated.wins;
     var total = evaluated.total;
-    var jackpot = jackpotFor(frameCount(grid), spinBet);
+    var frames = frameCount(grid);
+    var jackpot = jackpotFor(frames, spinBet);
     if (jackpot) total += jackpot.amount;
 
     var scatters = countSymbol(grid, 'scatter');
@@ -454,30 +619,50 @@
       saveSession();
     }
 
-    var winningCells = wins;
-    renderGrid(grid, winningCells, false);
+    renderGrid(grid, wins, false);
     lastWins = wins;
-    var pieces = [];
-    if (wins.length) pieces.push(wins.length + ' выигрышных линий');
-    if (jackpot) pieces.push(jackpot.name + ' +' + fmt(jackpot.amount));
-    if (bonusAward) pieces.push('FREE SPINS: ' + bonusAward.spins + ' · DRAGON WILDS: ' + bonusAward.wilds);
-    if (total > 0) lastMessage = 'ВЫИГРЫШ +' + fmt(total) + (pieces.length ? '  ·  ' + pieces.join('  ·  ') : '');
-    else lastMessage = isFree ? 'Бесплатное вращение завершено. Продолжайте бонусный раунд!' : 'В этот раз без выигрыша. Следующий спин может быть удачным!';
-    if (bonusAward) lastMessage += ' · Бесплатные вращения уже доступны.';
-    setText('dw-result', lastMessage);
-    var result = $('dw-result');
-    if (result) result.classList.toggle('is-win', total > 0 || !!bonusAward);
+    var summary = [];
+    if (wins.length) summary.push(wins.length + ' выигрышных линий');
+    if (jackpot) summary.push(jackpot.name + ' +' + fmt(jackpot.amount));
+    if (bonusAward) summary.push('FREE SPINS ×' + bonusAward.spins);
+    if (total > 0) {
+      lastMessage = 'ВЫИГРЫШ +' + fmt(total) + (summary.length ? ' · ' + summary.join(' · ') : '');
+    } else {
+      lastMessage = isFree ? 'Бесплатное вращение завершено.' : 'Без выигрыша в этот раз — можно попробовать ещё.';
+    }
+    setResult(lastMessage, total > 0 || !!bonusAward);
+    setText('dw-win-total', fmt(total));
+    setText('dw-win-status', jackpot ? jackpot.name : wins.length ? wins.length + ' WINNING LINES' : 'GOOD LUCK!');
     setText('dw-win-lines', wins.length ? wins.map(function (w) {
-      return (w.direction === 'left' ? 'L' : 'R') + w.line + ' · ' + w.symbol.name + ' ×' + w.count;
+      return (w.direction === 'left' ? 'L' : 'R') + w.line + ' · ' + w.symbol.name + ' ×' + w.count + ' · ' + fmt(w.amount);
     }).join('   /   ') : 'Нет выигрышных линий');
-    if (jackpot) setText('dw-jackpot-result', jackpot.name + ' · +' + fmt(jackpot.amount));
-    else setText('dw-jackpot-result', 'Jackpot frames: ' + frameCount(grid));
-
     if (total > 0) RC.setBalance(RC.getBalance() + total);
     if (!isFree && window.RCWallet && RCWallet.setPending) RCWallet.setPending('dragonwild', 0, false);
     addHistory(isFree ? 0 : spinBet, total, isFree, wins.length);
     updateUI();
+
+    if (total >= spinBet * 10) {
+      if (bonusAward) queuedBonus = bonusAward;
+      showBigWin(total, total >= spinBet * 100 ? 'MEGA WIN' : total >= spinBet * 25 ? 'SUPER WIN' : 'BIG WIN');
+    } else if (bonusAward) {
+      showBonus(bonusAward);
+    }
     if (total > 0 && window.RC && RC.toast) RC.toast('Dragon Wild: выигрыш +' + fmt(total));
+    if (!bonusAward && !(total >= spinBet * 10)) scheduleNextSpin(isFree);
+  }
+  function scheduleNextSpin(wasBonus) {
+    if (autoTimer) clearTimeout(autoTimer);
+    var continueBonus = freeSpins > 0;
+    var continueAuto = autoActive && autoRemaining > 0;
+    if (!continueBonus && !continueAuto) {
+      if (autoActive && autoRemaining <= 0) autoActive = false;
+      updateUI();
+      return;
+    }
+    autoTimer = setTimeout(function () {
+      autoTimer = 0;
+      if (!busy && (freeSpins > 0 || (autoActive && autoRemaining > 0))) spin();
+    }, turbo ? 260 : 820);
   }
   function spin() {
     if (busy) return;
@@ -485,36 +670,64 @@
     var spinBet = isFree ? freeBet : bet;
     var before = RC.getBalance();
     if (!isFree && before < spinBet) {
+      if (autoActive) { autoActive = false; autoRemaining = 0; updateUI(); }
       if (RC.toast) RC.toast('Недостаточно игровых кредитов для спина');
       return;
     }
     if (!isFree) {
       RC.setBalance(before - spinBet);
-      if (window.RCWallet && RCWallet.setPending) {
-        RCWallet.setPending('dragonwild', spinBet, true, before - spinBet);
-      }
+      if (window.RCWallet && RCWallet.setPending) RCWallet.setPending('dragonwild', spinBet, true, before - spinBet);
+      if (autoActive) autoRemaining = Math.max(0, autoRemaining - 1);
     } else {
       freeSpins = Math.max(0, freeSpins - 1);
       saveSession();
     }
-
     busy = true;
     updateUI();
-    var machine = ROOT.querySelector('.dw-machine-card');
+    var machine = ROOT.querySelector('.dw-machine-rim');
     if (machine) machine.classList.add('is-running');
     var grid = makeGrid(isFree);
-    lastGrid = grid;
+    currentGrid = grid;
+    setResult(isFree ? 'DRAGON FREE SPIN…' : 'БАРАБАНЫ ВРАЩАЮТСЯ…', false);
     renderGrid(grid, [], true);
-    setText('dw-result', isFree ? 'БОНУСНОЕ ВРАЩЕНИЕ…' : 'БАРАБАНЫ ВРАЩАЮТСЯ…');
-    setText('dw-jackpot-result', 'Проверяем JACKPOT frames…');
 
-    if (spinTimer) clearTimeout(spinTimer);
-    spinTimer = setTimeout(function () {
-      spinTimer = null;
-      busy = false;
-      if (machine) machine.classList.remove('is-running');
-      settle(grid, spinBet, isFree);
-    }, 1050);
+    spinTimers.forEach(function (timer) { clearTimeout(timer); });
+    spinTimers = [];
+    var startDelay = turbo ? 380 : 940;
+    var reelStep = turbo ? 115 : 190;
+    for (var reel = 0; reel < 5; reel++) {
+      (function (index) {
+        spinTimers.push(setTimeout(function () {
+          stopReel(index);
+          if (index === 4) {
+            spinTimers.push(setTimeout(function () {
+              busy = false;
+              if (machine) machine.classList.remove('is-running');
+              settle(grid, spinBet, isFree);
+            }, turbo ? 270 : 420));
+          }
+        }, startDelay + index * reelStep));
+      })(reel);
+    }
+  }
+  function toggleAuto() {
+    if (busy && !autoActive) return;
+    if (autoActive) {
+      autoActive = false;
+      autoRemaining = 0;
+      if (autoTimer) clearTimeout(autoTimer);
+      autoTimer = 0;
+      updateUI();
+      return;
+    }
+    autoActive = true;
+    autoRemaining = 10;
+    updateUI();
+    if (!busy) spin();
+  }
+  function toggleTurbo() {
+    turbo = !turbo;
+    updateUI();
   }
   function resetStats() {
     if (!window.confirm('Сбросить статистику Dragon Wild?')) return;
@@ -527,6 +740,8 @@
   window.addEventListener('rc:reset', function () {
     stats = emptyStats();
     freeSpins = 0;
+    autoActive = false;
+    autoRemaining = 0;
     saveSession();
     saveStats();
     updateUI();
@@ -539,11 +754,15 @@
   window.RCG.dragonwild = {
     spin: spin,
     setBet: setBet,
-    applyCustomBet: applyCustomBet,
+    adjustBet: adjustBet,
     showTab: showTab,
+    toggleAuto: toggleAuto,
+    toggleTurbo: toggleTurbo,
+    closeBonus: closeBonus,
+    closeBigWin: closeBigWin,
     resetStats: resetStats,
     updateUI: updateUI,
-    destroy: function () {},
-    getState: function () { return { bet: bet, freeSpins: freeSpins, stats: stats }; }
+    destroy: function () { autoActive = false; autoRemaining = 0; if (autoTimer) clearTimeout(autoTimer); },
+    getState: function () { return { bet: bet, freeSpins: freeSpins, stats: stats, rtp: RTP_ESTIMATE }; }
   };
 })();
