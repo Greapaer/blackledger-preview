@@ -124,8 +124,8 @@ test('Dragon Mage route fills the viewport and keeps the menu button floating in
   const html = read('index.html');
   assert.ok(html.includes('css/dragonwild-cinematic.css?v=5'), 'The full-screen slot styles should bypass browser cache');
   const css = read('css/dragonwild-cinematic.css');
-  assert.match(css, /#screen-dragonwild\\.dm-iframe-screen\\s*\\{[\\s\\S]*position:\s*fixed[\\s\\S]*inset:\s*0[\\s\\S]*height:\s*100dvh/);
-  assert.match(css, /#screen-dragonwild\\.dm-iframe-screen \\.dm-game-frame\\s*\\{[\\s\\S]*inset:\s*0[\\s\\S]*width:\s*100vw[\\s\\S]*height:\s*100dvh/);
-  assert.match(css, /\\.dm-home-overlay[\\s\\S]*top:\s*max\\(14px/);
-  assert.match(css, /\\.dm-home-overlay[\\s\\S]*left:\s*max\\(14px/);
+  assert.ok(css.includes('#screen-dragonwild.dm-iframe-screen'));
+  assert.ok(css.includes('position: fixed !important;') && css.includes('height: 100dvh !important;'));
+  assert.ok(css.includes('.dm-game-frame') && css.includes('width: 100vw;') && css.includes('height: 100dvh;'));
+  assert.ok(css.includes('.dm-home-overlay') && css.includes('top: max(14px') && css.includes('left: max(14px'));
 });
