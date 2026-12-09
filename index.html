@@ -21,7 +21,7 @@
 <link rel="stylesheet" href="css/overrides-bundle.css?v=2">
 <link rel="stylesheet" href="css/gameplay-ui-polish.css?v=7">
 <link rel="stylesheet" href="css/dragonwild-cinematic.css?v=6">
-<link rel="stylesheet" href="css/home-redesign.css?v=1">
+<link rel="stylesheet" href="css/home-redesign.css?v=2">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="rc-cur-m" viewBox="0 0 24 24"><path d="M4 20V4l8 12 8-12v16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol></svg>
@@ -91,7 +91,7 @@
 
     <a href="#" onclick="RC.go('blackjack');return false;" class="game-card g-bj">
       <div class="card-inner">
-        <svg class="card-art" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="18" y="22" width="52" height="76" rx="6" transform="rotate(-12 44 60)"/><rect x="48" y="24" width="52" height="76" rx="6" transform="rotate(10 74 62)"/><text x="74" y="76" font-size="34" text-anchor="middle" fill="currentColor" stroke="none">♠</text></svg>
+        <img class="game-art" src="assets/games/blackjack.svg" alt="Blackjack">
         <span class="card-eyebrow">CARD TABLE · 21</span>
         <span class="card-title">Blackjack</span>
         <span class="card-desc">Классика казино. Обыграй дилера, не превысив 21. Есть Ultimate Bonus!</span>
@@ -104,7 +104,7 @@
 
     <a href="#" onclick="RC.go('poker');return false;" class="game-card g-pk">
       <div class="card-inner">
-        <svg class="card-art" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="60" cy="88" rx="38" ry="12"/><ellipse cx="60" cy="74" rx="38" ry="12"/><ellipse cx="60" cy="60" rx="38" ry="12"/><ellipse cx="60" cy="46" rx="38" ry="12"/><ellipse cx="60" cy="46" rx="22" ry="6" stroke-dasharray="4 4"/></svg>
+        <img class="game-art" src="assets/games/poker.svg" alt="Poker">
         <span class="card-eyebrow">ULTIMATE TEXAS HOLD’EM</span>
         <span class="card-title">Poker</span>
         <span class="card-desc">Ultimate Texas Hold'em против дилера. Ставки на префлопе, флопе, терне. Бонусы!</span>
@@ -117,7 +117,7 @@
 
     <a href="#" onclick="RC.go('roulette');return false;" class="game-card g-rl">
       <div class="card-inner">
-        <svg class="card-art" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="60" cy="60" r="48"/><circle cx="60" cy="60" r="31"/><circle cx="60" cy="60" r="8" fill="currentColor"/><path d="M60 12v96M12 60h96M26 26l68 68M94 26l-68 68"/></svg>
+        <img class="game-art" src="assets/games/roulette.svg" alt="Roulette">
         <span class="card-eyebrow">EUROPEAN ROULETTE</span>
         <span class="card-title">Roulette</span>
         <span class="card-desc">Европейская рулетка. Ставь на число — получи ×36. История чисел и яркие выигрыши!</span>
@@ -131,7 +131,7 @@
     <a href="#" onclick="RC.go('baccarat');return false;" class="game-card g-bk">
       <div class="card-badge">Новинка</div>
       <div class="card-inner">
-        <svg class="card-art" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="18" y="22" width="52" height="76" rx="6" transform="rotate(-12 44 60)"/><rect x="48" y="24" width="52" height="76" rx="6" transform="rotate(10 74 62)"/><text x="74" y="76" font-size="34" text-anchor="middle" fill="currentColor" stroke="none">♦</text></svg>
+        <img class="game-art" src="assets/games/baccarat.svg" alt="Baccarat">
         <span class="card-eyebrow">ROYAL TABLE</span>
         <span class="card-title">Baccarat</span>
         <span class="card-desc">Royal Table. Ставь на Игрока, Банкира или Ничью. Статистика и дорожка результатов!</span>
@@ -145,7 +145,7 @@
     <a href="#" onclick="RC.go('videopoker');return false;" class="game-card g-vp">
       <div class="card-badge">Новинка</div>
       <div class="card-inner">
-        <svg class="card-art" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="14" y="18" width="92" height="72" rx="8"/><path d="M44 102h32M60 90v12"/><rect x="30" y="34" width="26" height="38" rx="3" transform="rotate(-8 43 53)"/><rect x="58" y="32" width="26" height="38" rx="3" transform="rotate(8 71 51)"/><text x="71" y="56" font-size="20" text-anchor="middle" fill="currentColor" stroke="none">A</text></svg>
+        <img class="game-art" src="assets/games/videopoker.svg" alt="Video Poker">
         <span class="card-eyebrow">JACKS OR BETTER</span>
         <span class="card-title">Video Poker</span>
         <span class="card-desc">Классический видеопокер Jacks or Better. Держите карты, меняйте остальные и играйте до 21 руки сразу!</span>
@@ -159,7 +159,7 @@
     <a href="#" onclick="RC.go('crazytime');return false;" class="game-card g-ct">
       <div class="card-badge">НОВИНКА · CRAZY TIME</div>
       <div class="card-inner">
-        <svg class="card-art" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="60" cy="60" r="48"/><path d="M60 12v96M12 60h96M26 26l68 68M94 26l-68 68"/><path d="M60 60 82 30M60 60l-28 4M60 60l4 29M60 60l23-9"/><circle cx="60" cy="60" r="8" fill="currentColor"/><path d="m89 30 4-8M94 26l-8 3"/></svg>
+        <img class="game-art" src="assets/games/crazytime.svg" alt="Crazy Time">
         <span class="card-eyebrow">LIVE SHOW · 54 SECTORS</span>
         <span class="card-title">Crazy Time</span>
         <span class="card-desc">Большая рулетка 54 сегмента, дополнительный множитель и бонусы Coin Flip, Cash Hunt, Pachinko, Crazy Time!</span>
@@ -173,7 +173,7 @@
     <a href="#" onclick="RC.go('dragonwild');return false;" class="game-card g-dw">
       <div class="card-badge">НОВИНКА · SLOTS</div>
       <div class="card-inner">
-        <span class="card-art" style="font-size:76px;color:#ed9d39;text-align:center;line-height:1.4;">🐉</span>
+        <img class="game-art" src="assets/games/dragonmage.svg" alt="Dragon Mage">
         <span class="card-eyebrow">FANTASY SLOT · 5×3</span>
         <span class="card-title">Dragon Mage</span>
         <span class="card-desc">Фэнтези-слот 5×3, 50 линий, Wild-дракон, джекпоты и Free Spins.</span>

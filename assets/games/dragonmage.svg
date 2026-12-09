@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450">
+<defs>
+ <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#142d22"/><stop offset=".55" stop-color="#07140e"/><stop offset="1" stop-color="#030806"/></linearGradient>
+ <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff0bd"/><stop offset=".45" stop-color="#d5aa5d"/><stop offset="1" stop-color="#76501e"/></linearGradient>
+ <linearGradient id="paper" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fffdf5"/><stop offset="1" stop-color="#d8d1c2"/></linearGradient>
+ <radialGradient id="glow"><stop stop-color="#9c6ed4" stop-opacity=".25"/><stop offset="1" stop-color="#9c6ed4" stop-opacity="0"/></radialGradient>
+ <filter id="shadow" x="-30%" y="-30%" width="160%" height="170%"><feGaussianBlur in="SourceAlpha" stdDeviation="13"/><feOffset dy="12"/><feComponentTransfer><feFuncA type="linear" slope=".45"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+ <pattern id="grain" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M0 16H32M16 0V32" stroke="#e6c27a" stroke-opacity=".04"/></pattern>
+</defs>
+<rect width="800" height="450" fill="url(#bg)"/>
+<ellipse cx="400" cy="220" rx="440" ry="300" fill="url(#glow)"/>
+<rect width="800" height="450" fill="url(#grain)"/>
+<path d="M0 390 Q400 330 800 390V450H0Z" fill="#020705" fill-opacity=".52"/>
+
+<circle cx="420" cy="220" r="180" fill="none" stroke="url(#gold)" stroke-width="5" stroke-dasharray="18 13" opacity=".7"/>
+<circle cx="420" cy="220" r="145" fill="none" stroke="#9e70d0" stroke-width="3" stroke-opacity=".6"/>
+<path d="M182 350C212 282 200 226 240 184C265 157 307 151 340 162C355 120 402 88 448 99C495 112 532 151 526 197C570 210 599 241 601 279C569 260 548 262 527 283C503 309 472 317 441 308C422 345 391 366 350 367C302 367 274 349 250 319C236 337 212 350 182 350Z" fill="#132f24" stroke="url(#gold)" stroke-width="9" filter="url(#shadow)"/>
+<path d="M306 173C340 132 385 130 414 159C388 166 373 185 369 207C393 194 415 194 435 208C416 223 406 246 414 267C377 252 348 261 334 292C313 274 292 239 306 173Z" fill="#1d684d" stroke="#d5ae69" stroke-width="5"/>
+<path d="M416 201L478 225L433 246Z" fill="#d8b06a"/><path d="M435 247L474 265L434 270Z" fill="#c94c43"/>
+<circle cx="438" cy="191" r="11" fill="#ffd880"/><circle cx="438" cy="191" r="4" fill="#111"/>
+<path d="M269 173L220 117L303 151M484 155L542 107L528 192" fill="none" stroke="#b37fd5" stroke-width="16" stroke-linecap="round"/>
+<path d="M150 390Q400 332 660 390" fill="none" stroke="#d5ae69" stroke-opacity=".45" stroke-width="4"/>
+
+</svg>

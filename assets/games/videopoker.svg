@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450">
+<defs>
+ <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#142d22"/><stop offset=".55" stop-color="#07140e"/><stop offset="1" stop-color="#030806"/></linearGradient>
+ <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff0bd"/><stop offset=".45" stop-color="#d5aa5d"/><stop offset="1" stop-color="#76501e"/></linearGradient>
+ <linearGradient id="paper" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fffdf5"/><stop offset="1" stop-color="#d8d1c2"/></linearGradient>
+ <radialGradient id="glow"><stop stop-color="#c8a254" stop-opacity=".25"/><stop offset="1" stop-color="#c8a254" stop-opacity="0"/></radialGradient>
+ <filter id="shadow" x="-30%" y="-30%" width="160%" height="170%"><feGaussianBlur in="SourceAlpha" stdDeviation="13"/><feOffset dy="12"/><feComponentTransfer><feFuncA type="linear" slope=".45"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+ <pattern id="grain" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M0 16H32M16 0V32" stroke="#e6c27a" stroke-opacity=".04"/></pattern>
+</defs>
+<rect width="800" height="450" fill="url(#bg)"/>
+<ellipse cx="400" cy="220" rx="440" ry="300" fill="url(#glow)"/>
+<rect width="800" height="450" fill="url(#grain)"/>
+<path d="M0 390 Q400 330 800 390V450H0Z" fill="#020705" fill-opacity=".52"/>
+
+<g filter="url(#shadow)">
+ <rect x="105" y="48" width="590" height="345" rx="35" fill="#111b16" stroke="url(#gold)" stroke-width="12"/>
+ <rect x="135" y="78" width="530" height="270" rx="22" fill="#07140e" stroke="#456b51" stroke-width="5"/>
+ <ellipse cx="400" cy="205" rx="250" ry="145" fill="#163a29" opacity=".65"/>
+ <g transform="translate(180 148) rotate(-6 38 90)"><rect width="76" height="138" rx="9" fill="url(#paper)" stroke="url(#gold)" stroke-width="4"/><text x="13" y="34" font-family="Georgia,serif" font-size="26" fill="#a72f3c">A</text><text x="38" y="96" text-anchor="middle" font-family="Georgia,serif" font-size="54" fill="#a72f3c">♠</text></g><g transform="translate(271 148) rotate(-3 38 90)"><rect width="76" height="138" rx="9" fill="url(#paper)" stroke="url(#gold)" stroke-width="4"/><text x="13" y="34" font-family="Georgia,serif" font-size="26" fill="#15251c">K</text><text x="38" y="96" text-anchor="middle" font-family="Georgia,serif" font-size="54" fill="#15251c">♦</text></g><g transform="translate(362 148) rotate(0 38 90)"><rect width="76" height="138" rx="9" fill="url(#paper)" stroke="url(#gold)" stroke-width="4"/><text x="13" y="34" font-family="Georgia,serif" font-size="26" fill="#a72f3c">Q</text><text x="38" y="96" text-anchor="middle" font-family="Georgia,serif" font-size="54" fill="#a72f3c">♣</text></g><g transform="translate(453 148) rotate(3 38 90)"><rect width="76" height="138" rx="9" fill="url(#paper)" stroke="url(#gold)" stroke-width="4"/><text x="13" y="34" font-family="Georgia,serif" font-size="26" fill="#15251c">J</text><text x="38" y="96" text-anchor="middle" font-family="Georgia,serif" font-size="54" fill="#15251c">♥</text></g><g transform="translate(544 148) rotate(6 38 90)"><rect width="76" height="138" rx="9" fill="url(#paper)" stroke="url(#gold)" stroke-width="4"/><text x="13" y="34" font-family="Georgia,serif" font-size="26" fill="#a72f3c">10</text><text x="38" y="96" text-anchor="middle" font-family="Georgia,serif" font-size="54" fill="#a72f3c">♠</text></g>
+ <path d="M260 376H540" stroke="#f0d99e" stroke-width="7" stroke-linecap="round"/>
+ <circle cx="220" cy="378" r="12" fill="#d2a654"/><circle cx="580" cy="378" r="12" fill="#d2a654"/>
+</g>
+
+</svg>

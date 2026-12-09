@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450">
+<defs>
+ <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#142d22"/><stop offset=".55" stop-color="#07140e"/><stop offset="1" stop-color="#030806"/></linearGradient>
+ <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff0bd"/><stop offset=".45" stop-color="#d5aa5d"/><stop offset="1" stop-color="#76501e"/></linearGradient>
+ <linearGradient id="paper" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fffdf5"/><stop offset="1" stop-color="#d8d1c2"/></linearGradient>
+ <radialGradient id="glow"><stop stop-color="#d8ae68" stop-opacity=".25"/><stop offset="1" stop-color="#d8ae68" stop-opacity="0"/></radialGradient>
+ <filter id="shadow" x="-30%" y="-30%" width="160%" height="170%"><feGaussianBlur in="SourceAlpha" stdDeviation="13"/><feOffset dy="12"/><feComponentTransfer><feFuncA type="linear" slope=".45"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+ <pattern id="grain" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M0 16H32M16 0V32" stroke="#e6c27a" stroke-opacity=".04"/></pattern>
+</defs>
+<rect width="800" height="450" fill="url(#bg)"/>
+<ellipse cx="400" cy="220" rx="440" ry="300" fill="url(#glow)"/>
+<rect width="800" height="450" fill="url(#grain)"/>
+<path d="M0 390 Q400 330 800 390V450H0Z" fill="#020705" fill-opacity=".52"/>
+
+<g filter="url(#shadow)">
+ <g transform="rotate(-13 320 222)"><rect x="200" y="58" width="205" height="292" rx="18" fill="url(#paper)" stroke="url(#gold)" stroke-width="7"/><text x="226" y="112" font-family="Georgia,serif" font-size="54" fill="#9d2732">A</text><text x="300" y="270" text-anchor="middle" font-family="Georgia,serif" font-size="142" fill="#9d2732">♥</text><text x="377" y="330" text-anchor="end" font-family="Georgia,serif" font-size="48" fill="#9d2732">A</text></g>
+ <g transform="rotate(10 470 210)"><rect x="385" y="42" width="205" height="292" rx="18" fill="url(#paper)" stroke="url(#gold)" stroke-width="7"/><text x="410" y="96" font-family="Georgia,serif" font-size="54" fill="#101b18">K</text><text x="485" y="252" text-anchor="middle" font-family="Georgia,serif" font-size="146" fill="#101b18">♠</text><text x="563" y="315" text-anchor="end" font-family="Georgia,serif" font-size="48" fill="#101b18">K</text></g>
+</g>
+<g transform="translate(610 290)" filter="url(#shadow)"><ellipse cx="0" cy="0" rx="72" ry="24" fill="#14251d" stroke="url(#gold)" stroke-width="9"/><ellipse cx="0" cy="-24" rx="72" ry="24" fill="#152c21" stroke="#e6c27a" stroke-width="8"/><ellipse cx="0" cy="-48" rx="72" ry="24" fill="#8b2530" stroke="#e6c27a" stroke-width="8"/><ellipse cx="0" cy="-72" rx="72" ry="24" fill="#1e6c55" stroke="#e6c27a" stroke-width="8"/></g>
+<path d="M135 390H690" stroke="#d8ae68" stroke-opacity=".25" stroke-width="2"/>
+
+</svg>
