@@ -1070,3 +1070,80 @@
 #screen-dragonwild.dm-iframe-screen::after {
   display: none !important;
 }
+
+
+/* Dragon Mage — true edge-to-edge game viewport, with a floating menu escape. */
+#screen-dragonwild.dm-iframe-screen {
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 20 !important;
+  display: block !important;
+  width: 100vw !important;
+  max-width: none !important;
+  height: 100vh !important;
+  height: 100dvh !important;
+  min-height: 100vh !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  background: #080302 !important;
+}
+#screen-dragonwild.dm-iframe-screen .dm-game-frame {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: block;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: #080302;
+}
+#screen-dragonwild.dm-iframe-screen .dm-home-overlay {
+  position: absolute;
+  top: max(14px, env(safe-area-inset-top, 0px) + 10px);
+  left: max(14px, env(safe-area-inset-left, 0px) + 10px);
+  z-index: 10;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 38px;
+  padding: 8px 14px;
+  border: 1px solid rgba(255, 197, 92, .76);
+  border-radius: 999px;
+  color: #ffe2a5;
+  background: linear-gradient(135deg, rgba(33, 12, 8, .88), rgba(91, 28, 12, .78));
+  box-shadow: 0 3px 14px rgba(0,0,0,.42), inset 0 1px rgba(255,255,255,.12), 0 0 16px rgba(255,116,24,.14);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  font: 700 11px/1.1 "Cinzel", Georgia, serif;
+  letter-spacing: .045em;
+  text-decoration: none;
+  transition: filter .18s ease, transform .18s ease, background .18s ease;
+}
+#screen-dragonwild.dm-iframe-screen .dm-home-overlay span {
+  font: 700 17px/1 Arial, sans-serif;
+}
+#screen-dragonwild.dm-iframe-screen .dm-home-overlay:hover {
+  filter: brightness(1.2);
+  transform: translateY(-1px);
+  background: linear-gradient(135deg, rgba(74, 22, 8, .94), rgba(132, 44, 13, .88));
+}
+#screen-dragonwild.dm-iframe-screen .dm-home-overlay:focus-visible {
+  outline: 2px solid #fff1be;
+  outline-offset: 3px;
+}
+@media (max-width: 640px) {
+  #screen-dragonwild.dm-iframe-screen .dm-home-overlay {
+    top: max(8px, env(safe-area-inset-top, 0px) + 6px);
+    left: max(8px, env(safe-area-inset-left, 0px) + 6px);
+    min-height: 32px;
+    padding: 7px 10px;
+    gap: 6px;
+    font-size: 9px;
+  }
+}
