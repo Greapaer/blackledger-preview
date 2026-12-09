@@ -17,7 +17,7 @@
   background:
     linear-gradient(180deg, rgba(7,8,13,.42) 0%, rgba(7,7,10,.5) 34%, rgba(6,5,7,.88) 100%),
     radial-gradient(ellipse at 50% 34%, rgba(255,103,34,.2), transparent 49%),
-    url("../assets/dragonwild-backdrop.webp") center 35% / cover fixed,
+    url("../assets/dragonwild-backdrop-vector.svg") center 35% / cover fixed,
     linear-gradient(145deg, #090a10, #270e0d 55%, #08090d);
   font-family: "Golos Text", Arial, sans-serif;
 }
@@ -545,7 +545,7 @@
   border: 0;
   border-radius: 0;
   opacity: .82;
-  background-image: url("../assets/dragonwild-symbols-restored.jpg");
+  background-image: url("../assets/dragonwild-symbols-vector.svg");
   background-repeat: no-repeat;
   background-size: 400% 300%;
   background-position: 33.333% 50%;
