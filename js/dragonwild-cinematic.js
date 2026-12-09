@@ -109,6 +109,26 @@
     else { start(); queueScrollParallax(); }
   });
 
+  // Load the supplied high-resolution artwork when the two user assets are present.
+  // The slot remains functional with the bundled fallback artwork until then.
+  function preloadArtwork(path) {
+    return new Promise(function (resolve) {
+      var img = new Image();
+      img.onload = function () { resolve(path); };
+      img.onerror = function () { resolve(null); };
+      img.src = path;
+    });
+  }
+  Promise.all([
+    preloadArtwork('assets/dragonwild-user-backdrop.webp?v=1'),
+    preloadArtwork('assets/dragonwild-user-symbols.webp?v=1')
+  ]).then(function (assets) {
+    if (assets[0]) root.style.setProperty('--dw-user-bg-image', 'url("' + assets[0] + '")');
+    if (assets[1]) root.style.setProperty('--dw-user-symbols-image', 'url("' + assets[1] + '")');
+    if (assets[0] && assets[1]) root.dataset.userArtworkReady = '1';
+    queueScrollParallax();
+  });
+
   // Scroll-linked parallax for the pinned slot scene.
   var dwScrollFrame = 0;
   var dwLastProgress = -1;
