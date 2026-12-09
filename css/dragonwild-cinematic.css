@@ -900,3 +900,125 @@
   #screen-dragonwild .dw-free-eye,
   #screen-dragonwild .dw-win-showcase-card:before { animation:none!important; }
 }
+
+
+/* Sticky scroll scene: the cabinet holds position while artwork reacts to page scroll. */
+#screen-dragonwild {
+  position: relative;
+  height: 185svh !important;
+  min-height: 185svh !important;
+  overflow: visible !important;
+  isolation: isolate;
+}
+#screen-dragonwild .dw-backdrop-glow {
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 0;
+  transform: translate3d(0, var(--dw-bg-scroll-y, 0px), 0) scale(var(--dw-bg-scroll-scale, 1.045));
+  will-change: transform, filter;
+}
+#screen-dragonwild .dw-app {
+  position: sticky !important;
+  top: 0 !important;
+  height: 100svh !important;
+  min-height: 100svh !important;
+  max-height: 100svh !important;
+  overflow: visible;
+}
+#screen-dragonwild .dw-machine-rim {
+  transform: perspective(1500px)
+    translate3d(0, var(--dw-machine-scroll-y, 0px), 0)
+    rotateX(var(--dw-machine-scroll-tilt, 0deg));
+  transform-origin: 50% 50%;
+  will-change: transform;
+}
+#screen-dragonwild .dw-symbol-image {
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+  will-change: transform, filter;
+}
+#screen-dragonwild .dw-symbol-cell.is-winning .dw-symbol-image {
+  filter: drop-shadow(0 0 16px rgba(255,204,91,.95)) saturate(1.35);
+}
+#screen-dragonwild .dw-brand h1 {
+  transform: translate3d(0, var(--dw-title-scroll-y, 0px), 0);
+  text-shadow: 0 2px 0 #5c2614, 0 5px 0 rgba(0,0,0,.5), 0 0 28px rgba(255,154,50,.48);
+}
+#screen-dragonwild .dw-side-dragon-art,
+#screen-dragonwild .dw-free-eye {
+  transform: translate3d(0, var(--dw-side-scroll-y, 0px), 0) scale(var(--dw-side-scroll-scale, 1));
+  will-change: transform, filter;
+}
+@keyframes dw-symbol-float {
+  0%,100% {
+    transform: perspective(900px)
+      translate3d(
+        calc(var(--dw-art-x,0px) * .15 + var(--dw-scroll-x,0px)),
+        calc(var(--dw-art-y,0px) * .15 + var(--dw-scroll-y,0px)),
+        0
+      )
+      rotateX(var(--dw-scroll-rot-x,0deg))
+      rotateY(var(--dw-scroll-rot-y,0deg))
+      scale(calc(1.015 + var(--dw-scroll-scale,0)));
+  }
+  50% {
+    transform: perspective(900px)
+      translate3d(
+        calc(var(--dw-art-x,0px) * .15 + var(--dw-scroll-x,0px)),
+        calc(var(--dw-art-y,0px) * .15 + var(--dw-scroll-y,0px) - 3px),
+        0
+      )
+      rotateX(var(--dw-scroll-rot-x,0deg))
+      rotateY(var(--dw-scroll-rot-y,0deg))
+      scale(calc(1.045 + var(--dw-scroll-scale,0)));
+  }
+}
+@keyframes dw-symbol-victory {
+  from {
+    transform: perspective(900px)
+      translate3d(var(--dw-scroll-x,0px), var(--dw-scroll-y,0px), 0)
+      rotateX(var(--dw-scroll-rot-x,0deg))
+      rotateY(var(--dw-scroll-rot-y,0deg))
+      scale(calc(1.02 + var(--dw-scroll-scale,0)));
+  }
+  to {
+    transform: perspective(900px)
+      translate3d(var(--dw-scroll-x,0px), calc(var(--dw-scroll-y,0px) - 5px), 0)
+      rotateX(var(--dw-scroll-rot-x,0deg))
+      rotateY(var(--dw-scroll-rot-y,0deg))
+      scale(calc(1.11 + var(--dw-scroll-scale,0)));
+  }
+}
+@media (max-width: 760px) {
+  #screen-dragonwild {
+    height: 165svh !important;
+    min-height: 165svh !important;
+    overflow: visible !important;
+  }
+  #screen-dragonwild .dw-app {
+    position: sticky !important;
+    top: 0 !important;
+    height: 100svh !important;
+    min-height: 100svh !important;
+    max-height: 100svh !important;
+    padding-top: 7px;
+    padding-bottom: 8px;
+  }
+  #screen-dragonwild .dw-backdrop-glow {
+    position: fixed !important;
+    background-size: cover !important;
+    background-position: center center !important;
+  }
+  #screen-dragonwild .dw-side-rail {
+    position: relative;
+    top: auto;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #screen-dragonwild .dw-backdrop-glow,
+  #screen-dragonwild .dw-machine-rim,
+  #screen-dragonwild .dw-symbol-image,
+  #screen-dragonwild .dw-brand h1 {
+    transform: none !important;
+  }
+}
