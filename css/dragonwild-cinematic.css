@@ -1147,3 +1147,9 @@
     font-size: 9px;
   }
 }
+
+
+/* Critical: hidden routes must stay hidden even with the full-screen slot rule. */
+#screen-dragonwild.dm-iframe-screen[hidden] {
+  display: none !important;
+}
