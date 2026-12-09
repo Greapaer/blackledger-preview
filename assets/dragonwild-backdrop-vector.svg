@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
+<defs>
+  <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#070b15"/><stop offset=".42" stop-color="#26111b"/><stop offset=".72" stop-color="#552417"/><stop offset="1" stop-color="#190b11"/></linearGradient>
+  <radialGradient id="horizon"><stop stop-color="#ff8b38" stop-opacity=".9"/><stop offset=".32" stop-color="#b83d25" stop-opacity=".5"/><stop offset="1" stop-color="#190b12" stop-opacity="0"/></radialGradient>
+  <linearGradient id="mount" x2=".2" y2="1"><stop stop-color="#35232a"/><stop offset=".42" stop-color="#17151d"/><stop offset="1" stop-color="#080b12"/></linearGradient>
+  <linearGradient id="rock" x2=".6" y2="1"><stop stop-color="#6c3528"/><stop offset=".16" stop-color="#3a2024"/><stop offset=".55" stop-color="#17131b"/><stop offset="1" stop-color="#080a10"/></linearGradient>
+  <linearGradient id="lava" x2="0" y2="1"><stop stop-color="#fff1a1"/><stop offset=".12" stop-color="#ffb146"/><stop offset=".42" stop-color="#f65a21"/><stop offset="1" stop-color="#5a130e"/></linearGradient>
+  <radialGradient id="fireGlow"><stop stop-color="#ffcf73" stop-opacity=".72"/><stop offset=".35" stop-color="#e44d22" stop-opacity=".24"/><stop offset="1" stop-color="#e44d22" stop-opacity="0"/></radialGradient>
+  <filter id="blur20"><feGaussianBlur stdDeviation="20"/></filter>
+  <filter id="glow"><feGaussianBlur stdDeviation="9" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  <pattern id="embers" width="280" height="230" patternUnits="userSpaceOnUse"><circle cx="20" cy="34" r="2" fill="#ffcb70"/><circle cx="148" cy="101" r="1.4" fill="#ff8b3c"/><circle cx="231" cy="181" r="2.3" fill="#ffc16b"/><circle cx="88" cy="210" r="1.2" fill="#e85a35"/></pattern>
+</defs>
+<rect width="1920" height="1080" fill="url(#sky)"/>
+<ellipse cx="960" cy="600" rx="1050" ry="500" fill="url(#horizon)"/>
+<ellipse cx="960" cy="900" rx="880" ry="330" fill="url(#fireGlow)" filter="url(#blur20)"/>
+<!-- distant jagged volcanic ridge -->
+<path d="M0 720L88 610L151 628L220 507L291 590L365 470L440 573L528 446L602 570L692 472L768 602L868 498L955 595L1042 464L1110 570L1200 453L1270 562L1354 425L1431 555L1528 430L1601 559L1699 460L1769 568L1840 468L1920 595V1080H0Z" fill="#1e171e"/>
+<path d="M0 789L92 666L152 682L239 563L299 648L380 546L459 650L555 502L620 654L709 553L785 694L878 585L966 684L1065 527L1146 668L1230 525L1304 665L1414 512L1482 641L1582 518L1665 657L1774 529L1840 642L1920 553V1080H0Z" fill="url(#mount)"/>
+<!-- left cliff -->
+<path d="M0 0L175 80L219 214L168 310L248 396L203 508L264 590L218 724L284 805L220 918L304 1080H0Z" fill="url(#rock)"/>
+<path d="M0 20L122 89L156 212L105 312L185 406L136 517L194 606L145 721L222 805L148 929L234 1080" fill="none" stroke="#a64b31" stroke-opacity=".46" stroke-width="15"/>
+<path d="M14 0L77 100L66 180L112 238L55 320L127 392" fill="none" stroke="#ff9a42" stroke-opacity=".26" stroke-width="8" filter="url(#glow)"/>
+<!-- right volcanic mountain -->
+<path d="M1920 0L1777 95L1709 208L1762 319L1660 415L1718 527L1616 628L1669 749L1597 850L1652 946L1567 1080H1920Z" fill="url(#rock)"/>
+<path d="M1920 30L1814 100L1763 218L1807 317L1710 419L1758 526L1669 627L1719 750L1645 859L1710 948L1623 1080" fill="none" stroke="#a95034" stroke-opacity=".48" stroke-width="14"/>
+<path d="M1910 160L1840 249L1881 308L1791 418L1835 504L1746 615" fill="none" stroke="#ff9b43" stroke-opacity=".3" stroke-width="8" filter="url(#glow)"/>
+<!-- lava rivers and fissures -->
+<path d="M0 934Q165 905 255 984T480 1030Q570 1039 639 1080H0Z" fill="url(#lava)" opacity=".8"/>
+<path d="M1920 895Q1730 931 1651 1004T1420 1045Q1333 1052 1259 1080H1920Z" fill="url(#lava)" opacity=".84"/>
+<path d="M90 680L135 751L112 829L205 897L183 1000" fill="none" stroke="#ff8c35" stroke-width="10" opacity=".8" filter="url(#glow)"/>
+<path d="M1818 605L1773 690L1810 773L1727 853L1753 967" fill="none" stroke="#ff9a40" stroke-width="11" opacity=".9" filter="url(#glow)"/>
+<path d="M0 1018Q235 958 409 1039T745 1080" fill="none" stroke="#ffb64f" stroke-width="9" opacity=".7" filter="url(#glow)"/>
+<path d="M1920 1000Q1698 970 1524 1047T1188 1080" fill="none" stroke="#ffb64f" stroke-width="10" opacity=".7" filter="url(#glow)"/>
+<!-- dragon silhouette emerging from the right cliff -->
+<g transform="translate(1425 95)" opacity=".88" filter="url(#glow)">
+  <path d="M172 291Q72 218 42 100Q132 140 207 217Q234 88 347 20Q337 137 380 205Q496 183 585 259Q493 275 435 339Q483 406 454 488Q392 421 348 394Q281 461 188 453Q243 390 244 348Z" fill="#140e18" stroke="#9c4932" stroke-width="9"/>
+  <path d="M200 301Q286 210 392 243Q457 259 475 319Q437 348 395 348L357 395L321 356L272 393L247 339Z" fill="url(#rock)" stroke="#e08a46" stroke-width="7"/>
+  <path d="M285 282L318 269L335 285L307 298Z" fill="#ffad46" stroke="#fff0a2" stroke-width="4"/>
+  <path d="M392 316L494 354L405 360" fill="#1a1017" stroke="#a75237" stroke-width="6"/>
+  <path d="M256 244L219 163L293 221M363 230L408 150L419 255" fill="#20111b" stroke="#b55b38" stroke-width="7"/>
+  <path d="M262 351Q329 405 409 357" fill="none" stroke="#ffb657" stroke-width="7" opacity=".65"/>
+  <path d="M428 344Q513 318 550 260Q525 343 444 385" fill="#f35b28" opacity=".5" filter="url(#blur20)"/>
+</g>
+<!-- foreground volcanic silhouettes -->
+<path d="M0 858L135 783L228 860L332 805L438 900L550 848L668 934L794 854L905 936L1029 880L1140 936L1267 844L1391 931L1510 842L1640 916L1750 806L1841 884L1920 835V1080H0Z" fill="#090b12"/>
+<path d="M0 995L190 928L329 1001L463 931L599 1020L763 953L908 1040L1046 963L1198 1035L1368 957L1517 1016L1689 920L1812 986L1920 949V1080H0Z" fill="#05070c"/>
+<rect width="1920" height="1080" fill="url(#embers)" opacity=".72"/>
+<rect width="1920" height="1080" fill="none" stroke="#05060b" stroke-width="40" opacity=".45"/>
+</svg>
