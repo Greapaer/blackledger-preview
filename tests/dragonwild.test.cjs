@@ -24,38 +24,30 @@ test('Dragon Wild uses the reference payout table and the tuned approximately 93
   assert.match(game, /randomInt\(10000\) < 25/, 'Jackpot frames should use the configured 0.25% per-cell chance');
 });
 
-test('Dragon Wild uses crisp vector symbols, reel-stop animation and external SVG art', () => {
+test('Dragon Mage standalone game is embedded in the Black Ledger slot screen', () => {
   const html = read('index.html');
   const start = html.indexOf('id="screen-dragonwild"');
   const end = html.indexOf('id="screen-profile"');
-  assert.ok(start >= 0 && end > start, 'Dragon Wild screen should be in index.html');
+  assert.ok(start >= 0 && end > start, 'The slot route should remain in index.html');
   const slot = html.slice(start, end);
-  assert.doesNotMatch(slot, /<svg\b/i, 'Slot art should use raster assets, not inline SVG images');
+  assert.match(slot, /class="[^"]*dm-shell-bar/, 'The game keeps a route back to the main menu');
+  assert.match(slot, /id="dm-game-frame"/, 'The standalone Dragon Mage game must be embedded');
+  assert.match(slot, /data-src="games\\/dragon-mage\\.html\\?v=1"/, 'The iframe should lazy-load the uploaded game');
 
-  const atlas = path.join(ROOT, 'assets', 'dragonwild-symbols-vector.svg');
-  assert.ok(fs.existsSync(atlas), 'Crisp vector symbol atlas must be committed');
-  assert.ok(fs.statSync(atlas).size > 10000, 'Vector atlas should contain the twelve detailed symbols');
-  const atlasText = fs.readFileSync(atlas, 'utf8');
-  assert.match(atlasText, /viewBox="0 0 1200 900"/, 'The sprite atlas must preserve a 4×3 layout');
-  const backdrop = path.join(ROOT, 'assets', 'dragonwild-backdrop-vector.svg');
-  assert.ok(fs.existsSync(backdrop), 'Scalable volcanic scene backdrop must be committed');
-
-  const css = read('css/dragonwild.css');
-  assert.match(css, /dragonwild-symbols-vector\.svg/);
-  const cinematicCss = read('css/dragonwild-cinematic.css');
-  assert.match(cinematicCss, /dragonwild-backdrop-vector\.svg/);
-  assert.match(cinematicCss, /dw-symbol-scroll-pop/);
-  assert.match(css, /@keyframes dw-reel-roll/);
-  assert.match(css, /@keyframes dw-winning-pulse/);
+  const game = read('games/dragon-mage.html');
+  assert.match(game, /title>Dragon Mage/);
+  assert.match(game, /hostRC\.getBalance\(\)/, 'Dragon Mage should use the shared Black Ledger wallet');
+  assert.match(game, /rc:balance/, 'External wallet updates should sync into the slot');
+  assert.match(game, /function winScreen/, 'The source win presentation should be preserved');
+  assert.match(game, /FREE SPINS/, 'The bonus mode should be preserved');
 
   const app = read('js/app.js');
-  assert.match(app, /dragonwild: 'js\/games\/dragonwild\.js'/);
-  assert.match(app, /GAME_JS\[key\] \+ '\?v=27'/);
-  assert.match(html, /js\/app\.js\?v=27/);
+  assert.match(app, /dragonwild: 'js\\/games\\/dragonmage-embed\\.js'/);
+  assert.match(app, /GAME_JS\\[key\\] \\+ '\\?v=28'/);
+  assert.match(html, /js\\/app\\.js\\?v=28/);
+  const embed = read('js/games/dragonmage-embed.js');
+  assert.match(embed, /dragon-mage:stop-auto/);
 });
-
-// Keep the slot's weighted reel model and vector artwork under regression coverage.
-
 
 test('Dragon Wild layout keeps the cabinet proportional, full-height and visually lit', () => {
   const css = read('css/dragonwild.css');
@@ -100,14 +92,16 @@ test('Dragon Wild reels use a seamless 20-symbol loop and decelerate into result
 });
 
  
-test('Dragon Wild has clean controls, a menu escape route and a cinematic win moment', () => {
+test('Dragon Mage embed keeps a menu escape route and the original win screen', () => {
   const html = read('index.html');
   const start = html.indexOf('id="screen-dragonwild"');
   const end = html.indexOf('id="screen-profile"');
   const slot = html.slice(start, end);
-  assert.match(slot, /class="[^"]*dw-home-button/, 'A main-menu control must remain in the top-left game bar');
-  assert.match(slot, /id="dw-win-particles"/, 'The win celebration needs its particle canvas');
-  assert.match(slot, /dw-win-showcase-card/, 'Wins should use the redesigned celebration card');
+  assert.match(slot, /class="[^"]*dm-home-link/, 'A main-menu control must remain available outside the embedded game');
+  assert.match(slot, /id="dm-game-frame"/, 'Dragon Mage must render in the slot route');
+  const source = read('games/dragon-mage.html');
+  assert.match(source, /function winScreen/, 'The original Dragon Mage win screen must remain intact');
+  assert.match(source, /TOTAL WIN/, 'The original total-win presentation must remain intact');
 
   const css = read('css/dragonwild.css');
   assert.match(css, /\.dw-side-rail,[\s\S]*display:none!important/, 'The redundant 50-lines and bonus sidebars should be hidden');
@@ -115,10 +109,10 @@ test('Dragon Wild has clean controls, a menu escape route and a cinematic win mo
   assert.match(css, /@keyframes dw-win-card-enter/, 'The win card should animate into view');
   assert.match(css, /@keyframes dw-win-number-pulse/, 'The win amount should have a dedicated animation');
 
-  const game = read('js/games/dragonwild.js');
-  assert.match(game, /showBigWin\(total, winLabel, !holdWinMoment\)/, 'Every positive payout should get a win moment');
-  assert.match(game, /RCSfx\.play\('slotSpin'\)/, 'Spins should trigger their own sound');
-  assert.match(game, /RCSfx\.play\('slotReelStop'\)/, 'Reels should trigger stop sounds');
+  const game = read('games/dragon-mage.html');
+  assert.match(game, /sfx\.spin\(\)/, 'Spins should trigger their own sound');
+  assert.match(game, /sfx\.stop\(\)/, 'Reels should trigger stop sounds');
+  assert.match(game, /sfx\.fanfare\(\)/, 'Big wins should play the win fanfare');
   const sfx = read('js/sfx.js');
   ['slotSpin','slotReelStop','slotWin','slotBigWin','slotJackpot','slotBonus'].forEach((name) => {
     assert.match(sfx, new RegExp(name + ': function'), 'Expected synthesized effect ' + name);
