@@ -127,6 +127,46 @@
     },
     toggle: function (c, t) {
       tone(c, 'sine', 660, 880, t, 0.12, 0.05);
+    },
+    slotSpin: function (c, t) {
+      swish(c, t, 0.54, 170, 1180, 0.13);
+      tone(c, 'sine', 92, 48, t, 0.48, 0.105);
+      tone(c, 'triangle', 196, 82, t + 0.06, 0.42, 0.04);
+    },
+    slotReelStop: function (c, t) {
+      tone(c, 'triangle', 196, 118, t, 0.16, 0.075);
+      tone(c, 'sine', 659, 988, t + 0.025, 0.11, 0.027);
+      tone(c, 'sine', 1318, 1180, t + 0.045, 0.08, 0.012);
+    },
+    slotWin: function (c, t) {
+      [659.25, 783.99, 987.77, 1174.66].forEach(function (f, i) {
+        tone(c, 'sine', f, f * 1.004, t + i * 0.105, 0.28, 0.047);
+        tone(c, 'triangle', f * 2, f * 2, t + i * 0.105, 0.19, 0.012);
+      });
+      swish(c, t + 0.08, 0.32, 1800, 900, 0.045);
+    },
+    slotBigWin: function (c, t) {
+      [523.25, 659.25, 783.99, 1046.5, 1318.5, 1568].forEach(function (f, i) {
+        tone(c, 'sine', f, f, t + i * 0.09, 0.42, 0.055);
+        tone(c, 'triangle', f * 1.5, f * 1.5, t + i * 0.09, 0.25, 0.018);
+      });
+      swish(c, t, 0.72, 420, 2600, 0.11);
+      for (var i = 0; i < 5; i++) tone(c, 'sine', 1500 + i * 120, 950 + i * 100, t + 0.4 + i * 0.07, 0.17, 0.02);
+    },
+    slotJackpot: function (c, t) {
+      [392, 493.88, 587.33, 783.99, 987.77, 1174.66, 1568, 1975.5].forEach(function (f, i) {
+        tone(c, 'sine', f, f * 1.002, t + i * 0.085, 0.55, 0.052);
+        tone(c, 'triangle', f * 2, f * 2, t + i * 0.085, 0.3, 0.015);
+      });
+      swish(c, t, 0.95, 250, 3200, 0.13);
+      for (var i = 0; i < 8; i++) tone(c, 'sine', 1760 + i * 90, 1300 + i * 80, t + 0.48 + i * 0.06, 0.16, 0.018);
+    },
+    slotBonus: function (c, t) {
+      [440, 554.37, 659.25, 880, 1108.73, 1318.5].forEach(function (f, i) {
+        tone(c, 'sine', f, f, t + i * 0.095, 0.38, 0.052);
+        tone(c, 'triangle', f * 2, f * 2, t + i * 0.095, 0.23, 0.014);
+      });
+      swish(c, t + 0.05, 0.68, 520, 2500, 0.1);
     }
   };
 

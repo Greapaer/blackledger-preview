@@ -48,8 +48,8 @@ test('Dragon Wild has raster symbols, reel-stop animation and no inline SVG art'
 
   const app = read('js/app.js');
   assert.match(app, /dragonwild: 'js\/games\/dragonwild\.js'/);
-  assert.match(app, /GAME_JS\[key\] \+ '\?v=26'/);
-  assert.match(html, /js\/app\.js\?v=26/);
+  assert.match(app, /GAME_JS\[key\] \+ '\?v=27'/);
+  assert.match(html, /js\/app\.js\?v=27/);
 });
 
 // Keep the slot's weighted reel model and raster artwork under regression coverage.
@@ -95,4 +95,30 @@ test('Dragon Wild reels use a seamless 20-symbol loop and decelerate into result
   assert.match(css, /@keyframes dw-reel-impact/);
   assert.match(css, /@keyframes dw-reel-speed-lines/);
   assert.match(css, /is-spinning \.dw-reel-column:not\(\.is-spinning\)/);
+});
+
+ 
+test('Dragon Wild has clean controls, a menu escape route and a cinematic win moment', () => {
+  const html = read('index.html');
+  const start = html.indexOf('id="screen-dragonwild"');
+  const end = html.indexOf('id="screen-profile"');
+  const slot = html.slice(start, end);
+  assert.match(slot, /class="[^"]*dw-home-button/, 'A main-menu control must remain in the top-left game bar');
+  assert.match(slot, /id="dw-win-particles"/, 'The win celebration needs its particle canvas');
+  assert.match(slot, /dw-win-showcase-card/, 'Wins should use the redesigned celebration card');
+
+  const css = read('css/dragonwild.css');
+  assert.match(css, /\.dw-side-rail,[\s\S]*display:none!important/, 'The redundant 50-lines and bonus sidebars should be hidden');
+  assert.match(css, /\.dw-control-total,[\s\S]*display:none!important/, 'The per-line bet label should not occupy the controls');
+  assert.match(css, /@keyframes dw-win-card-enter/, 'The win card should animate into view');
+  assert.match(css, /@keyframes dw-win-number-pulse/, 'The win amount should have a dedicated animation');
+
+  const game = read('js/games/dragonwild.js');
+  assert.match(game, /showBigWin\(total, winLabel, !holdWinMoment\)/, 'Every positive payout should get a win moment');
+  assert.match(game, /RCSfx\.play\('slotSpin'\)/, 'Spins should trigger their own sound');
+  assert.match(game, /RCSfx\.play\('slotReelStop'\)/, 'Reels should trigger stop sounds');
+  const sfx = read('js/sfx.js');
+  ['slotSpin','slotReelStop','slotWin','slotBigWin','slotJackpot','slotBonus'].forEach((name) => {
+    assert.match(sfx, new RegExp(name + ': function'), 'Expected synthesized effect ' + name);
+  });
 });

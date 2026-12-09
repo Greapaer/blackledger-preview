@@ -22,6 +22,9 @@
   var balance = RC.getBalance();
   var lineAnimationFrame = 0;
   var queuedBonus = null;
+  var winAutoTimer = 0;
+  var winParticleFrame = 0;
+  var winCounterFrame = 0;
   var betSteps = [500, 1000, 2500, 5000, 10000, 25000, 50000, 100000];
 
   var bet = readNumber(BET_KEY, BASE_BET);
@@ -646,21 +649,165 @@
     setText('dw-bonus-spins', bonus.spins);
     var overlay = $('dw-bonus-overlay');
     if (overlay) overlay.hidden = false;
+    if (window.RCSfx) RCSfx.play('slotBonus');
   }
   function closeBonus() {
     var overlay = $('dw-bonus-overlay');
     if (overlay) overlay.hidden = true;
     if (freeSpins > 0) scheduleNextSpin(true);
   }
-  function showBigWin(amount, label) {
-    setText('dw-big-win-amount', fmt(amount));
-    setText('dw-big-win-label', label || 'BIG WIN');
+  function stopWinAnimation() {
+    if (winAutoTimer) clearTimeout(winAutoTimer);
+    winAutoTimer = 0;
+    if (winParticleFrame) cancelAnimationFrame(winParticleFrame);
+    if (winCounterFrame) cancelAnimationFrame(winCounterFrame);
+    winParticleFrame = 0;
+    winCounterFrame = 0;
+    var canvas = $('dw-win-particles');
+    if (canvas) {
+      var context = canvas.getContext('2d');
+      if (context) context.clearRect(0, 0, canvas.width, canvas.height);
+    }
+  }
+  function animateWinCounter(amount) {
+    var target = $('dw-big-win-amount');
+    if (!target) return;
+    var started = performance.now();
+    var duration = 1050;
+    function tick(now) {
+      var progress = Math.min(1, (now - started) / duration);
+      var eased = 1 - Math.pow(1 - progress, 3);
+      target.textContent = fmt(Math.round(amount * eased));
+      if (progress < 1) winCounterFrame = requestAnimationFrame(tick);
+      else winCounterFrame = 0;
+    }
+    winCounterFrame = requestAnimationFrame(tick);
+  }
+  function launchWinParticles() {
+    var canvas = $('dw-win-particles');
     var overlay = $('dw-big-win');
-    if (overlay) overlay.hidden = false;
+    if (!canvas || !overlay) return;
+    var reduced = false;
+    try { reduced = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); } catch (e) {}
+    if (reduced) return;
+    var context = canvas.getContext('2d');
+    if (!context) return;
+    var width = Math.max(1, window.innerWidth || ROOT.clientWidth || 1);
+    var height = Math.max(1, window.innerHeight || ROOT.clientHeight || 1);
+    var dpr = Math.min(2, Math.max(1, window.devicePixelRatio || 1));
+    canvas.width = Math.round(width * dpr);
+    canvas.height = Math.round(height * dpr);
+    canvas.style.width = width + 'px';
+    canvas.style.height = height + 'px';
+    context.setTransform(dpr, 0, 0, dpr, 0, 0);
+    var particles = [];
+    var colors = ['#fff6d0', '#ffd46d', '#ffb343', '#ff7d32', '#fff0a7'];
+    var bursts = [
+      { x: width * 0.5, y: height * 0.49 },
+      { x: width * 0.22, y: height * 0.58 },
+      { x: width * 0.78, y: height * 0.58 }
+    ];
+    bursts.forEach(function (origin, burstIndex) {
+      for (var i = 0; i < 48; i++) {
+        var angle = Math.random() * Math.PI * 2;
+        var speed = 1.6 + Math.random() * (burstIndex === 0 ? 7.5 : 5.5);
+        particles.push({
+          x: origin.x, y: origin.y,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed - (1.2 + Math.random() * 1.4),
+          gravity: 0.045 + Math.random() * 0.055,
+          size: 1.5 + Math.random() * 4.5,
+          rotation: Math.random() * Math.PI,
+          spin: (Math.random() - 0.5) * 0.18,
+          life: 1500 + Math.random() * 1450,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          coin: Math.random() < 0.26
+        });
+      }
+    });
+    for (var coin = 0; coin < 34; coin++) {
+      particles.push({
+        x: Math.random() * width, y: -Math.random() * height * 0.55,
+        vx: (Math.random() - 0.5) * 1.4, vy: 1.7 + Math.random() * 3.5,
+        gravity: 0.012, size: 3 + Math.random() * 4,
+        rotation: Math.random() * Math.PI, spin: (Math.random() - 0.5) * 0.13,
+        life: 2600, color: colors[Math.floor(Math.random() * colors.length)], coin: true
+      });
+    }
+    var started = performance.now();
+    function frame(now) {
+      if (overlay.hidden) {
+        context.clearRect(0, 0, width, height);
+        winParticleFrame = 0;
+        return;
+      }
+      var elapsed = now - started;
+      context.clearRect(0, 0, width, height);
+      particles.forEach(function (particle) {
+        var fade = Math.max(0, 1 - elapsed / particle.life);
+        if (fade <= 0) return;
+        particle.x += particle.vx;
+        particle.y += particle.vy;
+        particle.vy += particle.gravity;
+        particle.rotation += particle.spin;
+        context.save();
+        context.globalAlpha = fade;
+        context.translate(particle.x, particle.y);
+        context.rotate(particle.rotation);
+        context.fillStyle = particle.color;
+        context.shadowColor = particle.color;
+        context.shadowBlur = particle.coin ? 11 : 7;
+        if (particle.coin) {
+          context.scale(1, 0.72);
+          context.beginPath();
+          context.arc(0, 0, particle.size, 0, Math.PI * 2);
+          context.fill();
+          context.strokeStyle = 'rgba(255,255,225,.8)';
+          context.lineWidth = 1;
+          context.stroke();
+        } else {
+          context.fillRect(-particle.size / 2, -particle.size * 1.6, particle.size, particle.size * 3.2);
+        }
+        context.restore();
+      });
+      if (elapsed < 3000) winParticleFrame = requestAnimationFrame(frame);
+      else {
+        context.clearRect(0, 0, width, height);
+        winParticleFrame = 0;
+      }
+    }
+    winParticleFrame = requestAnimationFrame(frame);
+  }
+  function showBigWin(amount, label, autoClose) {
+    var overlay = $('dw-big-win');
+    if (!overlay) return;
+    stopWinAnimation();
+    var title = label || 'BIG WIN';
+    setText('dw-big-win-amount', '0');
+    setText('dw-big-win-label', title);
+    overlay.classList.remove('is-showing', 'is-mega-win', 'is-super-win');
+    overlay.classList.toggle('is-mega-win', /MEGA|JACKPOT/.test(title));
+    overlay.classList.toggle('is-super-win', /SUPER|BIG/.test(title));
+    overlay.setAttribute('aria-label', title + ' +' + fmt(amount));
+    overlay.hidden = false;
+    void overlay.offsetWidth;
+    overlay.classList.add('is-showing');
+    animateWinCounter(amount);
+    launchWinParticles();
+    if (window.RCSfx) {
+      var effect = /MEGA|JACKPOT/.test(title) ? 'slotJackpot' :
+        /SUPER|BIG/.test(title) ? 'slotBigWin' : 'slotWin';
+      RCSfx.play(effect);
+    }
+    if (autoClose) winAutoTimer = setTimeout(closeBigWin, 2700);
   }
   function closeBigWin() {
+    stopWinAnimation();
     var overlay = $('dw-big-win');
-    if (overlay) overlay.hidden = true;
+    if (overlay) {
+      overlay.classList.remove('is-showing', 'is-mega-win', 'is-super-win');
+      overlay.hidden = true;
+    }
     if (queuedBonus) {
       var bonus = queuedBonus;
       queuedBonus = null;
@@ -711,14 +858,20 @@
     addHistory(isFree ? 0 : spinBet, total, isFree, wins.length);
     updateUI();
 
-    if (total >= spinBet * 10) {
+    if (total > 0) {
       if (bonusAward) queuedBonus = bonusAward;
-      showBigWin(total, total >= spinBet * 100 ? 'MEGA WIN' : total >= spinBet * 25 ? 'SUPER WIN' : 'BIG WIN');
+      var winLabel = jackpot ? jackpot.name :
+        total >= spinBet * 100 ? 'MEGA WIN' :
+        total >= spinBet * 25 ? 'SUPER WIN' :
+        total >= spinBet * 10 ? 'BIG WIN' :
+        total >= spinBet * 4 ? 'NICE WIN' : 'WIN';
+      var holdWinMoment = !!jackpot || total >= spinBet * 10;
+      showBigWin(total, winLabel, !holdWinMoment);
     } else if (bonusAward) {
       showBonus(bonusAward);
     }
     if (total > 0 && window.RC && RC.toast) RC.toast('Dragon Wild: выигрыш +' + fmt(total));
-    if (!bonusAward && !(total >= spinBet * 10)) scheduleNextSpin(isFree);
+    if (total <= 0 && !bonusAward) scheduleNextSpin(isFree);
   }
   function scheduleNextSpin(wasBonus) {
     if (autoTimer) clearTimeout(autoTimer);
@@ -756,6 +909,7 @@
     updateUI();
     var machine = ROOT.querySelector('.dw-machine-rim');
     if (machine) machine.classList.add('is-running');
+    if (window.RCSfx) RCSfx.play('slotSpin');
     var grid = makeGrid(isFree);
     currentGrid = grid;
     setResult(isFree ? 'DRAGON FREE SPIN…' : 'БАРАБАНЫ ВРАЩАЮТСЯ…', false);
@@ -769,6 +923,7 @@
       (function (index) {
         spinTimers.push(setTimeout(function () {
           var finalBrake = stopReel(index);
+          if (window.RCSfx) RCSfx.play('slotReelStop');
           if (index === 4) {
             spinTimers.push(setTimeout(function () {
               busy = false;
