@@ -447,7 +447,7 @@
   box-shadow: 0 0 0 4px rgba(0,0,0,.84), 0 0 0 7px rgba(255,220,146,.78), 0 0 46px rgba(255,124,37,.82), inset 0 0 25px rgba(255,249,190,.75);
 }
 #screen-dragonwild .dw-spin-button:disabled { filter: grayscale(.3) brightness(.78); }
-#screen-dragonwild .dw-spin-button.is-busy { animation: dw-spin-running .55s linear infinite; }
+#screen-dragonwild .dw-spin-button.is-busy .dw-spin-arrow { animation: dw-ring-rotate .55s linear infinite; }
 #screen-dragonwild .dw-result-bar {
   min-height: 43px;
   border: 1px solid rgba(221,177,111,.32);
