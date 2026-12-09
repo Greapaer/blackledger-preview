@@ -111,7 +111,7 @@ test('Dragon Mage embed keeps a menu escape route and the original win screen', 
   assert.match(css, /@keyframes dw-win-number-pulse/, 'The win amount should have a dedicated animation');
 
   const game = read('games/dragon-mage.html');
-  assert.match(game, /sfx\.spin\(\)/, 'Spins should trigger their own sound');
+  assert.doesNotMatch(game, /upd\(\);sfx\.spin\(\);/, 'Starting a spin should be silent');
   assert.match(game, /sfx\.stop\(\)/, 'Reels should trigger stop sounds');
   assert.match(game, /sfx\.fanfare\(\)/, 'Big wins should play the win fanfare');
   const sfx = read('js/sfx.js');
@@ -120,6 +120,14 @@ test('Dragon Mage embed keeps a menu escape route and the original win screen', 
   });
 });
 
+test('Dragon Mage spin button is silent and Max Bet selects the top stake', () => {
+  const game = read('games/dragon-mage.html');
+  assert.doesNotMatch(game, /upd\(\);sfx\.spin\(\);/, 'The spin action must not trigger the spin-start sound');
+  assert.match(game, /const setMaxBet=\(\)=>\{if\(busy\)return;bet=BETS\[BETS\.length-1\]/, 'Max Bet must select the highest configured stake');
+  assert.ok(game.includes("$('#max').onclick=setMaxBet"), 'The Max Bet button must be wired to its handler');
+  const index = read('index.html');
+  assert.ok(index.includes('data-src="games/dragon-mage.html?v=2"'), 'The iframe cache should refresh after changing the game');
+});
 test('Dragon Mage route fills the viewport and keeps the menu button floating in the top-left', () => {
   const html = read('index.html');
   assert.ok(html.includes('css/dragonwild-cinematic.css?v=6'), 'The full-screen slot styles should bypass browser cache');
