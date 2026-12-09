@@ -2757,3 +2757,22 @@
 @media(prefers-reduced-motion:reduce) {
   #screen-dragonwild .dw-reel-column.is-spinning .dw-reel-viewport:after {animation:none!important;}
 }
+
+/* Background photo treatment: show the full fantasy scene without stretching. */
+#screen-dragonwild .dw-backdrop-glow {
+  background-size:cover!important;
+  background-position:center center!important;
+  background-repeat:no-repeat!important;
+  filter:saturate(1.2) contrast(1.09) brightness(1.06);
+}
+#screen-dragonwild .dw-backdrop-glow:before {
+  content:"";
+  position:absolute;
+  z-index:0;
+  inset:0;
+  pointer-events:none;
+  background:
+    linear-gradient(90deg,rgba(8,1,1,.28),transparent 25%,transparent 75%,rgba(8,1,1,.24)),
+    linear-gradient(0deg,rgba(8,1,1,.46),transparent 25%,transparent 78%,rgba(8,1,1,.16)),
+    radial-gradient(ellipse at 50% 46%,transparent 12%,rgba(7,1,1,.24) 100%);
+}
