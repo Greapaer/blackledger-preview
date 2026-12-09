@@ -266,7 +266,7 @@ var ADS_ENABLED = !/[?&]noads=1/.test(location.search);
     if (!themeLink) themeLink = $('rc-theme');
     if (!themeLink) return;
     // The profile and the bonus screens reuse the main menu look.
-    themeLink.href = 'css/' + (key === 'profile' || key === 'balance' ? 'home' : key) + '.css?v=' + (key === 'dragonwild' ? '14' : '7');
+    themeLink.href = 'css/' + (key === 'profile' || key === 'balance' ? 'home' : key) + '.css?v=' + (key === 'dragonwild' ? '15' : '7');
   }
 
   // Every theme is fetched up front, so switching screens never shows a screen
@@ -276,7 +276,7 @@ var ADS_ENABLED = !/[?&]noads=1/.test(location.search);
       var l = document.createElement('link');
       l.rel = 'preload';
       l.as = 'style';
-      l.href = 'css/' + key + '.css?v=' + (key === 'dragonwild' ? '14' : '7');
+      l.href = 'css/' + key + '.css?v=' + (key === 'dragonwild' ? '15' : '7');
       document.head.appendChild(l);
     });
   }
