@@ -84,7 +84,7 @@ test('Dragon Wild reels use a seamless 20-symbol loop and decelerate into result
   assert.match(js, /--dw-roll-start', '0px'/);
   assert.match(js, /-20 \* step/);
   assert.match(js, /-40 \* step/);
-  assert.match(js, /cubic-bezier\(\.12,\.76,\.18,1\)/);
+  assert.match(js, /cubic-bezier\(\.12,\.76,\.18,1\)/);\n  assert.match(js, /distanceCells \* rollDuration \/ 20/);\n  assert.match(js, /finalBrake \+ 140/);
   assert.match(js, /progress = \(ticks \/ 58/);
   assert.match(css, /var\(--dw-roll-start,0px\)/);
   assert.match(css, /@keyframes dw-reel-impact/);
