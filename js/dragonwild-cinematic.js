@@ -119,10 +119,19 @@
       var y = (event.clientY - rect.top) / Math.max(1, rect.height) - .5;
       machine.style.setProperty('--dw-pointer-x', (x * 7).toFixed(2) + 'px');
       machine.style.setProperty('--dw-pointer-y', (y * 7).toFixed(2) + 'px');
+      machine.querySelectorAll('.dw-symbol-image').forEach(function (art, index) {
+        var depth = .35 + (index % 5) * .08;
+        art.style.setProperty('--dw-art-x', (x * 12 * depth).toFixed(2) + 'px');
+        art.style.setProperty('--dw-art-y', (y * 12 * depth).toFixed(2) + 'px');
+      });
     });
     machine.addEventListener('pointerleave', function () {
       machine.style.setProperty('--dw-pointer-x', '0px');
       machine.style.setProperty('--dw-pointer-y', '0px');
+      machine.querySelectorAll('.dw-symbol-image').forEach(function (art) {
+        art.style.setProperty('--dw-art-x', '0px');
+        art.style.setProperty('--dw-art-y', '0px');
+      });
     });
   }
 
