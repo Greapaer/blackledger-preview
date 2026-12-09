@@ -48,8 +48,8 @@ test('Dragon Wild has raster symbols, reel-stop animation and no inline SVG art'
 
   const app = read('js/app.js');
   assert.match(app, /dragonwild: 'js\/games\/dragonwild\.js'/);
-  assert.match(app, /GAME_JS\[key\] \+ '\?v=24'/);
-  assert.match(html, /js\/app\.js\?v=24/);
+  assert.match(app, /GAME_JS\[key\] \+ '\?v=25'/);
+  assert.match(html, /js\/app\.js\?v=25/);
 });
 
 // Keep the slot's weighted reel model and raster artwork under regression coverage.
