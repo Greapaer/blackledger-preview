@@ -1608,14 +1608,12 @@
 <!-- ===== DRAGON WILD SLOT · ANIMATED REDESIGN ===== -->
 <section class="rc-screen" id="screen-dragonwild" hidden>
   <div class="dw-backdrop-glow" aria-hidden="true"></div>
-  <div class="top-bar dw-top-bar">
-    <a href="#" class="top-bar-title rc-home-link" onclick="RC.go('home');return false;">✦ Black Ledger</a>
-    <div class="top-bar-right">
-      <div class="balance-chip dw-top-balance"><span class="bal-label">Баланс</span><span class="bal-amount" id="dw-balance-top">—</span></div>
-      <button class="profile-btn rc-ava-btn" onclick="RC.go('profile')" title="Профиль" aria-label="Профиль">
-        <span class="rc-ava-fallback dw-profile-glyph">♙</span>
-        <img class="rc-ava-img" alt="" hidden>
-      </button>
+  <div class="top-bar dw-top-bar" role="navigation" aria-label="Навигация Dragon Wild">
+    <button type="button" class="dw-utility-btn" onclick="RC.go('home')" aria-label="На главную" title="На главную">⌂</button>
+    <div class="dw-top-actions">
+      <button type="button" class="dw-utility-btn" onclick="RCG['dragonwild'].showTab('rules')" aria-label="Правила и настройки" title="Правила">⚙</button>
+      <button type="button" class="dw-utility-btn" onclick="RCG['dragonwild'].showTab('paytable')" aria-label="Таблица выплат" title="Выплаты">ⓘ</button>
+      <button type="button" class="dw-utility-btn" onclick="RCG['dragonwild'].showTab('stats')" aria-label="Статистика" title="Статистика">☰</button>
     </div>
   </div>
   <main class="dw-app">
@@ -1882,7 +1880,7 @@
 <script src="js/i18n-tr.js?v=4"></script>
 <script src="js/i18n.js?v=4"></script>
 <script src="js/bonus.js"></script>
-<script src="js/app.js?v=24"></script>
+<script src="js/app.js?v=25"></script>
 <script src="js/win-overlay.js?v=3"></script>
 <script src="js/sfx.js"></script>
 <script src="js/cardflip.js"></script>
