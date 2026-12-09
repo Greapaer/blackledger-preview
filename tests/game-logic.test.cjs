@@ -94,7 +94,7 @@ test('legacy CSS patches are served as one ordered bundle and stay reproducible'
   const refs = [...html.matchAll(/<link[^>]+href=["']([^"']+\.css(?:\?[^"']*)?)["'][^>]*>/gi)].map((m) => m[1]);
 
   assert.equal(refs.filter((ref) => ref.includes('overrides-bundle.css')).length, 1);
-  assert.equal(refs.length, 14, 'Expected 11 base/theme styles plus the legacy bundle, final polish sheet and Dragon Wild cinematic layer');
+  assert.equal(refs.length, 15, 'Expected 11 base/theme styles plus the legacy bundle, final polish sheet, Dragon Wild cinematic layer and home redesign');
 
   const sourceOrder = [
     'crazytime-refinement.css','type-refresh.css','crazytime-v4.css','crazytime-showfloor.css',
