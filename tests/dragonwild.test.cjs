@@ -48,8 +48,8 @@ test('Dragon Wild has raster symbols, reel-stop animation and no inline SVG art'
 
   const app = read('js/app.js');
   assert.match(app, /dragonwild: 'js\/games\/dragonwild\.js'/);
-  assert.match(app, /GAME_JS\[key\] \+ '\?v=25'/);
-  assert.match(html, /js\/app\.js\?v=25/);
+  assert.match(app, /GAME_JS\[key\] \+ '\?v=26'/);
+  assert.match(html, /js\/app\.js\?v=26/);
 });
 
 // Keep the slot's weighted reel model and raster artwork under regression coverage.
@@ -59,6 +59,9 @@ test('Dragon Wild layout keeps the cabinet proportional, full-height and visuall
   const css = read('css/dragonwild.css');
   assert.match(css, /height:min\(61vh,650px\)/, 'Cabinet should use responsive viewport height, not squash');
   assert.match(css, /33\.333cqh/, 'Three symbol rows should be sized from the reel viewport');
+  assert.match(css, /flex:0 0 calc\(33\.333cqh - 4px\)/, 'Each symbol must fill one third of the active reel viewport');
+  assert.match(css, /height:min\(55vh,560px\)/, 'The slot stage must leave room for the visible control dock');
+  assert.match(css, /dragonwild-backdrop\.webp/);
   assert.match(css, /brightness\(\.72\)/, 'Non-winning symbols should remain visible while wins are highlighted');
   assert.match(css, /@keyframes dw-cabinet-spin/);
   assert.match(css, /@keyframes dw-spin-orbit/);
