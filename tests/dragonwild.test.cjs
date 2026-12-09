@@ -77,3 +77,17 @@ test('Dragon Wild cabinet keeps reference proportions and uses layered motion', 
   });
   assert.match(css, /prefers-reduced-motion:reduce/);
 });
+
+test('Dragon Wild reels use a seamless 20-symbol loop and decelerate into results', () => {
+  const js = read('js/games/dragonwild.js');
+  const css = read('css/dragonwild.css');
+  assert.match(js, /--dw-roll-start', '0px'/);
+  assert.match(js, /-20 \* step/);
+  assert.match(js, /-40 \* step/);
+  assert.match(js, /cubic-bezier\(\.12,\.76,\.18,1\)/);
+  assert.match(js, /progress = \(ticks \/ 58/);
+  assert.match(css, /var\(--dw-roll-start,0px\)/);
+  assert.match(css, /@keyframes dw-reel-impact/);
+  assert.match(css, /@keyframes dw-reel-speed-lines/);
+  assert.match(css, /is-spinning \.dw-reel-column:not\(\.is-spinning\)/);
+});
