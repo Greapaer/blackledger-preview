@@ -306,10 +306,17 @@
     var first = track.children[0];
     var gap = parseFloat(window.getComputedStyle(track).rowGap || '0') || 0;
     var step = first.getBoundingClientRect().height + gap;
-    var brakeDuration = (turbo ? 340 : 610) + index * (turbo ? 12 : 22);
+    var matrix = animatedTransform.match(/^matrix(?:3d)?\\((.+)\\)$/);
+    var values = matrix ? matrix[1].split(',').map(Number) : [];
+    var currentY = values.length === 16 ? values[13] : values.length === 6 ? values[5] : 0;
+    var distanceCells = Math.abs((-40 * step) - currentY) / Math.max(1, step);
+    var rollDuration = (turbo ? 430 : 690) + index * (turbo ? 18 : 24);
+    // Brake over approximately the remaining distance at the current reel speed.
+    var brakeDuration = Math.max(turbo ? 340 : 500, Math.round(distanceCells * rollDuration / 20));
 
-    // One extra full strip guarantees the result appears in the viewport,
-    // while the easing gives each reel a visible slow-down before it lands.
+    // One extra full strip guarantees the result appears in the viewport;
+    // duration is calculated from the exact live offset so the reel decelerates
+    // naturally instead of snapping or moving at an arbitrary fixed speed.
     track.style.transition = 'transform ' + brakeDuration + 'ms cubic-bezier(.12,.76,.18,1)';
     track.style.transform = 'translate3d(0,' + (-40 * step) + 'px,0)';
     column.classList.remove('is-spinning');
@@ -327,6 +334,7 @@
     spinTimers.push(setTimeout(function () {
       column.classList.remove('is-landing');
     }, brakeDuration + 90));
+    return brakeDuration;
   }
   function clearWinningLines() {
     if (lineAnimationFrame) cancelAnimationFrame(lineAnimationFrame);
@@ -760,13 +768,13 @@
     for (var reel = 0; reel < 5; reel++) {
       (function (index) {
         spinTimers.push(setTimeout(function () {
-          stopReel(index);
+          var finalBrake = stopReel(index);
           if (index === 4) {
             spinTimers.push(setTimeout(function () {
               busy = false;
               if (machine) machine.classList.remove('is-running');
               settle(grid, spinBet, isFree);
-            }, turbo ? 500 : 790));
+            }, finalBrake + 140));
           }
         }, startDelay + index * reelStep));
       })(reel);
