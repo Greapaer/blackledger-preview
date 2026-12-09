@@ -274,10 +274,14 @@
         var firstCell = track.children[0];
         var trackGap = parseFloat(window.getComputedStyle(track).rowGap || '0') || 0;
         var step = firstCell.getBoundingClientRect().height + trackGap;
-        track.style.setProperty('--dw-roll-start', (-20 * step) + 'px');
-        track.style.setProperty('--dw-roll-end', (-40 * step) + 'px');
-        track.style.transform = 'translate3d(0,' + (-20 * step) + 'px,0)';
-        track.style.animation = 'dw-reel-roll ' + (turbo ? '150ms' : '235ms') + ' linear infinite';
+        // Two identical 20-symbol strips create a perfectly seamless loop.
+        // Spin across one strip, then travel one full extra strip while braking
+        // so the precomputed result lands exactly in the visible 3-row window.
+        track.style.setProperty('--dw-roll-start', '0px');
+        track.style.setProperty('--dw-roll-end', (-20 * step) + 'px');
+        track.style.transform = 'translate3d(0,0,0)';
+        var reelDuration = (turbo ? 430 : 690) + reel * (turbo ? 18 : 24);
+        track.style.animation = 'dw-reel-roll ' + reelDuration + 'ms linear infinite';
       }
     }
     host.classList.toggle('is-spinning', !!spinning);
@@ -291,17 +295,46 @@
     var column = host.children[index];
     var track = column.querySelector('.dw-reel-track');
     if (!track || !track.children.length) return;
+
+    // Freeze the exact animated frame before applying the braking transition.
     var animatedTransform = window.getComputedStyle(track).transform;
     track.style.animation = 'none';
+    track.style.transition = 'none';
     track.style.transform = animatedTransform;
+    track.getBoundingClientRect();
+
     var first = track.children[0];
     var gap = parseFloat(window.getComputedStyle(track).rowGap || '0') || 0;
     var step = first.getBoundingClientRect().height + gap;
-    // Preserve the live reel position, then ease into the final three cells.
-    track.getBoundingClientRect();
+    var matrix = animatedTransform.match(/^matrix(?:3d)?\((.+)\)$/);
+    var values = matrix ? matrix[1].split(',').map(Number) : [];
+    var currentY = values.length === 16 ? values[13] : values.length === 6 ? values[5] : 0;
+    var distanceCells = Math.abs((-40 * step) - currentY) / Math.max(1, step);
+    var rollDuration = (turbo ? 430 : 690) + index * (turbo ? 18 : 24);
+    // Brake over approximately the remaining distance at the current reel speed.
+    var brakeDuration = Math.max(turbo ? 340 : 500, Math.round(distanceCells * rollDuration / 20));
+
+    // One extra full strip guarantees the result appears in the viewport;
+    // duration is calculated from the exact live offset so the reel decelerates
+    // naturally instead of snapping or moving at an arbitrary fixed speed.
+    track.style.transition = 'transform ' + brakeDuration + 'ms cubic-bezier(.12,.76,.18,1)';
     track.style.transform = 'translate3d(0,' + (-40 * step) + 'px,0)';
     column.classList.remove('is-spinning');
     column.classList.add('is-landing');
+
+    var stillSpinning = false;
+    for (var i = 0; i < host.children.length; i++) {
+      if (host.children[i].classList.contains('is-spinning')) {
+        stillSpinning = true;
+        break;
+      }
+    }
+    host.classList.toggle('is-spinning', stillSpinning);
+
+    spinTimers.push(setTimeout(function () {
+      column.classList.remove('is-landing');
+    }, brakeDuration + 90));
+    return brakeDuration;
   }
   function clearWinningLines() {
     if (lineAnimationFrame) cancelAnimationFrame(lineAnimationFrame);
@@ -360,11 +393,28 @@
           ctx.fillStyle = '#fff1be';
           ctx.fill();
         });
+
+        // A traveling spark follows the winning path, like the light tracer
+        // shown in the reference game, while the dashed line keeps moving.
+        var progress = (ticks / 58 + index * 0.17) % 1;
+        var segment = progress * (points.length - 1);
+        var segmentIndex = Math.min(points.length - 2, Math.floor(segment));
+        var segmentMix = segment - segmentIndex;
+        var from = points[segmentIndex], to = points[segmentIndex + 1];
+        var sparkX = from.x + (to.x - from.x) * segmentMix;
+        var sparkY = from.y + (to.y - from.y) * segmentMix;
+        ctx.beginPath();
+        ctx.arc(sparkX, sparkY, index < 3 ? 5 : 3.5, 0, Math.PI * 2);
+        ctx.fillStyle = '#fff8d4';
+        ctx.shadowColor = '#ffc24d';
+        ctx.shadowBlur = 17;
+        ctx.fill();
+        ctx.shadowBlur = 0;
       });
       ctx.restore();
       phase += 1.1;
       ticks++;
-      if (ticks < 32) lineAnimationFrame = requestAnimationFrame(frame);
+      if (ticks < 118) lineAnimationFrame = requestAnimationFrame(frame);
       else lineAnimationFrame = 0;
     }
     lineAnimationFrame = requestAnimationFrame(frame);
@@ -713,18 +763,18 @@
 
     spinTimers.forEach(function (timer) { clearTimeout(timer); });
     spinTimers = [];
-    var startDelay = turbo ? 380 : 940;
-    var reelStep = turbo ? 115 : 190;
+    var startDelay = turbo ? 320 : 820;
+    var reelStep = turbo ? 112 : 178;
     for (var reel = 0; reel < 5; reel++) {
       (function (index) {
         spinTimers.push(setTimeout(function () {
-          stopReel(index);
+          var finalBrake = stopReel(index);
           if (index === 4) {
             spinTimers.push(setTimeout(function () {
               busy = false;
               if (machine) machine.classList.remove('is-running');
               settle(grid, spinBet, isFree);
-            }, turbo ? 270 : 420));
+            }, finalBrake + 140));
           }
         }, startDelay + index * reelStep));
       })(reel);
