@@ -30,7 +30,8 @@ test('Dragon Mage standalone game is embedded in the Black Ledger slot screen', 
   const end = html.indexOf('id="screen-profile"');
   assert.ok(start >= 0 && end > start, 'The slot route should remain in index.html');
   const slot = html.slice(start, end);
-  assert.match(slot, /class="[^"]*dm-shell-bar/, 'The game keeps a route back to the main menu');
+  assert.match(slot, /class="[^"]*dm-home-overlay/, 'The floating main-menu button remains visible over the full-screen slot');
+  assert.doesNotMatch(slot, /dm-shell-bar|dm-host-balance|profile-btn/, 'The separate site header and duplicate profile controls are removed');
   assert.match(slot, /id="dm-game-frame"/, 'The standalone Dragon Mage game must be embedded');
   assert.ok(slot.includes('data-src="games/dragon-mage.html?v=1"'), 'The iframe should lazy-load the uploaded game');
 
@@ -117,4 +118,14 @@ test('Dragon Mage embed keeps a menu escape route and the original win screen', 
   ['slotSpin','slotReelStop','slotWin','slotBigWin','slotJackpot','slotBonus'].forEach((name) => {
     assert.match(sfx, new RegExp(name + ': function'), 'Expected synthesized effect ' + name);
   });
+});
+
+test('Dragon Mage route fills the viewport and keeps the menu button floating in the top-left', () => {
+  const html = read('index.html');
+  assert.ok(html.includes('css/dragonwild-cinematic.css?v=5'), 'The full-screen slot styles should bypass browser cache');
+  const css = read('css/dragonwild-cinematic.css');
+  assert.match(css, /#screen-dragonwild\\.dm-iframe-screen\\s*\\{[\\s\\S]*position:\s*fixed[\\s\\S]*inset:\s*0[\\s\\S]*height:\s*100dvh/);
+  assert.match(css, /#screen-dragonwild\\.dm-iframe-screen \\.dm-game-frame\\s*\\{[\\s\\S]*inset:\s*0[\\s\\S]*width:\s*100vw[\\s\\S]*height:\s*100dvh/);
+  assert.match(css, /\\.dm-home-overlay[\\s\\S]*top:\s*max\\(14px/);
+  assert.match(css, /\\.dm-home-overlay[\\s\\S]*left:\s*max\\(14px/);
 });
