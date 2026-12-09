@@ -306,7 +306,7 @@
     var first = track.children[0];
     var gap = parseFloat(window.getComputedStyle(track).rowGap || '0') || 0;
     var step = first.getBoundingClientRect().height + gap;
-    var matrix = animatedTransform.match(/^matrix(?:3d)?\\((.+)\\)$/);
+    var matrix = animatedTransform.match(/^matrix(?:3d)?\((.+)\)$/);
     var values = matrix ? matrix[1].split(',').map(Number) : [];
     var currentY = values.length === 16 ? values[13] : values.length === 6 ? values[5] : 0;
     var distanceCells = Math.abs((-40 * step) - currentY) / Math.max(1, step);
