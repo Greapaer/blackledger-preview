@@ -1057,3 +1057,16 @@
 @media (max-width:760px) {
   #screen-dragonwild .dw-backdrop-glow { background-size:cover !important; background-position:center center !important; }
 }
+
+
+/* The slot screen now hosts Dragon Mage in its own document. */
+#screen-dragonwild.dm-iframe-screen {
+  position: relative !important;
+  height: 100svh !important;
+  min-height: 100svh !important;
+  overflow: hidden !important;
+}
+#screen-dragonwild.dm-iframe-screen::before,
+#screen-dragonwild.dm-iframe-screen::after {
+  display: none !important;
+}
