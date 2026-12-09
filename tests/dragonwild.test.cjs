@@ -32,7 +32,7 @@ test('Dragon Mage standalone game is embedded in the Black Ledger slot screen', 
   const slot = html.slice(start, end);
   assert.match(slot, /class="[^"]*dm-shell-bar/, 'The game keeps a route back to the main menu');
   assert.match(slot, /id="dm-game-frame"/, 'The standalone Dragon Mage game must be embedded');
-  assert.match(slot, /data-src="games\\/dragon-mage\\.html\\?v=1"/, 'The iframe should lazy-load the uploaded game');
+  assert.ok(slot.includes('data-src="games/dragon-mage.html?v=1"'), 'The iframe should lazy-load the uploaded game');
 
   const game = read('games/dragon-mage.html');
   assert.match(game, /title>Dragon Mage/);
@@ -42,9 +42,9 @@ test('Dragon Mage standalone game is embedded in the Black Ledger slot screen', 
   assert.match(game, /FREE SPINS/, 'The bonus mode should be preserved');
 
   const app = read('js/app.js');
-  assert.match(app, /dragonwild: 'js\\/games\\/dragonmage-embed\\.js'/);
-  assert.match(app, /GAME_JS\\[key\\] \\+ '\\?v=28'/);
-  assert.match(html, /js\\/app\\.js\\?v=28/);
+  assert.ok(app.includes("dragonwild: 'js/games/dragonmage-embed.js'"));
+  assert.ok(app.includes("GAME_JS[key] + '?v=28'"));
+  assert.ok(html.includes('js/app.js?v=28'));
   const embed = read('js/games/dragonmage-embed.js');
   assert.match(embed, /dragon-mage:stop-auto/);
 });
