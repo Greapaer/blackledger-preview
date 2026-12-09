@@ -438,7 +438,8 @@ if(hostRC){try{window.parent.addEventListener('rc:balance',function(){if(syncing
 
 $('#betbox').onclick=e=>{if(busy)return;if(e.target.dataset.b){const b=+e.target.dataset.b;if(b<=bal||true)bet=b;sfx.click();$('#pop').classList.remove('open');upd()}else $('#pop').classList.toggle('open')};
 document.addEventListener('click',e=>{if(!e.target.closest('#betbox'))$('#pop').classList.remove('open')});
-$('#max').onclick=()=>{if(busy)return;const ok=BETS.filter(b=>b<=bal);bet=ok.length?ok[ok.length-1]:BETS[0];sfx.click();upd()};
+const setMaxBet=()=>{if(busy)return;bet=BETS[BETS.length-1];$('#pop').classList.remove('open');sfx.click();upd();msg(bal<bet?'МАКСИМАЛЬНАЯ СТАВКА · НУЖНО БОЛЬШЕ ФИШЕК':'МАКСИМАЛЬНАЯ СТАВКА');const b=$('#bet');b.classList.remove('pop-anim');void b.offsetWidth;b.classList.add('pop-anim')};
+$('#max').type='button';$('#max').title='Установить максимальную ставку '+fmt(BETS[BETS.length-1]);$('#max').onclick=setMaxBet;
 $('#buy').onclick=()=>{bal+=5000;sfx.win(2);const b=$('#bal');b.classList.remove('pop-anim');void b.offsetWidth;b.parentElement.classList.add('shake');setTimeout(()=>b.parentElement.classList.remove('shake'),400);upd()};
 /* jackpots */
 const SEED={M:2000000,Ma:200000,Mi:20000};const jp={M:8200017,Ma:820002,Mi:82001};
@@ -509,7 +510,7 @@ async function oneSpin(){
  if(fs===0){if(bal<bet){auto=false;sp.classList.remove('auto');sp.firstChild.textContent='СПИН';$('#stage').classList.add('shake');setTimeout(()=>$('#stage').classList.remove('shake'),400);upd();return false}bal-=bet}
  else fs--;
  const mult=1;
- $('#win').textContent='0';msg(inFree?'Фриспины · осталось '+fs:'Удачи!');lastWin=0;if(!inFree){jp.M+=bet*.03;jp.Ma+=bet*.02;jp.Mi+=bet*.01}upd();sfx.spin();
+ $('#win').textContent='0';msg(inFree?'Фриспины · осталось '+fs:'Удачи!');lastWin=0;if(!inFree){jp.M+=bet*.03;jp.Ma+=bet*.02;jp.Mi+=bet*.01}upd();
  await spinReels();
  await expandWilds();
  const r=evaluate(mult);
