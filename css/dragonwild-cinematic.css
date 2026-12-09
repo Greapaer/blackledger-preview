@@ -767,3 +767,136 @@
   #screen-dragonwild .dw-big-win button { animation:none!important; }
   #screen-dragonwild .dw-ambient-canvas { display:none!important; }
 }
+
+
+/* Image motion pass — animate the actual symbol artwork */
+#screen-dragonwild .dw-symbol-image {
+  position: relative;
+  transform: translate3d(
+    calc(var(--dw-art-x, 0px) * .15),
+    calc(var(--dw-art-y, 0px) * .15),
+    0
+  ) scale(1.015);
+  transform-origin: 50% 54%;
+  will-change: transform, filter;
+  animation: dw-symbol-float var(--dw-float-time, 4.8s) ease-in-out infinite;
+  backface-visibility: hidden;
+}
+#screen-dragonwild .dw-reel-column:nth-child(2n) .dw-symbol-cell:nth-child(2n) .dw-symbol-image {
+  --dw-float-time: 5.6s;
+  animation-delay: -1.6s;
+}
+#screen-dragonwild .dw-reel-column:nth-child(3n) .dw-symbol-cell:nth-child(2n+1) .dw-symbol-image {
+  --dw-float-time: 4.2s;
+  animation-delay: -2.4s;
+}
+#screen-dragonwild .dw-symbol-image:after {
+  content: "";
+  position: absolute;
+  inset: 5% 10%;
+  border-radius: 50%;
+  pointer-events: none;
+  opacity: 0;
+  background: linear-gradient(112deg, transparent 22%, rgba(255,244,204,.42) 48%, transparent 70%);
+  transform: translateX(-130%) skewX(-18deg);
+}
+#screen-dragonwild .dw-symbol-cell:hover .dw-symbol-image:after,
+#screen-dragonwild .dw-symbol-cell.is-winning .dw-symbol-image:after {
+  opacity: .9;
+  animation: dw-art-shine 1.35s ease-out both;
+}
+#screen-dragonwild .dw-reel-column.is-spinning .dw-symbol-image {
+  animation: dw-symbol-rush .28s linear infinite;
+  filter: blur(1.7px) brightness(1.25) saturate(1.3);
+}
+#screen-dragonwild .dw-reel-column.is-landing .dw-symbol-cell {
+  animation: dw-symbol-impact .58s cubic-bezier(.16,.86,.27,1.3) both;
+}
+#screen-dragonwild .dw-symbol-cell.is-winning .dw-symbol-image {
+  animation: dw-symbol-victory .86s ease-in-out infinite alternate;
+  filter: drop-shadow(0 0 15px rgba(255,204,91,.9)) saturate(1.35) contrast(1.08);
+}
+#screen-dragonwild .dw-side-rail {
+  position: sticky;
+  top: 134px;
+  align-self: start;
+}
+#screen-dragonwild .dw-side-dragon-art,
+#screen-dragonwild .dw-free-eye {
+  transform-origin: 50% 58%;
+  will-change: transform, filter;
+  animation: dw-side-art-float 5.2s ease-in-out infinite;
+}
+#screen-dragonwild .dw-free-eye { animation-delay: -2.1s; }
+#screen-dragonwild .dw-win-showcase-card:before {
+  animation: dw-win-dragon-breathe 3s ease-in-out infinite;
+}
+#screen-dragonwild .dw-ambient-canvas {
+  position: absolute;
+  pointer-events: none;
+}
+#screen-dragonwild .dw-kicker,
+#screen-dragonwild .dw-subtitle,
+#screen-dragonwild .dw-footer {
+  display: none !important;
+}
+#screen-dragonwild .dw-brand { gap: clamp(8px,2vw,22px); }
+#screen-dragonwild .dw-brand h1 {
+  margin: 0;
+  font-size: clamp(42px,5vw,72px);
+}
+#screen-dragonwild .dw-header { padding-top: 15px; padding-bottom: 12px; }
+#screen-dragonwild .dw-jackpot-strip { margin-top: 15px; }
+
+@keyframes dw-symbol-float {
+  0%,100% { transform: translate3d(calc(var(--dw-art-x,0px) * .15), calc(var(--dw-art-y,0px) * .15), 0) scale(1.015); }
+  50% { transform: translate3d(calc(var(--dw-art-x,0px) * .15), calc(var(--dw-art-y,0px) * .15 - 3px), 0) scale(1.045); }
+}
+@keyframes dw-symbol-rush {
+  0% { transform: translate3d(0,-8px,0) scale(1.08); opacity:.72; }
+  100% { transform: translate3d(0,8px,0) scale(.96); opacity:1; }
+}
+@keyframes dw-symbol-impact {
+  0% { transform: translateY(-13px) scale(.94); filter:brightness(1.6); }
+  58% { transform: translateY(4px) scale(1.035); }
+  78% { transform: translateY(-2px) scale(.99); }
+  100% { transform: translateY(0) scale(1); filter:brightness(1); }
+}
+@keyframes dw-symbol-victory {
+  from { transform: translate3d(0,0,0) scale(1.02); }
+  to { transform: translate3d(0,-5px,0) scale(1.11); }
+}
+@keyframes dw-art-shine {
+  0% { transform:translateX(-130%) skewX(-18deg); }
+  100% { transform:translateX(130%) skewX(-18deg); }
+}
+@keyframes dw-side-art-float {
+  0%,100% { transform:translate3d(0,0,0) scale(1); }
+  50% { transform:translate3d(0,-8px,0) scale(1.035); }
+}
+@keyframes dw-win-dragon-breathe {
+  0%,100% { opacity:.78; transform:scale(.98); }
+  50% { opacity:1; transform:scale(1.045); }
+}
+@media (supports (animation-timeline: view())) {
+  #screen-dragonwild .dw-symbol-image {
+    animation-name: dw-symbol-scroll-pop, dw-symbol-float;
+    animation-timeline: view(block), auto;
+    animation-range: entry 0% exit 100%, normal;
+  }
+}
+@keyframes dw-symbol-scroll-pop {
+  entry { opacity:.55; filter:blur(1px); }
+  cover 50% { opacity:1; filter:blur(0); }
+  exit { opacity:.72; }
+}
+@media (max-width: 760px) {
+  #screen-dragonwild .dw-side-rail { position:relative; top:auto; }
+  #screen-dragonwild .dw-brand h1 { font-size:clamp(34px,8vw,48px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  #screen-dragonwild .dw-symbol-image,
+  #screen-dragonwild .dw-side-dragon-art,
+  #screen-dragonwild .dw-free-eye,
+  #screen-dragonwild .dw-win-showcase-card:before { animation:none!important; }
+}
