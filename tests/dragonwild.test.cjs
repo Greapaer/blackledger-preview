@@ -125,6 +125,7 @@ test('Dragon Mage route fills the viewport and keeps the menu button floating in
   assert.ok(html.includes('css/dragonwild-cinematic.css?v=5'), 'The full-screen slot styles should bypass browser cache');
   const css = read('css/dragonwild-cinematic.css');
   assert.ok(css.includes('#screen-dragonwild.dm-iframe-screen'));
+  assert.ok(css.includes('#screen-dragonwild.dm-iframe-screen[hidden]') && css.includes('display: none !important;'), 'Hidden route must never cover the other games');
   assert.ok(css.includes('position: fixed !important;') && css.includes('height: 100dvh !important;'));
   assert.ok(css.includes('.dm-game-frame') && css.includes('width: 100vw;') && css.includes('height: 100dvh;'));
   assert.ok(css.includes('.dm-home-overlay') && css.includes('top: max(14px') && css.includes('left: max(14px'));
