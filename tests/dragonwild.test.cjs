@@ -122,7 +122,7 @@ test('Dragon Mage embed keeps a menu escape route and the original win screen', 
 
 test('Dragon Mage route fills the viewport and keeps the menu button floating in the top-left', () => {
   const html = read('index.html');
-  assert.ok(html.includes('css/dragonwild-cinematic.css?v=5'), 'The full-screen slot styles should bypass browser cache');
+  assert.ok(html.includes('css/dragonwild-cinematic.css?v=6'), 'The full-screen slot styles should bypass browser cache');
   const css = read('css/dragonwild-cinematic.css');
   assert.ok(css.includes('#screen-dragonwild.dm-iframe-screen'));
   assert.ok(css.includes('#screen-dragonwild.dm-iframe-screen[hidden]') && css.includes('display: none !important;'), 'Hidden route must never cover the other games');
