@@ -1022,3 +1022,38 @@
     transform: none !important;
   }
 }
+
+
+/* Supplied Dragon Wild artwork: high-res 16:9 background + transparent 4×3 symbol atlas.
+   The built-in artwork remains as fallback until both user files are uploaded to /assets. */
+#screen-dragonwild .dw-backdrop-glow {
+  background-image:
+    linear-gradient(90deg,rgba(8,1,1,.04),rgba(8,1,1,.2) 22%,rgba(8,1,1,.34) 48%,rgba(8,1,1,.18) 78%,rgba(8,1,1,.04)),
+    linear-gradient(180deg,rgba(5,1,1,.12),transparent 25%,rgba(8,1,1,.2) 72%,rgba(8,1,1,.42)),
+    var(--dw-user-bg-image, url('../assets/dragonwild-backdrop-vector.svg')) !important;
+  background-size:cover !important;
+  background-position:center center !important;
+  background-repeat:no-repeat !important;
+  transform:translate3d(0,var(--dw-bg-scroll-y,0px),0) scale(var(--dw-bg-scroll-scale,1.045));
+  will-change:transform,background-position;
+}
+#screen-dragonwild .dw-symbol-image,
+#screen-dragonwild .dw-side-dragon-art,
+#screen-dragonwild .dw-free-eye,
+#screen-dragonwild .dw-pay-symbol {
+  background-image:var(--dw-user-symbols-image, url('../assets/dragonwild-symbols-vector.svg')) !important;
+  background-size:400% 300% !important;
+  background-repeat:no-repeat !important;
+}
+#screen-dragonwild .dw-symbol-image {
+  background-color:transparent;
+  image-rendering:auto;
+}
+#screen-dragonwild[data-user-artwork-ready="1"] .dw-symbol-cell {
+  background:
+    radial-gradient(ellipse at 50% 25%,rgba(100,48,25,.22),transparent 72%),
+    linear-gradient(145deg,#21191a,#0c0d12 68%,#21130f);
+}
+@media (max-width:760px) {
+  #screen-dragonwild .dw-backdrop-glow { background-size:cover !important; background-position:center center !important; }
+}
