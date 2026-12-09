@@ -1,0 +1,209 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900">
+<defs>
+  <linearGradient id="gold" x2="0.15" y2="1"><stop stop-color="#fff5c9"/><stop offset=".24" stop-color="#eab75d"/><stop offset=".55" stop-color="#9f531f"/><stop offset=".78" stop-color="#f6d78e"/><stop offset="1" stop-color="#6b3219"/></linearGradient>
+  <linearGradient id="goldDark" x2=".8" y2="1"><stop stop-color="#f9d77c"/><stop offset=".45" stop-color="#a95b25"/><stop offset="1" stop-color="#481b14"/></linearGradient>
+  <linearGradient id="skin" x2=".2" y2="1"><stop stop-color="#ffe2b1"/><stop offset=".52" stop-color="#c98555"/><stop offset="1" stop-color="#693c33"/></linearGradient>
+  <linearGradient id="green" x2=".7" y2="1"><stop stop-color="#a4d17d"/><stop offset=".35" stop-color="#34744b"/><stop offset="1" stop-color="#102d2b"/></linearGradient>
+  <linearGradient id="red" x2=".75" y2="1"><stop stop-color="#ffb05c"/><stop offset=".36" stop-color="#bb3923"/><stop offset="1" stop-color="#401018"/></linearGradient>
+  <linearGradient id="purple" x2=".7" y2="1"><stop stop-color="#e5a3ff"/><stop offset=".4" stop-color="#783ba4"/><stop offset="1" stop-color="#211437"/></linearGradient>
+  <linearGradient id="blue" x2=".7" y2="1"><stop stop-color="#d0edff"/><stop offset=".35" stop-color="#4f8bc4"/><stop offset="1" stop-color="#142d52"/></linearGradient>
+  <linearGradient id="steel" x2=".8" y2="1"><stop stop-color="#f5fdff"/><stop offset=".3" stop-color="#9fbacc"/><stop offset=".55" stop-color="#526d87"/><stop offset=".78" stop-color="#e2edf0"/><stop offset="1" stop-color="#314354"/></linearGradient>
+  <linearGradient id="crystal" x2=".85" y2="1"><stop stop-color="#f8d7ff"/><stop offset=".3" stop-color="#a77df6"/><stop offset=".58" stop-color="#4369d2"/><stop offset="1" stop-color="#19224b"/></linearGradient>
+  <radialGradient id="halo"><stop stop-color="#ffb957" stop-opacity=".42"/><stop offset=".6" stop-color="#d94e25" stop-opacity=".12"/><stop offset="1" stop-color="#090b14" stop-opacity="0"/></radialGradient>
+  <radialGradient id="fire"><stop stop-color="#fff5b0"/><stop offset=".26" stop-color="#ffbd4f"/><stop offset=".62" stop-color="#ef5423"/><stop offset="1" stop-color="#7a160f"/></radialGradient>
+  <filter id="shadow" x="-35%" y="-35%" width="170%" height="180%"><feGaussianBlur in="SourceAlpha" stdDeviation="5" result="blur"/><feOffset dy="7" result="offset"/><feColorMatrix in="offset" type="matrix" values="0 0 0 0 0.02 0 0 0 0 0.01 0 0 0 0 0.01 0 0 0 .75 0" result="shade"/><feMerge><feMergeNode in="shade"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  <filter id="glow"><feGaussianBlur stdDeviation="9" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  <filter id="soft"><feGaussianBlur stdDeviation="3"/></filter>
+  <pattern id="scale" width="22" height="18" patternUnits="userSpaceOnUse"><path d="M0 9Q11 -2 22 9Q11 20 0 9Z" fill="none" stroke="#ffe0a0" stroke-opacity=".22" stroke-width="1.5"/></pattern>
+</defs>
+
+<!-- 01 Elf archer -->
+<g transform="translate(0 0)">
+  <ellipse cx="150" cy="170" rx="128" ry="125" fill="url(#halo)"/>
+  <g filter="url(#shadow)">
+    <path d="M64 254Q67 186 91 164Q65 128 75 82L117 48L179 58L218 109L205 171Q235 205 240 254Z" fill="url(#green)" stroke="#d7bb79" stroke-width="5"/>
+    <path d="M84 118L35 91Q58 139 92 147M207 118L260 83Q245 138 204 148" fill="#c9955d" stroke="#e9c88b" stroke-width="4"/>
+    <path d="M105 88Q151 34 197 94L205 158Q181 199 148 201Q112 192 99 155Z" fill="url(#skin)" stroke="#4b261d" stroke-width="5"/>
+    <path d="M98 116Q109 53 161 55Q206 61 207 117L189 103L174 119L152 92L132 123L113 110Z" fill="#6a3d22" stroke="#dca963" stroke-width="4"/>
+    <path d="M111 142Q127 129 139 140M163 140Q177 127 191 139" fill="none" stroke="#39231d" stroke-width="6" stroke-linecap="round"/>
+    <path d="M130 160Q151 169 173 158" fill="none" stroke="#6b2e2a" stroke-width="5" stroke-linecap="round"/>
+    <path d="M84 254Q95 204 125 194L150 221L177 193Q215 211 225 254Z" fill="#204b3a" stroke="#cda15a" stroke-width="5"/>
+    <path d="M150 219L173 254H128Z" fill="url(#gold)" stroke="#ffe7a7" stroke-width="3"/>
+    <path d="M248 43Q287 141 251 234Q244 247 239 239Q271 130 239 53" fill="none" stroke="#d6b36d" stroke-width="7"/>
+    <path d="M245 42L253 27M250 45L266 36" stroke="#fff0b0" stroke-width="3"/>
+  </g>
+</g>
+
+<!-- 02 Warrior -->
+<g transform="translate(300 0)">
+  <ellipse cx="150" cy="170" rx="128" ry="125" fill="url(#halo)"/>
+  <g filter="url(#shadow)">
+    <path d="M52 255Q64 188 98 174L202 174Q238 197 249 255Z" fill="#56352c" stroke="#d7a75f" stroke-width="5"/>
+    <path d="M83 115Q87 49 151 42Q214 50 219 117L198 159L106 161Z" fill="url(#goldDark)" stroke="#f8d78c" stroke-width="5"/>
+    <path d="M93 100Q150 48 209 100L196 125L151 109L107 130Z" fill="#6b3b22" stroke="#f6d88c" stroke-width="4"/>
+    <path d="M103 123Q117 91 151 94Q192 90 203 129L197 175Q181 210 151 215Q118 208 103 171Z" fill="url(#skin)" stroke="#49231d" stroke-width="5"/>
+    <path d="M104 146L128 139L143 150M160 150L177 139L199 146" fill="none" stroke="#311d19" stroke-width="7"/>
+    <path d="M119 181Q151 201 185 180L177 218L151 236L125 218Z" fill="#553126" stroke="#d69c58" stroke-width="4"/>
+    <path d="M133 158Q151 170 170 158" stroke="#3b1b18" stroke-width="5" fill="none"/>
+    <path d="M66 248L83 193L117 181L150 221L182 181L220 195L239 255Z" fill="#69402c" stroke="#e7b66b" stroke-width="5"/>
+    <path d="M150 222L174 255H126Z" fill="url(#steel)" stroke="#ffe5a0" stroke-width="4"/>
+    <path d="M144 40L150 16L164 42" fill="#b78045" stroke="#ffe2a1" stroke-width="4"/>
+  </g>
+</g>
+
+<!-- 03 Sorceress -->
+<g transform="translate(600 0)">
+  <ellipse cx="150" cy="170" rx="128" ry="125" fill="url(#halo)"/>
+  <g filter="url(#shadow)">
+    <path d="M70 252Q66 164 94 105Q112 53 153 48Q208 58 224 118Q245 188 229 255Z" fill="url(#purple)" stroke="#db9fe7" stroke-width="5"/>
+    <path d="M94 118Q104 56 154 42Q207 51 215 118L187 105L169 126L150 91L129 126L111 108Z" fill="#3c214f" stroke="#e4bd91" stroke-width="5"/>
+    <path d="M111 113Q128 91 151 93Q184 91 196 119L189 167Q175 198 151 202Q124 196 113 165Z" fill="url(#skin)" stroke="#60364b" stroke-width="4"/>
+    <path d="M113 141Q130 126 143 139M162 139Q177 126 190 141" fill="none" stroke="#291c31" stroke-width="5"/>
+    <path d="M130 163Q151 172 173 162" fill="none" stroke="#a13e5b" stroke-width="4"/>
+    <path d="M84 246Q102 190 128 185L151 217L175 185Q211 196 226 250Z" fill="#4a2362" stroke="#e6b56f" stroke-width="5"/>
+    <path d="M151 209L174 247L151 258L127 247Z" fill="url(#gold)" stroke="#ffedb4" stroke-width="4"/>
+    <circle cx="238" cy="85" r="28" fill="url(#fire)" filter="url(#glow)"/>
+    <path d="M238 45V19M210 59L192 42M266 58L283 39" stroke="#f6caff" stroke-width="4" stroke-linecap="round"/>
+  </g>
+</g>
+
+<!-- 04 Reaper -->
+<g transform="translate(900 0)">
+  <ellipse cx="150" cy="170" rx="128" ry="125" fill="url(#halo)"/>
+  <g filter="url(#shadow)">
+    <path d="M60 256Q63 161 87 101Q110 47 153 41Q205 50 225 105Q246 168 242 256Z" fill="#261b39" stroke="#9e70c5" stroke-width="5"/>
+    <path d="M94 119Q104 69 151 59Q197 69 209 121L194 174Q180 194 151 203Q119 192 103 171Z" fill="#d2c8ce" stroke="#30223d" stroke-width="5"/>
+    <path d="M109 138L139 130L149 146L119 155Z" fill="#211626"/>
+    <path d="M159 146L170 130L198 138L189 155Z" fill="#211626"/>
+    <path d="M148 145L137 178L154 184L167 176Z" fill="#66516c"/>
+    <path d="M127 190L151 178L177 190L170 214L151 224L132 213Z" fill="#201826"/>
+    <path d="M80 247Q100 206 130 198L151 231L176 198Q211 208 229 251Z" fill="#351d4c" stroke="#ad82d7" stroke-width="5"/>
+    <path d="M235 48Q299 75 284 145Q273 180 243 192" fill="none" stroke="url(#steel)" stroke-width="8"/>
+    <path d="M238 46Q301 9 286 94Q277 122 248 132" fill="#a17bc6" stroke="#e7d0ff" stroke-width="4"/>
+    <circle cx="150" cy="158" r="6" fill="#ffb5fd" filter="url(#glow)"/>
+  </g>
+</g>
+
+<!-- 05 Mage -->
+<g transform="translate(0 300)">
+  <ellipse cx="150" cy="170" rx="128" ry="125" fill="url(#halo)"/>
+  <g filter="url(#shadow)">
+    <path d="M57 253Q69 190 97 171L203 171Q230 193 243 255Z" fill="url(#blue)" stroke="#b6d8e7" stroke-width="5"/>
+    <path d="M80 112L150 13L221 113L186 101L152 81L111 103Z" fill="#273c68" stroke="#efc979" stroke-width="5"/>
+    <path d="M106 113Q117 82 151 83Q188 82 198 116L191 177Q172 210 151 211Q124 204 110 175Z" fill="url(#skin)" stroke="#6c5244" stroke-width="4"/>
+    <path d="M101 132L125 113L141 131M160 131L178 113L203 132" fill="none" stroke="#e7e4dc" stroke-width="10" stroke-linecap="round"/>
+    <path d="M119 162Q150 176 183 161L183 190Q151 217 121 190Z" fill="#ddd8d4" stroke="#7d665f" stroke-width="4"/>
+    <path d="M66 249Q93 190 126 191L151 222L175 191Q213 196 235 251Z" fill="#244b80" stroke="#e1c27c" stroke-width="5"/>
+    <path d="M151 220L171 255H130Z" fill="url(#gold)" stroke="#fff1bc" stroke-width="4"/>
+    <path d="M237 254L235 70" stroke="#b8844c" stroke-width="9" stroke-linecap="round"/>
+    <circle cx="235" cy="60" r="16" fill="url(#fire)" stroke="#ffe7a4" stroke-width="4" filter="url(#glow)"/>
+  </g>
+</g>
+
+<!-- 06 Dragon Wild -->
+<g transform="translate(300 300)">
+  <ellipse cx="150" cy="168" rx="138" ry="132" fill="url(#halo)"/>
+  <g filter="url(#shadow)">
+    <path d="M52 230Q68 174 102 135Q68 95 92 40Q124 69 144 87Q166 33 204 25Q198 77 218 105Q251 121 249 167L223 206L241 251L176 245L150 269L126 245L58 259Z" fill="url(#goldDark)" stroke="#ffe4a0" stroke-width="6"/>
+    <path d="M100 143Q113 102 151 103Q194 99 218 143L205 199Q183 228 151 231Q115 220 100 181Z" fill="url(#gold)" stroke="#5b270e" stroke-width="5"/>
+    <path d="M118 160L141 151L151 163L139 174Z" fill="#ff6a27" stroke="#fff3a7" stroke-width="3" filter="url(#glow)"/>
+    <path d="M164 163L178 151L194 159L182 174Z" fill="#ff6a27" stroke="#fff3a7" stroke-width="3" filter="url(#glow)"/>
+    <path d="M145 178L151 204L160 179Z" fill="#5c190d"/>
+    <path d="M113 196Q151 216 189 195" stroke="#5b2410" stroke-width="6" fill="none"/>
+    <path d="M118 129L83 105L99 154M186 122L223 98L207 156" fill="none" stroke="#f7cf71" stroke-width="9" stroke-linecap="round"/>
+    <path d="M80 225Q150 267 221 221" fill="none" stroke="url(#scale)" stroke-width="15"/>
+    <path d="M204 182Q255 173 260 132Q276 159 257 201" fill="none" stroke="#ff9a39" stroke-width="12" filter="url(#glow)"/>
+  </g>
+</g>
+
+<!-- 07 Potion -->
+<g transform="translate(600 300)">
+  <ellipse cx="150" cy="170" rx="128" ry="125" fill="url(#halo)"/>
+  <g filter="url(#shadow)">
+    <path d="M116 51H184V93L212 130Q228 151 223 181L212 247Q206 268 184 269H116Q94 268 88 247L77 181Q72 151 88 130L116 93Z" fill="#e1f4d0" fill-opacity=".12" stroke="#d9e8d8" stroke-width="7"/>
+    <path d="M115 55H185V91H115Z" fill="url(#goldDark)" stroke="#fce8a9" stroke-width="4"/>
+    <path d="M96 166Q150 152 204 166L194 245Q190 255 179 256H121Q108 255 105 244Z" fill="url(#green)" stroke="#a2ee85" stroke-width="4"/>
+    <path d="M94 175Q149 190 205 174" fill="none" stroke="#d8ffbc" stroke-width="5" opacity=".8"/>
+    <path d="M129 110Q111 163 123 206" stroke="#fff" stroke-opacity=".55" stroke-width="9" fill="none" stroke-linecap="round"/>
+    <circle cx="150" cy="212" r="18" fill="#b8ff70" fill-opacity=".75" filter="url(#glow)"/>
+    <path d="M151 187V237M126 212H176" stroke="#efffc0" stroke-width="5"/>
+  </g>
+</g>
+
+<!-- 08 Crossed swords -->
+<g transform="translate(900 300)">
+  <ellipse cx="150" cy="170" rx="128" ry="125" fill="url(#halo)"/>
+  <g filter="url(#shadow)">
+    <g transform="rotate(-36 150 150)">
+      <path d="M150 28L176 161L150 202L124 161Z" fill="url(#steel)" stroke="#f3f5e9" stroke-width="4"/>
+      <path d="M150 32V172" stroke="#fff" stroke-opacity=".7" stroke-width="5"/>
+      <path d="M105 174H195L184 189H116Z" fill="url(#gold)" stroke="#fff0b1" stroke-width="4"/>
+      <path d="M150 188V255" stroke="#8c512b" stroke-width="13"/>
+      <path d="M135 211H165M135 228H165M135 245H165" stroke="#eac17a" stroke-width="3"/>
+    </g>
+    <g transform="rotate(36 150 150)">
+      <path d="M150 28L176 161L150 202L124 161Z" fill="url(#steel)" stroke="#f3f5e9" stroke-width="4"/>
+      <path d="M150 32V172" stroke="#fff" stroke-opacity=".7" stroke-width="5"/>
+      <path d="M105 174H195L184 189H116Z" fill="url(#gold)" stroke="#fff0b1" stroke-width="4"/>
+      <path d="M150 188V255" stroke="#8c512b" stroke-width="13"/>
+      <path d="M135 211H165M135 228H165M135 245H165" stroke="#eac17a" stroke-width="3"/>
+    </g>
+  </g>
+</g>
+
+<!-- 09 Grimoire -->
+<g transform="translate(0 600)">
+  <ellipse cx="150" cy="170" rx="128" ry="125" fill="url(#halo)"/>
+  <g filter="url(#shadow)">
+    <path d="M48 87Q97 61 146 90V254Q96 225 48 251Z" fill="#542e61" stroke="#edc37c" stroke-width="6"/>
+    <path d="M152 90Q201 61 252 87V251Q201 225 152 254Z" fill="#2f1e4d" stroke="#edc37c" stroke-width="6"/>
+    <path d="M150 91V255" stroke="#ffecb4" stroke-width="8"/>
+    <path d="M67 110Q103 98 132 115M67 134Q103 121 132 138M67 158Q103 146 132 162" fill="none" stroke="#d8b7e0" stroke-width="5" opacity=".7"/>
+    <path d="M169 115Q199 98 234 110M169 138Q199 121 234 134M169 162Q199 146 234 158" fill="none" stroke="#d8b7e0" stroke-width="5" opacity=".7"/>
+    <path d="M150 128L165 155L194 160L172 181L178 209L150 195L122 209L128 181L106 160L135 155Z" fill="url(#gold)" stroke="#fff0ad" stroke-width="4"/>
+    <circle cx="150" cy="167" r="12" fill="#622a72"/>
+    <path d="M57 78Q150 43 243 78" fill="none" stroke="#f3d28b" stroke-width="6"/>
+  </g>
+</g>
+
+<!-- 10 Crystal -->
+<g transform="translate(300 600)">
+  <ellipse cx="150" cy="170" rx="128" ry="125" fill="url(#halo)"/>
+  <g filter="url(#shadow)">
+    <path d="M57 242L73 154L121 60L155 105L189 50L230 142L253 242Z" fill="url(#crystal)" stroke="#d9cbff" stroke-width="5"/>
+    <path d="M73 154L121 60L137 170L120 252Z" fill="#a1b7ff" fill-opacity=".48" stroke="#e9eaff" stroke-width="3"/>
+    <path d="M155 105L189 50L192 180L153 259Z" fill="#eed8ff" fill-opacity=".65" stroke="#fff" stroke-width="3"/>
+    <path d="M189 50L230 142L215 253L192 180Z" fill="#6a70cd" fill-opacity=".75"/>
+    <path d="M121 60L155 105L153 259L137 170Z" fill="#505fbd" fill-opacity=".55"/>
+    <path d="M90 172L121 60L137 170M189 50L192 180L230 142" stroke="#fff" stroke-opacity=".76" stroke-width="4" fill="none"/>
+  </g>
+</g>
+
+<!-- 11 Lotus -->
+<g transform="translate(600 600)">
+  <ellipse cx="150" cy="170" rx="128" ry="125" fill="url(#halo)"/>
+  <g filter="url(#shadow)">
+    <path d="M150 247Q65 231 78 149Q120 157 150 220Q181 156 221 149Q238 232 150 247Z" fill="url(#red)" stroke="#ffd19b" stroke-width="5"/>
+    <path d="M150 231Q73 194 113 90Q150 124 150 224Q151 120 189 90Q227 195 150 231Z" fill="#c54b58" stroke="#ffe0b9" stroke-width="5"/>
+    <path d="M150 220Q96 165 149 53Q200 164 150 220Z" fill="#ed8b88" stroke="#ffe8be" stroke-width="5"/>
+    <path d="M150 237Q118 188 150 142Q182 190 150 237Z" fill="url(#gold)" stroke="#fff0bd" stroke-width="4"/>
+    <path d="M75 242Q148 284 225 242" stroke="#75a66e" stroke-width="7" fill="none"/>
+    <path d="M150 238V280" stroke="#6c9e64" stroke-width="7"/>
+  </g>
+</g>
+
+<!-- 12 Scatter eye -->
+<g transform="translate(900 600)">
+  <ellipse cx="150" cy="170" rx="128" ry="125" fill="url(#halo)"/>
+  <g filter="url(#shadow)">
+    <path d="M44 150Q150 40 256 150Q150 260 44 150Z" fill="#4b1427" stroke="#e8a75d" stroke-width="7"/>
+    <path d="M64 150Q150 77 236 150Q150 224 64 150Z" fill="url(#red)" stroke="#ffd89a" stroke-width="5"/>
+    <ellipse cx="150" cy="150" rx="42" ry="57" fill="#cf4c43" stroke="#ffe6aa" stroke-width="5"/>
+    <ellipse cx="150" cy="150" rx="19" ry="44" fill="#210d22"/>
+    <circle cx="150" cy="150" r="12" fill="#fff0be" filter="url(#glow)"/>
+    <path d="M150 35V5M150 295V265M35 150H8M292 150H265" stroke="#f4c779" stroke-width="5"/>
+    <path d="M72 72L50 50M228 72L250 50M72 228L50 250M228 228L250 250" stroke="#f4c779" stroke-width="5"/>
+    <circle cx="150" cy="150" r="115" fill="none" stroke="#e6b86b" stroke-width="4" stroke-dasharray="9 12"/>
+  </g>
+</g>
+</svg>
