@@ -33,7 +33,7 @@ test('Dragon Mage standalone game is embedded in the Black Ledger slot screen', 
   assert.match(slot, /class="[^"]*dm-home-overlay/, 'The floating main-menu button remains visible over the full-screen slot');
   assert.doesNotMatch(slot, /dm-shell-bar|dm-host-balance|profile-btn/, 'The separate site header and duplicate profile controls are removed');
   assert.match(slot, /id="dm-game-frame"/, 'The standalone Dragon Mage game must be embedded');
-  assert.ok(slot.includes('data-src="games/dragon-mage.html?v=1"'), 'The iframe should lazy-load the uploaded game');
+  assert.ok(slot.includes('data-src="games/dragon-mage.html?v=2"'), 'The iframe should lazy-load the uploaded game');
 
   const game = read('games/dragon-mage.html');
   assert.match(game, /title>Dragon Mage/);
