@@ -100,14 +100,64 @@
   if (window.MutationObserver) {
     var visibilityObserver = new MutationObserver(function () {
       if (root.hidden) stop();
-      else start();
+      else { start(); queueScrollParallax(); }
     });
     visibilityObserver.observe(root, { attributes: true, attributeFilter: ['hidden'] });
   }
   document.addEventListener('visibilitychange', function () {
     if (document.visibilityState === 'hidden') stop();
-    else start();
+    else { start(); queueScrollParallax(); }
   });
+
+  // Scroll-linked parallax for the pinned slot scene.
+  var dwScrollFrame = 0;
+  var dwLastProgress = -1;
+  function applyScrollParallax() {
+    dwScrollFrame = 0;
+    if (root.hidden || document.visibilityState === 'hidden') return;
+    var rect = root.getBoundingClientRect();
+    var travel = Math.max(1, root.offsetHeight - (window.innerHeight || 1));
+    var progress = Math.max(0, Math.min(1, -rect.top / travel));
+    if (Math.abs(progress - dwLastProgress) < 0.0008) return;
+    dwLastProgress = progress;
+    root.style.setProperty('--dw-scroll-progress', progress.toFixed(4));
+
+    var bg = root.querySelector('.dw-backdrop-glow');
+    if (bg) {
+      bg.style.setProperty('--dw-bg-scroll-y', (-progress * 52).toFixed(2) + 'px');
+      bg.style.setProperty('--dw-bg-scroll-scale', (1.045 + progress * 0.045).toFixed(4));
+    }
+    var cabinet = root.querySelector('.dw-machine-rim');
+    if (cabinet) {
+      cabinet.style.setProperty('--dw-machine-scroll-y', ((progress - 0.5) * -10).toFixed(2) + 'px');
+      cabinet.style.setProperty('--dw-machine-scroll-tilt', ((progress - 0.5) * 1.8).toFixed(3) + 'deg');
+    }
+    var title = root.querySelector('.dw-brand h1');
+    if (title) title.style.setProperty('--dw-title-scroll-y', (-progress * 14).toFixed(2) + 'px');
+    var sideArt = root.querySelectorAll('.dw-side-dragon-art, .dw-free-eye');
+    sideArt.forEach(function (art, index) {
+      var depth = index % 2 ? 0.72 : 1;
+      art.style.setProperty('--dw-side-scroll-y', ((progress - 0.5) * -22 * depth).toFixed(2) + 'px');
+      art.style.setProperty('--dw-side-scroll-scale', (1 + progress * 0.035 * depth).toFixed(4));
+    });
+
+    // Each reel symbol travels at a slightly different depth/speed.
+    root.querySelectorAll('.dw-symbol-image').forEach(function (art, index) {
+      var depth = 0.28 + (index % 9) * 0.075;
+      var wave = Math.sin((index + 1) * 0.73);
+      art.style.setProperty('--dw-scroll-x', ((progress - 0.5) * 9 * depth * wave).toFixed(2) + 'px');
+      art.style.setProperty('--dw-scroll-y', ((progress - 0.5) * -24 * depth).toFixed(2) + 'px');
+      art.style.setProperty('--dw-scroll-rot-x', ((progress - 0.5) * 3.2 * depth).toFixed(2) + 'deg');
+      art.style.setProperty('--dw-scroll-rot-y', ((progress - 0.5) * 4.8 * depth * wave).toFixed(2) + 'deg');
+      art.style.setProperty('--dw-scroll-scale', (progress * 0.012 * depth).toFixed(4));
+    });
+  }
+  function queueScrollParallax() {
+    if (!dwScrollFrame) dwScrollFrame = window.requestAnimationFrame(applyScrollParallax);
+  }
+  window.addEventListener('scroll', queueScrollParallax, { passive: true });
+  window.addEventListener('resize', queueScrollParallax, { passive: true });
+  queueScrollParallax();
 
   // Soft cabinet tilt follows the pointer without changing the reel layout.
   var machine = root.querySelector('.dw-machine-rim');
