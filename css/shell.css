@@ -841,3 +841,62 @@ input,textarea{-webkit-user-select:text;user-select:text}
   transform: scale(1.03);
   outline: none;
 }
+
+
+/* Dragon Mage embedded slot */
+#screen-dragonwild.dm-iframe-screen {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100vh;
+  min-height: 100vh;
+  padding: 0;
+  margin: 0;
+  overflow: hidden;
+  background: #080302;
+}
+#screen-dragonwild.dm-iframe-screen .dm-shell-bar {
+  position: relative;
+  z-index: 20;
+  flex: 0 0 58px;
+  min-height: 58px;
+  width: 100%;
+  padding: 8px clamp(10px,2vw,24px);
+  border-bottom: 1px solid rgba(220,169,91,.32);
+  background: linear-gradient(90deg,rgba(8,9,13,.98),rgba(40,19,15,.96) 52%,rgba(8,9,13,.98));
+  box-shadow: 0 5px 20px rgba(0,0,0,.35);
+}
+#screen-dragonwild.dm-iframe-screen .dm-home-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: #f2d39a;
+  font-size: 13px;
+  letter-spacing: .06em;
+  text-decoration: none;
+}
+#screen-dragonwild.dm-iframe-screen .dm-host-balance {
+  cursor: pointer;
+}
+#screen-dragonwild.dm-iframe-screen .dm-game-frame {
+  display: block;
+  flex: 1 1 auto;
+  width: 100%;
+  height: calc(100vh - 58px);
+  height: calc(100svh - 58px);
+  min-height: 0;
+  border: 0;
+  background: #080302;
+}
+@media (max-width: 640px) {
+  #screen-dragonwild.dm-iframe-screen .dm-shell-bar {
+    flex-basis: 50px;
+    min-height: 50px;
+    padding: 6px 9px;
+  }
+  #screen-dragonwild.dm-iframe-screen .dm-home-link { font-size: 10px; }
+  #screen-dragonwild.dm-iframe-screen .dm-game-frame {
+    height: calc(100vh - 50px);
+    height: calc(100svh - 50px);
+  }
+}
