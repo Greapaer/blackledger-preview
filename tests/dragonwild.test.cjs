@@ -24,7 +24,7 @@ test('Dragon Wild uses the reference payout table and the tuned approximately 93
   assert.match(game, /randomInt\(10000\) < 25/, 'Jackpot frames should use the configured 0.25% per-cell chance');
 });
 
-test('Dragon Wild has raster symbols, reel-stop animation and no inline SVG art', () => {
+test('Dragon Wild uses crisp vector symbols, reel-stop animation and external SVG art', () => {
   const html = read('index.html');
   const start = html.indexOf('id="screen-dragonwild"');
   const end = html.indexOf('id="screen-profile"');
@@ -32,17 +32,19 @@ test('Dragon Wild has raster symbols, reel-stop animation and no inline SVG art'
   const slot = html.slice(start, end);
   assert.doesNotMatch(slot, /<svg\b/i, 'Slot art should use raster assets, not inline SVG images');
 
-  const atlas = path.join(ROOT, 'assets', 'dragonwild-symbols-restored.jpg');
-  assert.ok(fs.existsSync(atlas), 'Generated raster symbol atlas must be committed');
-  assert.ok(fs.statSync(atlas).size > 10000, 'Raster atlas should contain actual image data');
-  const atlasBytes = fs.readFileSync(atlas);
-  assert.deepEqual([...atlasBytes.subarray(0, 3)], [0xff, 0xd8, 0xff], 'Symbol atlas must be a valid JPEG');
-  assert.deepEqual([...atlasBytes.subarray(-2)], [0xff, 0xd9], 'JPEG must include its end marker');
-  const backdrop = path.join(ROOT, 'assets', 'dragonwild-backdrop.webp');
-  assert.ok(fs.existsSync(backdrop), 'Generated fantasy scene backdrop must be committed');
+  const atlas = path.join(ROOT, 'assets', 'dragonwild-symbols-vector.svg');
+  assert.ok(fs.existsSync(atlas), 'Crisp vector symbol atlas must be committed');
+  assert.ok(fs.statSync(atlas).size > 10000, 'Vector atlas should contain the twelve detailed symbols');
+  const atlasText = fs.readFileSync(atlas, 'utf8');
+  assert.match(atlasText, /viewBox="0 0 1200 900"/, 'The sprite atlas must preserve a 4×3 layout');
+  const backdrop = path.join(ROOT, 'assets', 'dragonwild-backdrop-vector.svg');
+  assert.ok(fs.existsSync(backdrop), 'Scalable volcanic scene backdrop must be committed');
 
   const css = read('css/dragonwild.css');
-  assert.match(css, /dragonwild-symbols-restored\.jpg/);
+  assert.match(css, /dragonwild-symbols-vector\.svg/);
+  const cinematicCss = read('css/dragonwild-cinematic.css');
+  assert.match(cinematicCss, /dragonwild-backdrop-vector\.svg/);
+  assert.match(cinematicCss, /dw-symbol-scroll-pop/);
   assert.match(css, /@keyframes dw-reel-roll/);
   assert.match(css, /@keyframes dw-winning-pulse/);
 
@@ -52,7 +54,7 @@ test('Dragon Wild has raster symbols, reel-stop animation and no inline SVG art'
   assert.match(html, /js\/app\.js\?v=27/);
 });
 
-// Keep the slot's weighted reel model and raster artwork under regression coverage.
+// Keep the slot's weighted reel model and vector artwork under regression coverage.
 
 
 test('Dragon Wild layout keeps the cabinet proportional, full-height and visually lit', () => {
