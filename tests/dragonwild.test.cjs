@@ -98,7 +98,7 @@ test('Dragon Mage embed keeps a menu escape route and the original win screen', 
   const start = html.indexOf('id="screen-dragonwild"');
   const end = html.indexOf('id="screen-profile"');
   const slot = html.slice(start, end);
-  assert.match(slot, /class="[^"]*dm-home-link/, 'A main-menu control must remain available outside the embedded game');
+  assert.match(slot, /class="[^"]*dm-home-overlay/, 'A main-menu control must remain available as a floating overlay');
   assert.match(slot, /id="dm-game-frame"/, 'Dragon Mage must render in the slot route');
   const source = read('games/dragon-mage.html');
   assert.match(source, /function winScreen/, 'The original Dragon Mage win screen must remain intact');
