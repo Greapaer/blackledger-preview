@@ -156,7 +156,7 @@ var ADS_ENABLED = !/[?&]noads=1/.test(location.search);
     roulette: 'js/games/roulette.js',
     baccarat: 'js/games/baccarat.js',
     crazytime: 'js/games/crazytime.js',
-    dragonwild: 'js/games/dragonwild.js'
+    dragonwild: 'js/games/dragonmage-embed.js'
   };
   var loaded = {};
 
@@ -164,7 +164,7 @@ var ADS_ENABLED = !/[?&]noads=1/.test(location.search);
     if (loaded[key]) return loaded[key];
     loaded[key] = new Promise(function (resolve, reject) {
       var s = document.createElement('script');
-      s.src = GAME_JS[key] + '?v=27';
+      s.src = GAME_JS[key] + '?v=28';
       s.onload = function () {
         if (!window.RCG || !window.RCG[key]) {
           reject(new Error('module did not register: ' + key));
