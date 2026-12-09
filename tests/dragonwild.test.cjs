@@ -77,3 +77,18 @@ test('Dragon Wild cabinet keeps reference proportions and uses layered motion', 
   });
   assert.match(css, /prefers-reduced-motion:reduce/);
 });
+
+
+test('Dragon Wild premium art and cabinet chrome are wired to the live UI', () => {
+  const css = read('css/dragonwild.css');
+  const html = read('index.html');
+  assert.match(css, /dragonwild-backdrop-premium\.webp/);
+  assert.match(css, /background-size:cover/);
+  assert.match(css, /grid-template-columns:repeat\(5,minmax\(0,1fr\)\)/);
+  assert.match(css, /radial-gradient\(circle at 50% 27%/);
+  assert.match(css, /@keyframes dw-spin-breathe/);
+  assert.match(css, /@keyframes dw-ambient-fire/);
+  assert.match(css, /@media\(max-width:760px\)/);
+  assert.match(html, /aria-label="Навигация Dragon Wild"/);
+  assert.match(html, /dw-utility-btn/);
+});
