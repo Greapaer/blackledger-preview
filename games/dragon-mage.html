@@ -465,7 +465,7 @@ const plSvg=c=>{const P={g:['#f0c08a','#7a4a2a','#237a50','#0c3a28'],b:['#e4edf6
 function winScreen({mode='total',title='TOTAL WIN',amount=0,count=0,sub=''}){return new Promise(done=>{
  const st=$('#stage'),el=document.createElement('div'),plate=mode==='plate',intro=mode==='intro';
  const useImg=!plate&&(intro||title==='TOTAL WIN');el.className='ws m-'+mode+(useImg?' tw':'');
- const th=[8,25,50].map(x=>x*bet),maxT=amount>=th[2]?2:amount>=th[1]?1:0;
+ const th=[5,10,20].map(x=>x*bet),maxT=amount>=th[2]?2:amount>=th[1]?1:0;
  el.innerHTML='<canvas></canvas>'+(plate?'':'<img class="ws-dr" alt="" src="'+IMG.dragon+'">')+
   (plate?'<div class="ws-pl"><div class="ws-plb"></div><div class="ws-pt"><span></span></div></div>':useImg?'<img class="ws-ti" alt="'+title+'" src="'+(intro?IMG.fs:IMG.total)+'">':`<div class="ws-t ${title.length>10?'s2':''} ${title.length>14?'s3':''}"><span>${title}</span></div>`)+
   (intro?`<div class="ws-n">0</div><div class="ws-s">${sub}</div>`:'<div class="ws-b"><i class="ws-chip"></i><b>0</b></div>')+
@@ -557,12 +557,12 @@ function upd(){if($('#stage').classList.contains('fs'))updFs();try{localStorage.
   [...$('#pop').children].forEach(d=>{d.classList.toggle('cur',+d.dataset.b===bet);d.classList.toggle('off',+d.dataset.b>bal)})}
 if(hostRC){try{window.parent.addEventListener('rc:balance',function(){if(syncingToHost||busy)return;const next=Math.max(0,Number(hostRC.getBalance())||0);if(next!==bal){syncingFromHost=true;bal=next;upd();syncingFromHost=false}})}catch(e){}}
 $('#pop').innerHTML=BETS.map(b=>`<div data-b="${b}">${fmt(b)}</div>`).join('');
-$('#betbox').onclick=e=>{if(busy)return;if(e.target.dataset.b){const b=+e.target.dataset.b;if(b<=bal||true)bet=b;sfx.click();$('#pop').classList.remove('open');upd()}else $('#pop').classList.toggle('open')};
+$('#betbox').onclick=e=>{if(busy)return;if(e.target.dataset.b){const b=+e.target.dataset.b;if(b<=bal)bet=b;sfx.click();$('#pop').classList.remove('open');upd()}else $('#pop').classList.toggle('open')};
 document.addEventListener('click',e=>{if(!e.target.closest('#betbox'))$('#pop').classList.remove('open')});
 $('#max').onclick=()=>{if(busy)return;const ok=BETS.filter(b=>b<=bal);bet=ok.length?ok[ok.length-1]:BETS[0];sfx.click();upd()};
 /* jackpots */
 const SEED={M:2000000,Ma:200000,Mi:20000};const jp={M:8200017,Ma:820002,Mi:82001};
-setInterval(()=>{jp.M+=Math.random()*9|0;jp.Ma+=Math.random()*2|0;jp.Mi+=Math.random()*1.2|0;$('#jpM b').textContent=fmt(jp.M);$('#jpMa b').textContent=fmt(jp.Ma);$('#jpMi b').textContent=fmt(jp.Mi)},700);
+// Jackpot display values stay fixed; no random ticker.
 
 /* spin button: click = spin, hold = auto */
 let hold;const sp=$('#spin');
@@ -578,7 +578,7 @@ function clearFx(){$('#lines').innerHTML='';document.querySelectorAll('.sym').fo
 async function spinReels(){
  clearFx();const c=cs();
  const wr=(inFree&&fsWilds)?(WR[fsWilds]||[]):[];
- const res=Array.from({length:5},(_,i)=>wr.includes(i)?['W','W','W']:[0,1,2].map(()=>rnd(inFree?POOL_FS:POOL)));
+ const res=Array.from({length:5},(_,i)=>{if(wr.includes(i))return ['W','W','W'];const pool=inFree?POOL_FS:POOL;const col=[0,1,2].map(()=>rnd(pool));let seenS=false;return col.map(k=>{if(k==='S'){if(seenS)return rnd(pool.filter(x=>x!=='S'));seenS=true}return k})});
  const jOK=bet>=500;jm=res.map((cc,i)=>cc.map(()=>!wr.includes(i)&&jOK&&Math.random()<.012?1:0));
  const D=[],ant=[];let sc=0,extra=0;
  for(let i=0;i<5;i++){const a=!inFree&&i>=2&&sc===2;ant[i]=a;if(a)extra+=1100;D[i]=1000+i*80+extra;sc+=res[i].filter(s=>s==='S').length}
@@ -635,7 +635,7 @@ async function oneSpin(){
  if(fs===0){if(bal<bet){auto=false;sp.classList.remove('auto');sp.firstChild.textContent='СПИН';$('#stage').classList.add('shake');setTimeout(()=>$('#stage').classList.remove('shake'),400);upd();return false}bal-=bet}
  else fs--;
  const mult=1;
- $('#win').textContent='0';msg(inFree?'Фриспины · осталось '+fs:'Удачи!');lastWin=0;if(!inFree){jp.M+=bet*.03;jp.Ma+=bet*.02;jp.Mi+=bet*.01}upd();
+ $('#win').textContent='0';msg(inFree?'Фриспины · осталось '+fs:'Удачи!');lastWin=0;upd();
  await spinReels();
   const r=evaluate(mult);
  if(r.total>0){
@@ -645,15 +645,15 @@ async function oneSpin(){
   sfx.win(wins.length);
   const ratio=r.total/bet;
   const big=ratio>=8;
-  if(big){}else coins(Math.min(14,4+wins.length*2));
+  // Falling chips are reserved for the final bonus-total screen.
   const wEl=$('#win');
-  if(big)await winScreen({mode:'plate',amount:r.total});
+  if(big&&!inFree)await winScreen({mode:'plate',amount:r.total});
   await countUp(wEl,r.total,Math.min(1600,350+ratio*60));
   msg('Выигрыш: '+fmt(r.total));bal+=r.total;lastWin=inFree?0:r.total;if(inFree)fsWin+=r.total;
   wEl.classList.remove('pop-anim');void wEl.offsetWidth;wEl.classList.add('pop-anim');upd();
   await wait(r.total>0?600:200);
  }else await wait(250);
- await jackpotCheck();
+ if(!inFree)await jackpotCheck();
  if(r.sc>=3&&!inFree){const k5=Math.min(5,r.sc),add=[10,12,15][k5-3];fsWilds=k5-2;fs+=add;fsWin=0;sfx.intro();await winScreen({mode:'intro',title:'FREE SPINS',count:add,sub:'Dragon Wild: '+fsWilds});inFree=true;setFs(true)}
  return true;
 }
@@ -693,7 +693,7 @@ async function go(){
  try{
   let ok=await oneSpin();
   while(ok){
-   if(fs===0&&inFree){inFree=false;if(fsWin>0)await winScreen({mode:'total',title:'TOTAL WIN',amount:fsWin});fsWin=0;fsWilds=0;setFs(false)}
+   if(fs===0&&inFree){inFree=false;if(fsWin>0){coins(24);await winScreen({mode:'total',title:'TOTAL WIN',amount:fsWin})}fsWin=0;fsWilds=0;setFs(false)}
    if(!(fs>0||auto))break;
    await wait(250);ok=await oneSpin();}
   if(fs===0&&inFree){inFree=false;fsWilds=0;setFs(false)}
