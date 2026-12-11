@@ -701,7 +701,7 @@ async function go(){
 }
 (()=>{const st=$('#stage');const sky=document.createElement('div');sky.className='sky';st.prepend(sky);for(let i=0;i<24;i++){const e=document.createElement('span');e.className='ember';e.style.left=Math.random()*100+'%';e.style.setProperty('--x',(Math.random()*120-60)+'px');e.style.animationDuration=5+Math.random()*7+'s';e.style.animationDelay=-Math.random()*10+'s';const z=2+Math.random()*3;e.style.width=e.style.height=z+'px';st.prepend(e)}})();
 init();upd();
-try{const d=new Date().toDateString();if(localStorage.getItem('dmDay')!==d){localStorage.setItem('dmDay',d);bal+=2000;upd();const ov=$('#ov');ovMode=null;ov.innerHTML='<div class="big" style="font-size:clamp(26px,6vw,56px)">ЕЖЕДНЕВНЫЙ БОНУС</div><div style="font-size:clamp(22px,5vw,40px);color:#ffcf4a">+2 000 фишек</div>';ov.classList.add('show');coins(30);setTimeout(()=>ov.classList.remove('show'),2200)}}catch(e){}
+
 </script>
 </body>
 </html>
