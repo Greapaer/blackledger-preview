@@ -1,0 +1,158 @@
+/* Focused table layouts: readable cards, fixed game canvas and compact controls. */
+#screen-blackjack .felt-table .cards-row {
+  --ch: clamp(62px, min(calc((100cqh - 108px) / 2), calc(100cqw / 4.2)), 164px);
+  --cw: calc(var(--ch) * .72);
+}
+#screen-blackjack .playing-card {
+  box-shadow: 0 7px 18px rgba(0,0,0,.42), inset 0 1px 0 rgba(255,255,255,.82);
+}
+#screen-blackjack .hand-area-player .hand-label { font-size: .66rem; }
+#screen-blackjack .felt-table { border-radius: 16px; }
+#screen-blackjack .hand-add-row { margin: 0; min-height: 0; }
+#screen-blackjack .hand-add-btn { min-height: 32px; padding: 3px 12px; }
+#screen-blackjack .table-clear-btn { opacity: .55; }
+#screen-blackjack .action-row > button { border-radius: 8px; }
+#screen-blackjack .bet-area { border-radius: 10px; }
+#screen-blackjack .ultimate-info-btn { min-height: 30px; }
+
+#screen-videopoker #vp-handsGrid .vp-hand.main-hand .vp-hand-cards .playing-card {
+  width: clamp(72px, 8vw, 112px) !important;
+  height: clamp(104px, 11vw, 156px) !important;
+  flex: 0 0 auto !important;
+}
+#screen-videopoker #vp-handsGrid .vp-hand.main-hand .card-corner-top,
+#screen-videopoker #vp-handsGrid .vp-hand.main-hand .card-corner-bottom { font-size: clamp(1rem, 1.5vw, 1.35rem) !important; }
+#screen-videopoker #vp-handsGrid .vp-hand.main-hand .card-corner-top { top: 5px !important; left: 6px !important; }
+#screen-videopoker #vp-handsGrid .vp-hand.main-hand .card-corner-bottom { bottom: 5px !important; right: 6px !important; }
+#screen-videopoker #vp-handsGrid .vp-hand.main-hand .card-suit-center { font-size: clamp(1.35rem, 2.2vw, 2rem) !important; }
+#screen-videopoker .vp-more-hands {
+  min-height: 34px;
+  padding: 5px 12px;
+  border-radius: 7px;
+  border: 1px solid rgba(216,162,74,.28);
+  color: #f1eadb;
+  background: rgba(0,0,0,.42);
+  font-family: 'Playfair Display', serif;
+  cursor: pointer;
+}
+#screen-videopoker #vp-handBtns [hidden] { display: none !important; }
+#screen-videopoker .vp-hand-btns { flex-wrap: wrap; }
+#screen-videopoker .vp-more-hands:focus-visible { outline: 2px solid #fff4d6; outline-offset: 2px; }
+
+@media (min-width: 700px) {
+  #screen-videopoker #vp-handBtns { gap: 6px; }
+  #screen-videopoker .vp-more-hands { align-self: end; }
+  #screen-videopoker .vp-main { display: flex; flex-direction: column; min-height: 0; }
+  #screen-videopoker .felt-table.vp-table { min-height: 0; }
+}
+@media (max-width: 699px) {
+  #screen-blackjack .felt-table .cards-row {
+    --ch: clamp(72px, min(calc((100cqh - 112px) / 2), calc(100cqw / 4)), 140px);
+    --cw: calc(var(--ch) * .72);
+  }
+  #screen-blackjack .speed-toggle { display: none !important; }
+  #screen-blackjack .table-clear-btn { display: none; }
+  #screen-blackjack .hand-add-row { justify-content: center; }
+  #screen-blackjack .hand-add-btn { min-height: 30px; }
+  #screen-blackjack .bet-area { gap: 5px; padding: 5px 6px; }
+  #screen-blackjack .ultimate-area { gap: 5px; padding: 4px 6px; }
+  #screen-blackjack .ultimate-title { font-size: .65rem; }
+  #screen-blackjack .ultimate-info-btn { font-size: .48rem; }
+  #screen-blackjack .quick-bet-btn { min-height: 32px; }
+  #screen-blackjack .action-row > * { min-height: 42px; }
+
+  #screen-videopoker:not([hidden]) {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    height: 100dvh;
+    overflow: hidden;
+    padding-bottom: env(safe-area-inset-bottom, 0);
+  }
+  #screen-videopoker > .top-bar { flex: 0 0 auto; padding: 5px 10px; }
+  #screen-videopoker > header { display: none; }
+  #screen-videopoker > nav { flex: 0 0 auto; margin: 0; padding: 0; }
+  #screen-videopoker > nav .tab-btn { padding: 7px 14px; font-size: .66rem; }
+  #screen-videopoker > .section.active {
+    flex: 1 1 0;
+    min-height: 0;
+    overflow: hidden;
+    width: 100%;
+    padding: 6px 8px 8px;
+    margin: 0;
+  }
+  #screen-videopoker #vp-tab-game.active { display: flex; flex-direction: column; }
+  #screen-videopoker #vp-tab-game > .vp-layout {
+    display: flex;
+    flex: 1 1 0;
+    flex-direction: column;
+    min-height: 0;
+    gap: 6px;
+    margin: 0;
+  }
+  #screen-videopoker .vp-main {
+    display: flex;
+    flex: 1 1 0;
+    flex-direction: column;
+    min-height: 0;
+    gap: 6px;
+  }
+  #screen-videopoker .felt-table.vp-table {
+    flex: 1 1 0;
+    min-height: 0;
+    overflow: auto;
+    padding: 8px 6px;
+    border-width: 2px;
+    border-radius: 12px;
+  }
+  #screen-videopoker .vp-hands-wrap { min-height: 0; }
+  #screen-videopoker .vp-hands-title { margin: 0 0 6px; font-size: .78rem; }
+  #screen-videopoker #vp-handsGrid { gap: 5px; }
+  #screen-videopoker #vp-handsGrid .vp-hand.main-hand { padding: 7px 4px; }
+  #screen-videopoker #vp-handsGrid .vp-hand.main-hand .vp-hand-cards { gap: 4px; }
+  #screen-videopoker #vp-handsGrid .vp-hand.main-hand .vp-hand-cards .playing-card {
+    width: clamp(54px, 15.5vw, 74px) !important;
+    height: clamp(78px, 22.2vw, 106px) !important;
+  }
+  #screen-videopoker #vp-handsGrid .vp-hand.main-hand .card-corner-top,
+  #screen-videopoker #vp-handsGrid .vp-hand.main-hand .card-corner-bottom { font-size: .9rem !important; }
+  #screen-videopoker #vp-handsGrid .vp-hand.main-hand .card-suit-center { font-size: 1.25rem !important; }
+  #screen-videopoker #vp-handsGrid .vp-hand.attached-hand { padding: 4px; }
+  #screen-videopoker .vp-attached { gap: 4px; }
+  #screen-videopoker .vp-hand.attached-hand .vp-hand-cards { gap: 1px; }
+  #screen-videopoker .vp-hand.attached-hand .vp-hand-cards .playing-card { width: 24px !important; height: 35px !important; }
+  #screen-videopoker .vp-hand.attached-hand .card-corner-top,
+  #screen-videopoker .vp-hand.attached-hand .card-corner-bottom { font-size: .4rem !important; }
+  #screen-videopoker .vp-hand.attached-hand .card-suit-center { font-size: .48rem !important; }
+  #screen-videopoker .result-box { margin: 4px 0 0; min-height: 0; padding: 5px; font-size: .72rem; }
+  #screen-videopoker .vp-bet-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(76px, .55fr) auto;
+    gap: 6px;
+    align-items: end;
+    padding: 7px;
+    margin: 0;
+  }
+  #screen-videopoker .vp-hands-field { grid-column: 1 / -1; }
+  #screen-videopoker .vp-hand-btns { gap: 4px; flex-wrap: nowrap; }
+  #screen-videopoker .vp-hand-btns button,
+  #screen-videopoker .vp-more-hands { min-height: 32px; padding: 4px 9px; font-size: .7rem; }
+  #screen-videopoker .vp-field input { min-height: 36px; padding: 6px; }
+  #screen-videopoker .vp-actions { gap: 5px; }
+  #screen-videopoker .vp-actions .btn-primary { min-height: 38px; padding: 6px 10px; font-size: .68rem; }
+  #screen-videopoker .vp-stake-bar { display: none; }
+  #screen-videopoker .vp-side { display: none; }
+}
+@media (max-height: 680px) and (max-width: 699px) {
+  #screen-videopoker #vp-handsGrid .vp-hand.main-hand .vp-hand-cards .playing-card {
+    width: 54px !important; height: 78px !important;
+  }
+  #screen-blackjack .felt-table .cards-row {
+    --ch: clamp(62px, min(calc((100cqh - 100px) / 2), calc(100cqw / 4.5)), 112px);
+    --cw: calc(var(--ch) * .72);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #screen-blackjack .playing-card,
+  #screen-videopoker .vp-hand-cards .playing-card { transition: none !important; }
+}
