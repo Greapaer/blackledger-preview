@@ -19,8 +19,8 @@ test('all mobile table games use the available viewport height', () => {
 
   assert.ok(css.includes('position: fixed !important'), 'Each mobile game screen should be anchored to the viewport');
   assert.ok(css.includes('height: 100dvh !important'), 'The screen should occupy the dynamic viewport height');
-  assert.match(css, /aspect-ratio:\\s*\\.70\\s*!important/, 'Cards must retain a natural card aspect ratio');
-  assert.match(css, /flex:\\s*0 0 clamp\\(/, 'Card dimensions should be bounded by responsive width, not stretched with the table');
+  assert.ok(css.includes('aspect-ratio: .70 !important'), 'Cards must retain a natural card aspect ratio');
+  assert.ok(css.includes('flex: 0 0 clamp('), 'Card dimensions should be bounded by responsive width, not stretched with the table');
 
   assert.ok(css.includes('#screen-poker #pk-tab-game .game-col > .felt-table'));
   assert.ok(css.includes('#screen-blackjack #bj-tab-game .felt-table'));
