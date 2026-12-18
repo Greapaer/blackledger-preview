@@ -1,5 +1,10 @@
 (function () {
   'use strict';
+  var layoutStyle = document.createElement('link');
+  layoutStyle.rel = 'stylesheet';
+  layoutStyle.href = 'css/game-layout-ux.css?v=1';
+  document.head.appendChild(layoutStyle);
+
   function setupVideoPokerOptions() {
     var screen = document.getElementById('screen-videopoker');
     var choices = document.getElementById('vp-handBtns');
