@@ -16,7 +16,9 @@ test('all mobile table games use the available viewport height', () => {
       `Missing flexible game surface for ${game}`);
   }
 
-  assert.match(css, /height:\s*100dvh\s*!important/, 'A game screen should use the dynamic viewport height');
+  assert.match(css, /position:\s*fixed\s*!important[\\s\\S]*?height:\s*100dvh\s*!important/, 'Each mobile game screen should be anchored to the viewport');
+  assert.match(css, /aspect-ratio:\s*\.70\s*!important/, 'Cards must retain a natural card aspect ratio');
+  assert.match(css, /flex:\s*0 0 clamp\(/, 'Card dimensions should be bounded by responsive width, not stretched with the table');
   assert.match(css, /#screen-poker #pk-tab-game \.game-col > \.felt-table[\s\S]*?flex:\s*1 1 0\s*!important/,
     'Texas Hold’em felt must expand into the available vertical space');
   assert.match(css, /#screen-blackjack #bj-tab-game \.felt-table[\s\S]*?flex:\s*1 1 0\s*!important/,
@@ -32,6 +34,6 @@ test('all mobile table games use the available viewport height', () => {
 test('mobile layout stylesheet is cache-busted after deployment updates', () => {
   const html = read('index.html');
   const script = read('js/game-layout-ux.js');
-  assert.ok(html.includes('js/game-layout-ux.js?v=2'));
-  assert.ok(script.includes('css/game-layout-ux.css?v=2'));
+  assert.ok(html.includes('js/game-layout-ux.js?v=3'));
+  assert.ok(script.includes('css/game-layout-ux.css?v=3'));
 });
