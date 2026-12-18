@@ -163,3 +163,420 @@
     overflow-y: auto;
   }
 }
+
+
+/* --------------------------------------------------------------------------
+   Mobile game canvas: distribute the full usable viewport between the table
+   and controls. The balance plaque is fixed to the lower-left corner, so its
+   height is reserved rather than leaving an accidental empty black panel.
+   -------------------------------------------------------------------------- */
+@media (max-width: 760px) {
+  #rc-stage :is(#screen-blackjack,#screen-poker,#screen-roulette,#screen-baccarat,#screen-videopoker):not([hidden]) {
+    display: flex !important;
+    flex-direction: column !important;
+    width: 100% !important;
+    height: 100vh !important;
+    height: 100dvh !important;
+    min-height: 0 !important;
+    max-height: 100dvh !important;
+    overflow: hidden !important;
+    padding-bottom: calc(64px + env(safe-area-inset-bottom, 0px)) !important;
+    box-sizing: border-box !important;
+  }
+
+  #rc-stage :is(#screen-blackjack,#screen-poker,#screen-roulette,#screen-baccarat,#screen-videopoker) > .top-bar {
+    position: relative !important;
+    inset: auto !important;
+    flex: 0 0 auto !important;
+    min-height: 36px !important;
+    padding: 4px 10px !important;
+    margin: 0 !important;
+  }
+  #rc-stage :is(#screen-blackjack,#screen-poker,#screen-roulette,#screen-baccarat,#screen-videopoker) > header {
+    flex: 0 0 auto !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 4px 8px !important;
+  }
+  #rc-stage :is(#screen-blackjack,#screen-poker,#screen-roulette,#screen-baccarat,#screen-videopoker) > header h1 {
+    margin: 0 !important;
+    font-size: clamp(1rem, 3.8vw, 1.3rem) !important;
+    line-height: 1.05 !important;
+  }
+  #rc-stage :is(#screen-blackjack,#screen-poker,#screen-roulette,#screen-baccarat,#screen-videopoker) > nav {
+    flex: 0 0 auto !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 2px 8px !important;
+  }
+  #rc-stage :is(#screen-blackjack,#screen-poker,#screen-roulette,#screen-baccarat,#screen-videopoker) > nav .tab-btn {
+    min-height: 32px !important;
+    padding: 5px 10px !important;
+    font-size: .66rem !important;
+  }
+
+  #rc-stage #screen-blackjack > #bj-tab-game.active,
+  #rc-stage #screen-poker > #pk-tab-game.active,
+  #rc-stage #screen-roulette > #rl-tab-game.active,
+  #rc-stage #screen-baccarat > #bk-tab-game.active,
+  #rc-stage #screen-videopoker > #vp-tab-game.active {
+    display: flex !important;
+    flex: 1 1 0 !important;
+    flex-direction: column !important;
+    width: 100% !important;
+    max-width: none !important;
+    min-width: 0 !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    margin: 0 !important;
+    padding: 6px 8px 8px !important;
+    overflow: hidden !important;
+    box-sizing: border-box !important;
+  }
+
+  /* Blackjack: let the felt own the space above the bet controls. */
+  #rc-stage #screen-blackjack #bj-tab-game > .game-wrapper {
+    display: flex !important;
+    flex: 1 1 0 !important;
+    flex-direction: column !important;
+    min-height: 0 !important;
+    height: 100% !important;
+    gap: 5px !important;
+    overflow: hidden !important;
+  }
+  #rc-stage #screen-blackjack #bj-tab-game .felt-table {
+    display: flex !important;
+    flex: 1 1 0 !important;
+    flex-direction: column !important;
+    justify-content: space-evenly !important;
+    min-height: 0 !important;
+    height: auto !important;
+    max-height: none !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 9px 8px !important;
+    gap: clamp(4px, 1.1dvh, 10px) !important;
+    overflow: hidden !important;
+    box-sizing: border-box !important;
+  }
+  #rc-stage #screen-blackjack #bj-tab-game .felt-table > .hand-area {
+    display: flex !important;
+    flex: 1 1 0 !important;
+    flex-direction: column !important;
+    justify-content: center !important;
+    align-items: center !important;
+    min-height: 0 !important;
+    width: 100% !important;
+    margin: 0 !important;
+  }
+  #rc-stage #screen-blackjack #bj-tab-game .felt-table .cards-row {
+    min-height: clamp(68px, 15dvh, 112px) !important;
+    align-items: center !important;
+    justify-content: center !important;
+  }
+  #rc-stage #screen-blackjack #bj-tab-game .hand-add-row {
+    flex: 0 0 40px !important;
+    min-height: 40px !important;
+    height: 40px !important;
+    margin: 0 !important;
+  }
+  #rc-stage #screen-blackjack #bj-tab-game #bj-hand-add-right {
+    min-height: 36px !important;
+    height: 36px !important;
+  }
+  #rc-stage #screen-blackjack #bj-tab-game .bet-area,
+  #rc-stage #screen-blackjack #bj-tab-game .ultimate-area {
+    flex: 0 0 auto !important;
+  }
+
+  /* Ultimate Texas Hold'em: the three-row felt expands, not the black page. */
+  #rc-stage #screen-poker #pk-tab-game > .game-layout {
+    display: flex !important;
+    flex: 1 1 0 !important;
+    flex-direction: column !important;
+    min-height: 0 !important;
+    height: 100% !important;
+    gap: 5px !important;
+    overflow: hidden !important;
+  }
+  #rc-stage #screen-poker #pk-tab-game .side-left,
+  #rc-stage #screen-poker #pk-tab-game .side-tables {
+    display: none !important;
+  }
+  #rc-stage #screen-poker #pk-tab-game .game-col {
+    display: flex !important;
+    flex: 1 1 0 !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    min-height: 0 !important;
+    height: 100% !important;
+    gap: 5px !important;
+    overflow: hidden !important;
+  }
+  #rc-stage #screen-poker #pk-tab-game .game-col > .felt-table {
+    order: 1 !important;
+    display: flex !important;
+    flex: 1 1 0 !important;
+    flex-direction: column !important;
+    justify-content: space-evenly !important;
+    min-height: 0 !important;
+    height: auto !important;
+    max-height: none !important;
+    margin: 0 !important;
+    padding: 8px 7px !important;
+    overflow: hidden !important;
+    box-sizing: border-box !important;
+  }
+  #rc-stage #screen-poker #pk-tab-game .felt-table > .hand-section {
+    display: flex !important;
+    flex: 1 1 0 !important;
+    flex-direction: column !important;
+    justify-content: center !important;
+    align-items: center !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+  }
+  #rc-stage #screen-poker #pk-tab-game .felt-table > div[style*="height:1px"] {
+    flex: 0 0 1px !important;
+    height: 1px !important;
+    margin: 3px 0 !important;
+  }
+  #rc-stage #screen-poker #pk-tab-game .felt-table .cards-row {
+    min-height: clamp(50px, 12dvh, 82px) !important;
+    align-items: center !important;
+    justify-content: center !important;
+  }
+  #rc-stage #screen-poker #pk-tab-game .game-col > .result-box,
+  #rc-stage #screen-poker #pk-tab-game .game-col > .action-area,
+  #rc-stage #screen-poker #pk-tab-game .game-col > .bet-caption,
+  #rc-stage #screen-poker #pk-tab-game .game-col > .bet-row,
+  #rc-stage #screen-poker #pk-tab-game .game-col > .stake-bar {
+    flex: 0 0 auto !important;
+  }
+  #rc-stage #screen-poker #pk-tab-game .game-col > .bet-caption {
+    margin: 0 !important;
+  }
+  #rc-stage #screen-poker #pk-tab-game .game-col > .bet-row {
+    gap: 6px !important;
+    padding: 5px 6px !important;
+  }
+  #rc-stage #screen-poker #pk-tab-game .bet-field {
+    gap: 3px !important;
+  }
+  #rc-stage #screen-poker #pk-tab-game .bet-field input,
+  #rc-stage #screen-poker #pk-tab-game #pk-startBtn {
+    min-height: 40px !important;
+  }
+  #rc-stage #screen-poker #pk-tab-game .stake-bar {
+    padding: 5px 7px !important;
+  }
+
+  /* Baccarat: extend the felt and keep betting zones in a compact bottom row. */
+  #rc-stage #screen-baccarat #bk-tab-game > .game-wrapper {
+    display: flex !important;
+    flex: 1 1 0 !important;
+    flex-direction: column !important;
+    min-height: 0 !important;
+    height: 100% !important;
+    gap: 4px !important;
+    overflow: hidden !important;
+  }
+  #rc-stage #screen-baccarat #bk-tab-game .felt-table {
+    display: flex !important;
+    flex: 1 1 0 !important;
+    flex-direction: column !important;
+    justify-content: space-evenly !important;
+    min-height: 0 !important;
+    height: auto !important;
+    max-height: none !important;
+    margin: 0 !important;
+    padding: 8px !important;
+    overflow: hidden !important;
+  }
+  #rc-stage #screen-baccarat #bk-tab-game .hand-row {
+    display: flex !important;
+    flex: 1 1 0 !important;
+    align-items: center !important;
+    min-height: 0 !important;
+  }
+  #rc-stage #screen-baccarat #bk-tab-game .hand-row > .hand-area {
+    display: flex !important;
+    flex: 1 1 0 !important;
+    flex-direction: column !important;
+    justify-content: center !important;
+    min-height: 0 !important;
+  }
+  #rc-stage #screen-baccarat #bk-tab-game .felt-table .cards-row {
+    min-height: clamp(72px, 17dvh, 124px) !important;
+    align-items: center !important;
+  }
+  #rc-stage #screen-baccarat #bk-tab-game .road-under,
+  #rc-stage #screen-baccarat #bk-tab-game .action-row,
+  #rc-stage #screen-baccarat #bk-tab-game .bet-area,
+  #rc-stage #screen-baccarat #bk-tab-game .bet-zones,
+  #rc-stage #screen-baccarat #bk-tab-game .bonus-section {
+    flex: 0 0 auto !important;
+  }
+  #rc-stage #screen-baccarat #bk-tab-game .road-under {
+    padding: 2px 5px !important;
+  }
+  #rc-stage #screen-baccarat #bk-tab-game .bet-zones {
+    gap: 4px !important;
+  }
+  #rc-stage #screen-baccarat #bk-tab-game .bet-area {
+    gap: 5px !important;
+    padding: 5px !important;
+  }
+
+  /* Roulette: wheel at the top, betting grid grows to fill the centre. */
+  #rc-stage #screen-roulette #rl-tab-game > .rl-wrap {
+    display: flex !important;
+    flex: 1 1 0 !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    min-height: 0 !important;
+    height: 100% !important;
+    gap: 4px !important;
+    overflow: hidden !important;
+  }
+  #rc-stage #screen-roulette #rl-tab-game .wheel-section {
+    display: flex !important;
+    flex: 0 0 auto !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 10px !important;
+    margin: 0 !important;
+  }
+  #rc-stage #screen-roulette #rl-tab-game .wheel-container {
+    width: min(clamp(86px, 23dvh, 180px), 46vw) !important;
+    height: min(clamp(86px, 23dvh, 180px), 46vw) !important;
+    flex: 0 0 auto !important;
+  }
+  #rc-stage #screen-roulette #rl-tab-game .balance-bar,
+  #rc-stage #screen-roulette #rl-tab-game .chip-selector,
+  #rc-stage #screen-roulette #rl-tab-game .bet-caption,
+  #rc-stage #screen-roulette #rl-tab-game .spin-area,
+  #rc-stage #screen-roulette #rl-tab-game .result-msg,
+  #rc-stage #screen-roulette #rl-tab-game .history-strip {
+    flex: 0 0 auto !important;
+    margin-top: 0 !important;
+    margin-bottom: 0 !important;
+  }
+  #rc-stage #screen-roulette #rl-tab-game .balance-bar {
+    padding: 3px 6px !important;
+  }
+  #rc-stage #screen-roulette #rl-tab-game .chip-selector {
+    padding: 2px 0 !important;
+  }
+  #rc-stage #screen-roulette #rl-tab-game .casino-table-wrap {
+    display: flex !important;
+    flex: 1 1 0 !important;
+    min-height: 132px !important;
+    height: auto !important;
+    max-height: none !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+  }
+  #rc-stage #screen-roulette #rl-tab-game .casino-table {
+    flex: 1 1 0 !important;
+    height: 100% !important;
+    min-height: 132px !important;
+    grid-template-rows: repeat(5, minmax(22px, 1fr)) !important;
+    align-content: stretch !important;
+  }
+  #rc-stage #screen-roulette #rl-tab-game .spin-area {
+    margin: 0 !important;
+  }
+
+  /* Video Poker: make the main hand area the flexible surface above controls. */
+  #rc-stage #screen-videopoker > header { display: none !important; }
+  #rc-stage #screen-videopoker #vp-tab-game > .vp-layout {
+    display: flex !important;
+    flex: 1 1 0 !important;
+    flex-direction: column !important;
+    min-height: 0 !important;
+    height: 100% !important;
+    margin: 0 !important;
+    gap: 5px !important;
+    overflow: hidden !important;
+  }
+  #rc-stage #screen-videopoker #vp-tab-game .vp-main {
+    display: flex !important;
+    flex: 1 1 0 !important;
+    flex-direction: column !important;
+    min-height: 0 !important;
+    height: 100% !important;
+    gap: 5px !important;
+    overflow: hidden !important;
+  }
+  #rc-stage #screen-videopoker #vp-tab-game .felt-table.vp-table {
+    display: flex !important;
+    flex: 1 1 0 !important;
+    flex-direction: column !important;
+    justify-content: center !important;
+    min-height: 0 !important;
+    height: auto !important;
+    max-height: none !important;
+    padding: 9px 7px !important;
+    overflow: auto !important;
+  }
+  #rc-stage #screen-videopoker #vp-tab-game .vp-hands-wrap {
+    display: flex !important;
+    flex: 1 1 0 !important;
+    flex-direction: column !important;
+    justify-content: center !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+  }
+  #rc-stage #screen-videopoker #vp-tab-game #vp-handsGrid {
+    align-content: center !important;
+    justify-content: center !important;
+    min-height: 0 !important;
+  }
+  #rc-stage #screen-videopoker #vp-tab-game .vp-bet-row,
+  #rc-stage #screen-videopoker #vp-tab-game .vp-stake-bar {
+    flex: 0 0 auto !important;
+    margin: 0 !important;
+  }
+  #rc-stage #screen-videopoker #vp-tab-game .vp-bet-row {
+    gap: 5px !important;
+    padding: 6px !important;
+  }
+}
+
+/* Compact the controls, not the game surface, on short phone viewports. */
+@media (max-width: 760px) and (max-height: 560px) {
+  #rc-stage :is(#screen-blackjack,#screen-poker,#screen-roulette,#screen-baccarat,#screen-videopoker):not([hidden]) {
+    padding-bottom: calc(58px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+  #rc-stage :is(#screen-blackjack,#screen-poker,#screen-roulette,#screen-baccarat,#screen-videopoker) > .top-bar {
+    min-height: 32px !important;
+    padding-top: 2px !important;
+    padding-bottom: 2px !important;
+  }
+  #rc-stage :is(#screen-blackjack,#screen-poker,#screen-roulette,#screen-baccarat,#screen-videopoker) > nav .tab-btn {
+    min-height: 28px !important;
+    padding-top: 3px !important;
+    padding-bottom: 3px !important;
+  }
+  #rc-stage #screen-roulette #rl-tab-game .wheel-container {
+    width: min(94px, 22vw) !important;
+    height: min(94px, 22vw) !important;
+  }
+  #rc-stage #screen-roulette #rl-tab-game .casino-table-wrap,
+  #rc-stage #screen-roulette #rl-tab-game .casino-table {
+    min-height: 112px !important;
+  }
+  #rc-stage #screen-blackjack #bj-tab-game .felt-table .cards-row,
+  #rc-stage #screen-baccarat #bk-tab-game .felt-table .cards-row {
+    min-height: 58px !important;
+  }
+  #rc-stage #screen-poker #pk-tab-game .felt-table .cards-row {
+    min-height: 44px !important;
+  }
+  #rc-stage #screen-videopoker #vp-tab-game .felt-table.vp-table {
+    padding-top: 5px !important;
+    padding-bottom: 5px !important;
+  }
+}
