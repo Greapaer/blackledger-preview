@@ -677,7 +677,7 @@ async function oneSpin(){
  if(fs===0){if(bal<bet){setAuto(false);$('#stage').classList.add('shake');setTimeout(()=>$('#stage').classList.remove('shake'),400);upd();return false}bal-=bet}
  else fs--;
  const mult=1;
- $('#win').textContent='0';msg(inFree?'Фриспины · осталось '+fs:'Удачи!');lastWin=0;upd();sfx.spin();
+ $('#win').textContent='0';msg(inFree?'Фриспины · осталось '+fs:'Удачи!');lastWin=0;upd();
  await spinReels();
   const r=evaluate(mult);pushHist(inFree?0:bet,r.total,inFree);
  if(r.total>0){
