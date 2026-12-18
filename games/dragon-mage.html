@@ -682,7 +682,7 @@ async function oneSpin(){
   const r=evaluate(mult);pushHist(inFree?0:bet,r.total,inFree);
  if(r.total>0){
   const wins=r.wins;wins.scat=r.sc>=3;
-  showLines(wins);
+  await showLines(wins);
   if(r.sc>=3)grid.forEach((col,i)=>col.forEach((s,rr)=>{if(s==='S'){cell(i,rr).classList.remove('dim');cell(i,rr).classList.add('win')}}));
   sfx.win(wins.length);
   const ratio=r.total/bet;
