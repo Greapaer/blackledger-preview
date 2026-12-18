@@ -2,7 +2,7 @@
   'use strict';
   var layoutStyle = document.createElement('link');
   layoutStyle.rel = 'stylesheet';
-  layoutStyle.href = 'css/game-layout-ux.css?v=2';
+  layoutStyle.href = 'css/game-layout-ux.css?v=3';
   document.head.appendChild(layoutStyle);
 
   function setupVideoPokerOptions() {
