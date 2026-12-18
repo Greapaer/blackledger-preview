@@ -156,3 +156,10 @@
   #screen-blackjack .playing-card,
   #screen-videopoker .vp-hand-cards .playing-card { transition: none !important; }
 }
+
+@media (max-width: 699px) {
+  #screen-videopoker > .section.active:not(#vp-tab-game) {
+    overflow-x: hidden;
+    overflow-y: auto;
+  }
+}
